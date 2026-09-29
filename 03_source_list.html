@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別冊 出典一覧表 — Microsoft Intune</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html" class="current">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX / SOURCE LIST</p>
+  <h1>Microsoft Intune<br>出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>INT-SRC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日・参照日</th><td>2026-09-19（すべての出典の参照日）</td></tr>
+    <tr><th>収録件数</th><td>43 件（すべて Microsoft Learn）</td></tr>
+    <tr><th>用途</th><td>第I編・第II編の各記述の一次情報への追跡、および定期的な値の再確認</td></tr>
+  </table>
+</div>
+
+<h2>1. 出典の採用方針</h2>
+<ol>
+  <li><strong>一次情報のみ</strong>：Microsoft Learn の記載だけを採用した。ベンダーブログ、コミュニティ記事、第三者メディアは値の根拠として採用していない。Microsoft の Tech Community 記事は、Learn の本文が明示的に参照している範囲（Android デバイス管理者の終了告知など）でのみ言及した。</li>
+  <li><strong>検索スニペット由来の 2 件を明示</strong>：本文を直接取得できず、Microsoft Learn 上の該当ページの検索結果スニペットで値を確認した出典が 2 件ある（<code>S-42</code>・<code>S-43</code>）。表の「取得方法」列に明記した。設計に採用する前に本文を直接確認することを推奨する。</li>
+  <li><strong>URL の正規化</strong>：Intune のドキュメントは 2025 年以降 <code>/intune/intune-service/…</code> の経路でも公開されているが、本表では各ページが自ら宣言する正規 URL（canonicalUrl）を記載した。<code>/intune/intune-service/…</code> でアクセスしても同じ内容に到達する。</li>
+  <li><strong>金額を扱わない理由</strong>：Intune のライセンス価格は Learn に記載がなく、Microsoft は公式の価格ページ（<code>aka.ms/MicrosoftIntunePricing</code>）を唯一の情報源としている。本書は一次情報のみを採用する方針のため、金額は記載していない。</li>
+  <li><strong>第三者情報を採用しなかった例</strong>：テナントあたりのポリシー数・アプリ数・スコープタグ数の上限、Win32 アプリの依存関係の最大数、Intune のサービスリリースのロールアウト日数。これらは第I編 25.1 および第II編で <span class="tag dt">未確認</span> として扱った。</li>
+</ol>
+
+<h2>2. 出典一覧</h2>
+
+<h3>2.1 基礎・ライセンス・プラットフォーム（S-01 〜 S-04）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-01</td><td>Microsoft Intune Licensing Plans and Options</td><td>2026-05-13<br>（更新 2026-08-06）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/licensing" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/licensing</a><br>Plan 1／Plan 2／Suite の階層、ライセンス必要範囲、Intune for Education、デバイス専用サブスクリプションの適用登録方法と制限、ライセンスなし管理者（1,000／入れ子除外／48 時間）、共同管理のライセンス要件</td></tr>
+<tr><td class="id">S-02</td><td>Operating systems and browsers supported by Microsoft Intune</td><td>2025-10-14<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms</a><br>Supported／Allowed の定義、iOS 17.x・macOS 14.x、Android 10.0／8.0、Samsung Knox、Linux ディストリビューション、Windows エディションと Windows 10 EOS、UWF 非対応、クローンイメージ非対応、対応ブラウザー</td></tr>
+<tr><td class="id">S-03</td><td>Overview of enrollment restrictions</td><td>2025-12-04<br>（更新 2026-04-16）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-enrollment/restrictions</a><br>制限は「セキュリティ機能ではない」、デバイス数 1〜15、適用外の Windows シナリオ、15 分の割り当て処理、所有形態の既定値、ユーザー主導でない登録への既定ポリシー適用</td></tr>
+<tr><td class="id">S-04</td><td>Questions with policies and profiles in Microsoft Intune</td><td>2026-05-19<br>（更新 2026-05-20）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-configuration/troubleshoot-device-profiles" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-configuration/troubleshoot-device-profiles</a><br>3 種類の同期、約 8 時間／6.5 時間ルール、プラットフォーム別の新規登録時チェックイン表、競合の解決規則、プロファイル削除時の挙動と 7 時間、Windows 8.1 のサポート終了</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 アプリ管理（S-05 〜 S-08、S-38）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-05</td><td>Win32 App Management in Microsoft Intune</td><td>2026-02-06<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/win32" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/deployment/win32</a><br>30 GB 上限、対話型インストール非対応、スクリプト インストーラー 50 KB、IME チェックイン「1 時間」記載、再起動猶予 1,440／15／240 分、期限の決定規則、Autopilot での Win32＋LOB 混在</td></tr>
+<tr><td class="id">S-06</td><td>Device compliance policies in Microsoft Intune</td><td>2026-07-02<br>（更新 2026-07-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-security/compliance/overview</a><br>未割り当てデバイスの既定「準拠」、有効期間 30 日（1〜120）、Remediated／Quarantined の対応表、カスタムコンプライアンスの対応 OS、30 日無通信時の登録修復フロー、クライアント駆動評価</td></tr>
+<tr><td class="id">S-07</td><td>Add Win32 app supersedence</td><td>2026-04-06<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/configure-win32-supersedence" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/deployment/configure-win32-supersedence</a><br>ノード数 10／11 の記載不一致、置換アプリの明示割り当て要件、依存関係との競合 3 パターン、自動更新の 8〜16 時間と無期限再試行、AVD マルチセッション制限、Relate 権限</td></tr>
+<tr><td class="id">S-08</td><td>Create assignment filters in Microsoft Intune</td><td>2026-05-19<br>（更新 2026-07-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/filters/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/filters/overview</a><br>テナントあたり 200 フィルター、1 件 3,072 文字、マネージドアプリ フィルターの適用範囲、評価タイミング、削除の前提条件、動的グループとの使い分け</td></tr>
+<tr><td class="id">S-38</td><td>Microsoft Intune Enterprise Application Management</td><td>2026-06-03<br>（更新 2026-06-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/deployment/enterprise-app-management</a><br>追加サブスクリプション要件、前入力される項目、カタログキャッシュ 1 時間、SLO（24 時間／7 日／48 時間）、winget 不使用、自動更新の制限（ロールバック不可・リング非対応・ESP 不可）、ライセンスチェックなし</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.3 ネットワーク・データ・RBAC（S-09 〜 S-11、S-33、S-34）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-09</td><td>Network endpoints for Microsoft Intune</td><td>2026-08-21<br>（更新 2026-08-24）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/endpoints" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/endpoints</a><br>エンドポイント ID 別の表、SSL 検査非対応の一覧、地域別 CDN（macsidecar／imeswd）、MAA エンドポイント、Remote Help・Autopilot・EPM・Store の依存、統合 FQDN／IP リスト、Test-IntuneAFDConnectivity.ps1</td></tr>
+<tr><td class="id">S-10</td><td>Intune Data Storage and Processing Overview</td><td>2026-05-05<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/privacy/data-handling/data-storage-processing" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/privacy/data-handling/data-storage-processing</a><br>3 地域＋ローカル 3 地域、Entra の国／地域値で決まり変更不可、データ移行は最大 24 か月、個人データ 30 日、監査ログ 2 年、通知メールの処理地域</td></tr>
+<tr><td class="id">S-11</td><td>Role-based access control (RBAC) with Microsoft Intune</td><td>2026-03-24<br>（更新 2026-05-21）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/overview</a><br>組み込み 9 ロール＋Cloud PC 2 ロール、Entra ロール対 Intune 権限の表、PIM 10 秒／15 分、スコープタグの 2 つの効果、複数割り当て時の権限、監視ビュー 3 種</td></tr>
+<tr><td class="id">S-33</td><td>Audit changes and events in Microsoft Intune</td><td>2025-03-17<br>（更新 2026-07-02）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/governance/monitor-audit-logs" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/governance/monitor-audit-logs</a><br>監査は無効化不可、閲覧権限、日付フィルターの範囲、Azure Monitor へのルーティング、Graph API で 2 年分、CSV の Initiated by</td></tr>
+<tr><td class="id">S-34</td><td>Use Multi Admin Approval in Intune</td><td>2026-07-30<br>（更新 2026-07-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval</a><br>保護対象 7 種類、3 日で Expired、状態表示 30 日、除外 50 アプリ、承認者グループの 3 要件、自己承認不可、Role 種別のデッドロックと回避手順、通知なし</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.4 ポリシー・更新・セキュリティ（S-12 〜 S-16、S-26 〜 S-28、S-39）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-12</td><td>Understand App Protection Policy Delivery and Timing</td><td>2024-05-20<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/protection/policy-delivery-timing" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/protection/policy-delivery-timing</a><br>ユーザー状態別の再試行間隔（24／12／30 分）、アプリ利用が前提、90 日で自動登録解除、ネットワーク障害時の 60 分間隔</td></tr>
+<tr><td class="id">S-13</td><td>Update Rings Policy Settings</td><td>2026-01-12<br>（更新 2026-04-09）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings</a><br>延期 0〜30／0〜365、アンインストール 2〜60、期限 2〜30、猶予 0〜7、期限起点はスキャン検出時、自動更新動作 6 種、EDU Restart の 70%／1 時間／4 時間</td></tr>
+<tr><td class="id">S-14</td><td>Understand Microsoft Intune Management Extension</td><td>2026-04-07<br>（更新 2026-08-13）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows</a><br>必須バージョン 1.58.103.0、導入契機 9 種、IME チェックイン「8 時間」記載、削除条件（24 時間）、ログファイル 11 種、共同管理での挙動</td></tr>
+<tr><td class="id">S-15</td><td>Use Remediations to Detect and Fix Support Issues</td><td>2025-09-08<br>（更新 2026-09-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/tools/deploy-remediations</a><br>200 パッケージ、出力 2,048 文字、UTF-8、exit 1、スケジュール 3 種、24 時間再実行、ポリシー取得 8 時間、7 日レポートサイクル、ライセンス要件、オンデマンド実行の制限</td></tr>
+<tr><td class="id">S-16</td><td>Learn about Intune security baselines for Windows devices</td><td>2026-06-09<br>（更新 2026-08-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-security/security-baselines/overview</a><br>提供ベースラインとバージョン一覧（25H2・Office 2512・Edge 139・OpenClaw・Windows 365 for Agents・STIG）、旧版の読み取り専用化、既定値の厳しさ、VM 非推奨、CIS／NIST 準拠の否定</td></tr>
+<tr><td class="id">S-26</td><td>Create a policy using settings catalog in Microsoft Intune</td><td>2026-04-30<br>（更新 2026-06-22）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/</a><br>対応プラットフォーム、設定の出所（CSP・Apple payload keys・DDM）、マイナス記号の 3 つの効果、ユーザー／デバイススコープの適用表、JSON エクスポート、複製時の割り当て非継承</td></tr>
+<tr><td class="id">S-27</td><td>Android App Protection Policy Settings</td><td>2026-03-02<br>（更新 2026-04-16）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/protection/ref-settings-android" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/protection/ref-settings-android</a><br>データ保護・アクセス要件・条件付き起動の全既定値、wolfSSL 256 ビット AES と FIPS 140-2、データ転送の例外リスト、Play Integrity／Knox 構成証明、デバイスロック複雑さの Android 11 挙動</td></tr>
+<tr><td class="id">S-28</td><td>iOS/iPadOS App Protection Policy Settings</td><td>2025-11-18<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/protection/ref-settings-ios" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/protection/ref-settings-ios</a><br>iOS 側の既定値（PIN 4／再確認 30 分／オフライン 1,440 分・90 日／試行 5 回）、PIN は同一発行元で共有、画面キャプチャ・Genmoji・Writing Tools の SDK 要件、Universal Links の既定リスト</td></tr>
+<tr><td class="id">S-39</td><td>Configure compliance policies with actions for noncompliance</td><td>2024-01-23<br>（更新 2026-06-22）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-security/compliance/configure-noncompliance-actions" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-security/compliance/configure-noncompliance-actions</a><br>既定アクション 0 日、スケジュール 0〜365 日と 0.25 刻み、メール 6 時間・件名 78 文字・本文 2,000 文字・HTML タグ一覧、廃棄リストの手動実行、プッシュ通知の非保証、サードパーティ管理での非対応</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.5 登録（S-20、S-29、S-31、S-32、S-37、S-40 〜 S-43）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-20</td><td>Set up automated device enrollment (ADE) for iOS/iPadOS</td><td>2026-05-18<br>（更新 2026-09-16）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-automated-ios" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-automated-ios</a><br>1 トークン 1,000 ポリシー、変更はリセットまで未反映（名前テンプレートを除く）、Await final configuration の既定値と 15 分、Shared iPad の 24 ユーザーと秒数、デバイス名 63 文字、ポータルサイトの VPP 配布、登録制限との相互作用</td></tr>
+<tr><td class="id">S-29</td><td>Wipe devices with Microsoft Intune</td><td>2026-08-21<br>（更新 2026-08-26）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/actions/wipe" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/actions/wipe</a><br>Wipe 500 件/日、対応プラットフォーム、必要ロール、Windows の 3 つの CSP ノード、macOS のリカバリ PIN と Obliteration Behavior、eSIM の既定保持、Zebra・Samsung・FRP の注意</td></tr>
+<tr><td class="id">S-31</td><td>Device Actions - Wipe, Lock, Locate, and More</td><td>2026-08-06<br>（更新 2026-08-18）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/actions/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/actions/</a><br>プラットフォーム別のアクション一覧、Daily tenant limits（Wipe 500／Retire 1,000／Delete 1,000）、一括操作 100 台、Retire／Wipe／Delete の優先、ChromeOS のアクション</td></tr>
+<tr><td class="id">S-32</td><td>Step 5 – Enroll devices in Microsoft Intune</td><td>2026-04-29<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-enrollment/enroll-devices" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-enrollment/enroll-devices</a><br>DEM 1,000 台／標準 15 台、初期化要否の表、Android・Apple・Windows・Linux の登録方式一覧、MAM スコープ優先、CNAME 検証、MFA 要求（Linux を除く）</td></tr>
+<tr><td class="id">S-37</td><td>Get an Apple MDM Push certificate for Intune</td><td>2025-05-12<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate</a><br>有効期間 365 日、期限切れ後 30 日の猶予、同一 Apple アカウントでの更新、会社メールアドレス推奨、Managed Apple ID フェデレーション時の移行</td></tr>
+<tr><td class="id">S-40</td><td>Overview of Windows Autopilot device preparation</td><td>2026-08-07<br>（更新 2026-08-27）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/autopilot/device-preparation/overview</a><br>OS 要件、Entra 参加のみ、Autopilot 登録済みデバイスとの優先順位、登録時グループ化、既定で標準ユーザー、ポリシー適用は追跡されない、デバイス関連付け</td></tr>
+<tr><td class="id">S-41</td><td>Windows Autopilot device preparation requirements</td><td>2025-06-11<br>（更新 2026-06-22）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/requirements" target="_blank" rel="noopener">learn.microsoft.com/en-us/autopilot/device-preparation/requirements</a><br>対応エディション、最小ネットワーク（TCP 80/443・UDP 123）、診断 28 日保持、スマートカード／証明書認証の非対応、プロキシは Intune ポリシーで配布しない、必要な RBAC 権限</td></tr>
+<tr><td class="id">S-42</td><td>Manage Apple Volume-Purchased Apps</td><td>—</td><td><span class="tag dt">検索スニペット</span></td>
+<td><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/manage-vpp-apple" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/app-management/deployment/manage-vpp-apple</a><br>VPP／ロケーション トークンの有効期間 365 日、Intune のライセンス同期は既定 1 日 1 回、Apple Business Manager との同期は既定 1 日 2 回、トークン更新が必要になる条件</td></tr>
+<tr><td class="id">S-43</td><td>Windows Autopilot device preparation ― Assign applications and PowerShell scripts to device group</td><td>—</td><td><span class="tag dt">検索スニペット</span></td>
+<td><a href="https://learn.microsoft.com/en-us/autopilot/device-preparation/tutorial/user-driven/entra-join-assign-apps-scripts" target="_blank" rel="noopener">learn.microsoft.com/en-us/autopilot/device-preparation/tutorial/user-driven/entra-join-assign-apps-scripts</a><br>OOBE 中に配信できるアプリ 25／PowerShell スクリプト 10。上限 25 はユーザー駆動・自動モードの両方と全 Cloud PC 提供形態に適用</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.6 Intune Suite・高度な機能（S-17 〜 S-19、S-21 〜 S-24、S-35）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-17</td><td>Add PowerShell Scripts to Windows Devices in Microsoft Intune</td><td>2025-10-02<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows</a><br>200 KB（ASCII）、タイムアウト 30 分、失敗時 3 回再試行、スクリプト→Win32 の実行順、64 ビットホストの挙動表、WPJ はデバイスグループのみ、Entra 登録のみは対象外、システム時計のずれ</td></tr>
+<tr><td class="id">S-18</td><td>Learn about using Endpoint Privilege Management with Microsoft Intune</td><td>2025-10-20<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/epm/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/epm/overview</a><br>2 つのポリシー種別、仮想アカウントと Administrators 非追加、昇格 5 種（Elevate as Current User の注意含む）、対応ファイル種別、規則の照合属性、管理／非管理昇格のレポート</td></tr>
+<tr><td class="id">S-19</td><td>Microsoft Cloud PKI for Microsoft Intune</td><td>2024-12-06<br>（更新 2026-09-17）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/cloud-pki/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/cloud-pki/</a><br>CA 3 つ上限と算入対象、RSA 2048/3072/4096、SHA-256/384/512、Azure mHSM、試用のソフトウェア鍵は変換不可、CRL 7 日・3.5 日更新、レポート 24 時間、データ所在オプション非提供、BYOCA</td></tr>
+<tr><td class="id">S-21</td><td>Learn about the Microsoft Tunnel VPN solution for Microsoft Intune</td><td>2026-05-26<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-security/microsoft-tunnel/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-security/microsoft-tunnel/overview</a><br>アーキテクチャと制御／データチャネル、スプリットトンネル 500 規則、Break and Inspect 非対応、PAT、FIPS 非準拠、Strict Tunnel Mode、Android root 検出</td></tr>
+<tr><td class="id">S-22</td><td>Microsoft Intune advanced capabilities</td><td>2026-05-20<br>（更新 2026-07-01）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/fundamentals/advanced-capabilities" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/fundamentals/advanced-capabilities</a><br>高度な機能 8 種の一覧、Plan 2／Suite／M365 バンドルでの提供、試用 90 日・250 ユーザー・1 回・猶予 30 日、[Intune add-ons] からの開始手順</td></tr>
+<tr><td class="id">S-23</td><td>Prerequisites the Microsoft Tunnel VPN for Microsoft Intune</td><td>2026-09-03<br>（更新 2026-09-03）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-security/microsoft-tunnel/prerequisites" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-security/microsoft-tunnel/prerequisites</a><br>RHEL／Ubuntu とコンテナの対応表、サイジング表、64,000 同時接続、ポート、TLS 1.3／1.2、証明書 398 日・730 日、ブリッジネットワーク、対応クライアント、Android 10 終了、GSA 併用不可</td></tr>
+<tr><td class="id">S-24</td><td>Use Remote Help to Assist Users Authenticated by your Organization</td><td>2026-08-13<br>（更新 2026-08-25）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/remote-help/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/remote-help/</a><br>既定で無効、テナント境界、プラットフォーム別機能（Windows の無人リモートサインイン、Android の dedicated 要件）、CA とチャットは無人に非適用、Web アプリは閲覧のみ</td></tr>
+<tr><td class="id">S-35</td><td>Endpoint analytics overview</td><td>2025-11-26<br>（更新 2026-05-21）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/endpoint-analytics/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/endpoint-analytics/</a><br>対応エディションと構成、DiagTrack 必須、エンドポイント、Advanced Analytics は追加ライセンス、複数 ConfigMgr 階層の非対応、構成／閲覧に必要な RBAC</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.7 運用・リリース情報（S-25、S-30、S-36）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr>
+<th style="width:58px">ID</th><th style="width:270px">原題</th><th style="width:96px">文書日付</th><th style="width:86px">取得方法</th><th>URL／主な参照箇所</th>
+</tr></thead>
+<tbody>
+<tr><td class="id">S-25</td><td>What's new in Microsoft Intune</td><td>更新 2026-09-18</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/whats-new/" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/whats-new/</a><br>2026 年の主要変更、MAA の API 適用（2026-06）、Microsoft Intune アプリ Android の最小版（2026-05-01）、Managed Home Screen の移行、Apple Intelligence 設定の非推奨化、Connected Cache の HTTPS 要件、クライアント駆動コンプライアンス評価</td></tr>
+<tr><td class="id">S-30</td><td>Microsoft Intune Reports</td><td>2026-07-10<br>（更新 2026-07-16）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/device-management/reports/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/device-management/reports/overview</a><br>レポート種別と生成方式、非準拠設定レポートの行生成単位、デバイス割り当て状態 3 日、Autopilot 30 日、デバイスアクション 180 日、一括操作 100 台、ExportJobs API</td></tr>
+<tr><td class="id">S-36</td><td>Co-management workloads</td><td>2025-05-12<br>（更新 2026-08-31）</td><td>本文取得</td>
+<td><a href="https://learn.microsoft.com/en-us/intune/configmgr/comanage/workloads" target="_blank" rel="noopener">learn.microsoft.com/en-us/intune/configmgr/comanage/workloads</a><br>7 ワークロード、デバイス構成の連動、Endpoint Protection の残存挙動、リソースアクセスの 2203／2403 での扱い、Office 更新 24 時間、PowerShell の例外、Autopatch の前提</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 更新時の確認手順</h2>
+<p>Intune は月次でサービスが更新されるため、本書の値は定期的な再確認を前提とする。四半期ごとに次の手順で差分を確認することを推奨する。</p>
+<ol>
+  <li><strong>S-25（What's new）を先頭から確認する。</strong>「Plan for Change」「Take action」の見出しが付いた項目は、期日付きの変更である可能性が高い。第I編 第24章の年表に追記する。</li>
+  <li><strong>数値が集中する 6 ページを優先的に再確認する</strong>：S-03（登録制限）、S-04（チェックイン間隔）、S-13（更新リング）、S-15（修復）、S-31（デバイスアクション上限）、S-39（非準拠アクション）。これらは第II編の 554 行のうち約 3 割の根拠になっている。</li>
+  <li><strong>ライセンス境界は S-01 と S-22 の 2 ページを必ず対で確認する。</strong>高度な機能の提供プランは変更されることがあり、価格ページ側だけが先行して更新される場合がある。</li>
+  <li><strong>ネットワーク（S-09）は展開予定のエンドポイントに注意する。</strong>本書作成時点では Remote Help の <code>*.trouter.communications.svc.cloud.microsoft</code> が 2026-03〜06 に順次展開中と記載されている。</li>
+  <li><strong>記載不一致（IME のチェックイン間隔、スーパーセデンスのノード数）が解消されていないかを確認する。</strong>解消されていれば第I編 25.2 と第II編の該当行を更新する。</li>
+</ol>
+<p>Microsoft Learn の各ページは RSS で更新通知を受け取れる。例として Windows Autopilot device preparation の要件ページは、ページ冒頭に RSS の URL が案内されている（S-41）。</p>
+
+<h2>4. 本書で扱わなかった領域</h2>
+<ul>
+  <li><strong>Windows 365 / Azure Virtual Desktop</strong>のプロビジョニング仕様と Cloud PC のサイズ体系。Intune との接点（ベースライン、登録制限の扱い、AVD マルチセッションの制約）のみ言及した。</li>
+  <li><strong>Microsoft Defender for Endpoint</strong> の検知・対応機能。Intune 側の設定管理（security settings management）と接続要件のみ扱った。</li>
+  <li><strong>Windows Autopatch</strong> のサービス内部仕様。共同管理の前提条件のみ言及した。</li>
+  <li><strong>Microsoft Entra ID の条件付きアクセス</strong>自体の仕様。コンプライアンス状態との連携部分のみ扱った。</li>
+  <li><strong>Intune for Education</strong> と<strong>政府機関向けクラウド（GCC High / DoD）</strong>の固有仕様。差分が生じる箇所（STIG ベースライン、Tunnel の対応、Remote Help の GCC エンドポイント、EAM の対応クラウド）のみ注記した。</li>
+  <li><strong>Copilot in Intune と各種 AI エージェント</strong>（Vulnerability Remediation Agent、Change Review Agent）の機能仕様。MAA との連携と ID 移行の期日のみ第24章に記載した。</li>
+  <li><strong>Microsoft Graph の Intune API リファレンス</strong>。本書は管理センターの設定値を対象とし、API のスキーマとスロットリング仕様は扱っていない。</li>
+</ul>
+
+<footer>
+<p>Microsoft Intune 出典一覧表（INT-SRC-2026-01 v1.0）／作成日 2026-09-19。<br>
+すべての出典の参照日は 2026-09-19。文書日付は各ページが宣言する <code>ms.date</code> と <code>updated_at</code> に基づく。</p>
+</footer>
+
+</div>
+</body>
+</html>

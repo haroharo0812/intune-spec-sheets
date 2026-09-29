@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Intune 技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / MICROSOFT INTUNE</p>
+  <h1>Microsoft Intune<br>技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>第I編 技術仕様書（INT-SPEC-2026-01）／第II編 パラメータシート（INT-PARAM-2026-01）／別冊 出典一覧表（INT-SRC-2026-01）</td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査対象</th><td>Microsoft Intune Plan 1 / Plan 2 / Intune Suite（EPM・Cloud PKI・Tunnel・Remote Help・Advanced Analytics・Enterprise App Management）、全対応プラットフォーム（Windows・iOS/iPadOS・macOS・Android・Linux・ChromeOS・tvOS・visionOS）の登録と構成、コンプライアンス、アプリ管理、アプリ保護ポリシー、Windows Update、エンドポイントセキュリティ、RBAC、ネットワーク要件、Configuration Manager 共同管理</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 43 件（すべて Microsoft Learn／参照日 2026-09-19）</td></tr>
+  </table>
+</div>
+
+<h2>文書構成</h2>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 25 章。MDM と MAM の 2 系統という前提整理から、ライセンス、対応プラットフォーム、プラットフォーム別の登録、構成プロファイル、チェックイン間隔、コンプライアンス、アプリ、MAM、更新、セキュリティ、スクリプト、Intune Suite、RBAC、レポート、ネットワーク、共同管理までを叙述形式で整理。年表と未確認事項も明記。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>18 区分・554 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典」の 7 列で一覧化。キーワード検索と区分フィルターを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊　出典一覧表</h3>
+    <p>全 43 出典の書誌情報（原題／文書日付／取得方法／URL／主な参照箇所）。採用方針、検索スニペット由来の 2 件の明示、四半期ごとの更新確認手順、扱わなかった領域を収録。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+</div>
+
+<h2>パラメータ区分一覧</h2>
+<table class="tbl">
+<thead><tr><th style="width:80px">区分</th><th style="width:250px">対象</th><th style="width:66px">件数</th><th>主な収録内容</th></tr></thead>
+<tbody>
+<tr><td class="id">ILC</td><td>ライセンス・プラン・アドオン</td><td class="num">28</td><td>Plan 1/2/Suite の階層、高度な機能 8 種、試用 90 日・250 人・1 回、デバイス専用ライセンスの 3 つの制限、ライセンスなし管理者 1,000 と入れ子除外</td></tr>
+<tr><td class="id">IPF</td><td>対応プラットフォーム・OS</td><td class="num">26</td><td>Supported/Allowed の定義、iOS 17.x・macOS 14.x、Android 10.0/8.0、Windows 10 EOS、S モードと Home の IME 非対応、クローンイメージ非対応</td></tr>
+<tr><td class="id">IEN</td><td>登録（共通・制限）</td><td class="num">27</td><td>デバイス数 1〜15、適用外シナリオ、15 分の割り当て処理、DEM 1,000／標準 15、初期化要否、登録時グループ化</td></tr>
+<tr><td class="id">IEA</td><td>Apple 登録</td><td class="num">35</td><td>APNs 365 日＋猶予 30 日、1 トークン 1,000 ポリシー、変更はリセットまで未反映、Shared iPad 24 ユーザー、デバイス名 63 文字、ポータルサイトの VPP 配布</td></tr>
+<tr><td class="id">IED</td><td>Android 登録</td><td class="num">18</td><td>DA 終了、AE 4 形態と AOSP、Intune アプリ 2025.11.01（2026-05-01）、GMS 不在時の 8 時間、Managed Home Screen の移行</td></tr>
+<tr><td class="id">IEW</td><td>Windows 登録・Autopilot</td><td class="num">22</td><td>MAM スコープ優先、device preparation はアプリ 25／スクリプト 10、Entra 参加のみ、Autopilot 登録済み端末との優先順位、診断 28 日</td></tr>
+<tr><td class="id">ICF</td><td>構成プロファイル・設定カタログ</td><td class="num">27</td><td>ユーザー／デバイススコープの適用表、競合の解決規則、削除時の挙動と 7 時間、カスタム OMA-URI はランダム適用、複製は割り当て非継承</td></tr>
+<tr><td class="id">ICP</td><td>コンプライアンス・条件付きアクセス</td><td class="num">34</td><td>未割り当ての既定「準拠」、有効期間 30 日（1〜120）、アクション 0〜365 日と 0.25 刻み、メール 6 時間・78／2,000 文字、廃棄は手動実行</td></tr>
+<tr><td class="id">IAP</td><td>アプリ管理（Win32・EAM・ストア）</td><td class="num">47</td><td>30 GB、対話型インストール非対応、再起動猶予 1,440／15／240 分、スーパーセデンス 10／11、自動更新 8〜16 時間、EAM のキャッシュ 1 時間と SLO</td></tr>
+<tr><td class="id">IMA</td><td>アプリ保護ポリシー（MAM）</td><td class="num">48</td><td>再試行 30 分／12／24 時間、PIN 4 桁・試行 5 回、オフライン 1,440 分・90 日、暗号化は FIPS 140-2 検証済み、Knox 構成証明の非 Samsung ブロック</td></tr>
+<tr><td class="id">IUP</td><td>Windows Update 管理</td><td class="num">22</td><td>延期 0〜30／0〜365、アンインストール 2〜60、期限 2〜30、猶予 0〜7、期限起点はスキャン検出時、EDU Restart の 70%</td></tr>
+<tr><td class="id">ISE</td><td>エンドポイントセキュリティ・ベースライン</td><td class="num">20</td><td>提供ベースラインとバージョン（25H2・Office 2512・Edge 139・OpenClaw・STIG）、旧版の読み取り専用化、VM 非推奨、CIS/NIST 準拠の否定</td></tr>
+<tr><td class="id">ISC</td><td>スクリプト・修復・IME</td><td class="num">32</td><td>IME 1.58.103.0、チェックイン 1 時間／8 時間の記載不一致、スクリプト 200 KB・30 分・3 回再試行、修復 200 個・2,048 文字・7 日レポート</td></tr>
+<tr><td class="id">ISU</td><td>Intune Suite・高度な機能</td><td class="num">52</td><td>EPM の昇格 5 種、Cloud PKI の CA 3 つ・CRL 7 日、Tunnel のサイジング表と 64,000 接続・Break and Inspect 非対応、Remote Help の無人制御要件</td></tr>
+<tr><td class="id">IRA</td><td>RBAC・スコープタグ・MAA</td><td class="num">36</td><td>組み込み 9 ロール、Entra ロール対応表、PIM 10 秒／15 分、スコープタグの 2 つの効果、MAA 7 種・3 日・50 除外・Role のデッドロック</td></tr>
+<tr><td class="id">IRP</td><td>レポート・監査・データ</td><td class="num">24</td><td>3 地域＋ローカル 3、所在は変更不可・移行は最大 24 か月、個人データ 30 日、監査 2 年、デバイスアクション 180 日、Autopilot 30 日</td></tr>
+<tr><td class="id">INW</td><td>ネットワーク・エンドポイント</td><td class="num">26</td><td>SSL 検査非対応の一覧、ID 別エンドポイント、地域別 CDN（macsidecar／imeswd）、Windows 11 の MAA エンドポイント、Remote Help の新ホスト</td></tr>
+<tr><td class="id">IOP</td><td>運用・デバイスアクション・共同管理</td><td class="num">30</td><td>Wipe 500／Retire 1,000／Delete 1,000（日）、一括 100 台、Retire/Wipe/Delete 優先、共同管理 7 ワークロード、割り当てフィルター 200／3,072 文字</td></tr>
+</tbody>
+</table>
+
+<h2>本文書一式の使い方</h2>
+<ol>
+  <li><strong>設計フェーズ</strong>：第I編で対象領域の構造と制約の背景を把握し、第II編で設計値を確定する。</li>
+  <li><strong>レビューフェーズ</strong>：第II編のパラメータ ID を設計書の根拠欄に記載し、別冊の URL で一次情報まで遡れる状態にする。</li>
+  <li><strong>運用フェーズ</strong>：別冊 3 章の手順で四半期ごとに出典の更新日を確認し、差分があれば第II編を改訂する。Intune は月次でサービスが更新されるため、他の Microsoft 製品より確認頻度を上げる必要がある。</li>
+</ol>
+
+<div class="warn">
+<p><strong>設計・運用でとくに注意すべき 10 点</strong></p>
+<ol style="margin-bottom:0">
+  <li><strong>コンプライアンスポリシー未割り当てデバイスの既定は「準拠」</strong>。条件付きアクセスと併用するなら必ず「非準拠」へ変更する。既定のままでは統制が効かない（<code>ICP-001</code>）。</li>
+  <li><strong>登録制限はセキュリティ機能ではない</strong>と公式が明記している。さらに Autopilot 自己展開・共同管理・ユーザーレス ADE など<strong>ユーザー主導でない登録には既定ポリシーしか適用されない</strong>（<code>IEN-002</code>／<code>IEN-009</code>）。</li>
+  <li><strong>デバイスアクションには 1 日あたりのテナント上限がある</strong>。Wipe 500／Retire 1,000／Delete 1,000 で、個別・一括・Graph API の累計である。大量入替は日数を分けて計画する（<code>IOP-001</code>〜<code>IOP-004</code>）。</li>
+  <li><strong>ADE の登録ポリシーは変更しても工場出荷時リセットまで反映されない</strong>。例外はデバイス名テンプレートのみ。方針変更は「新規端末から」が前提になる（<code>IEA-010</code>）。</li>
+  <li><strong>IME のチェックイン間隔は公式内で 1 時間と 8 時間の記載が食い違う</strong>。8 時間を前提に設計し、即時性が要るときは管理センターからの同期を使う（<code>ISC-005</code>／<code>ISC-006</code>）。</li>
+  <li><strong>SSL/TLS 検査を掛けてはならないエンドポイントがある</strong>。<code>*.manage.microsoft.com</code>、<code>*.dm.microsoft.com</code>、DHA／MAA、Defender、EPM、Microsoft Store API、Microsoft Tunnel のクライアント接続（<code>INW-003</code>／<code>INW-004</code>／<code>ISU-041</code>）。</li>
+  <li><strong>Windows 11 のデバイス正常性コンプライアンスはテナント所在別の MAA エンドポイントを使う</strong>。ブロックすると該当デバイスが非準拠になる（<code>INW-025</code>）。</li>
+  <li><strong>Intune が導入した Win32 アプリは、端末が管理対象外になっても自動削除されない</strong>。「登録済みデバイスで使用可能」で入れたアプリも、削除後に自動再インストールされない（<code>IAP-012</code>／<code>IAP-013</code>）。</li>
+  <li><strong>MAA は 2026-06 から Graph API 呼び出しにも適用される</strong>。承認ヘッダーのない自動化は HTTP 403 になる。即時対応が難しい場合はアクセスポリシーの除外（1 ポリシー 50 アプリ）で回避する（<code>IRA-030</code>／<code>IRA-028</code>）。</li>
+  <li><strong>テナントのデータ所在は後から変更できない</strong>。移行は申請可能だが完了まで最大 24 か月かかり、Cloud PKI 利用テナントには提供されない（<code>IRP-002</code>／<code>IRP-004</code>／<code>ISU-022</code>）。</li>
+</ol>
+</div>
+
+<h2>ファイル構成</h2>
+<table class="tbl">
+<thead><tr><th style="width:280px">ファイル</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>index.html</code></td><td>本ページ（表紙・文書構成・使い方）</td></tr>
+<tr><td><code>01_technical_spec.html</code></td><td>第I編 技術仕様書（全 25 章）</td></tr>
+<tr><td><code>02_parameter_sheet.html</code></td><td>第II編 パラメータシート（18 区分・554 行、フィルター機能付き）</td></tr>
+<tr><td><code>03_source_list.html</code></td><td>別冊 出典一覧表（43 件）</td></tr>
+<tr><td><code>assets/style.css</code></td><td>共通スタイル（印刷レイアウト対応）</td></tr>
+</tbody>
+</table>
+<p>各ファイルはブラウザーの印刷機能で PDF 化できるよう、印刷用スタイル（ヘッダー固定の解除、行分割の抑制）を適用している。</p>
+
+<footer>
+<p>Microsoft Intune 技術仕様書・パラメータシート一式 v1.0／作成日 2026-09-19。<br>
+記載内容はすべて Microsoft 公式ドキュメント（参照日 2026-09-19）に基づく。数値は変更される可能性があるため、適用前に別冊の URL で最新の記載を確認すること。公式の記載を確認できなかった値は <span class="tag dt">未確認</span>、公式内で記載が一致しない値は <span class="tag dt">記載不一致</span> として明示している。</p>
+</footer>
+
+</div>
+</body>
+</html>

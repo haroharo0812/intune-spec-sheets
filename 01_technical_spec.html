@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第I編 技術仕様書 — Microsoft Intune</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Microsoft Intune<br>技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>INT-SPEC-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>対象</th><td>Microsoft Intune Plan 1 / Plan 2 / Intune Suite（アドオン含む）、対応する全プラットフォーム（Windows・iOS/iPadOS・macOS・Android・Linux・ChromeOS・tvOS・visionOS）、Configuration Manager 共同管理、Windows Autopilot / Autopilot device preparation</td></tr>
+    <tr><th>対応文書</th><td>第II編 パラメータシート（INT-PARAM-2026-01）／別冊 出典一覧表（INT-SRC-2026-01）</td></tr>
+    <tr><th>出典方針</th><td>Microsoft 公式ドキュメント（Microsoft Learn）のみ。参照日はすべて 2026-09-19。</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+<h2>目次</h2>
+<ol>
+  <li><a href="#c1">本書の位置づけと読み方</a></li>
+  <li><a href="#c2">Intune の全体アーキテクチャ ― MDM と MAM の 2 系統</a></li>
+  <li><a href="#c3">ライセンス体系（Plan 1 / Plan 2 / Suite / アドオン）</a></li>
+  <li><a href="#c4">対応プラットフォームとサポートポリシー</a></li>
+  <li><a href="#c5">テナント基盤・データ所在・データ保持</a></li>
+  <li><a href="#c6">登録（Enrollment）の共通設計</a></li>
+  <li><a href="#c7">Windows の登録と Autopilot / device preparation</a></li>
+  <li><a href="#c8">Apple の登録（ADE・Configurator・User Enrollment）</a></li>
+  <li><a href="#c9">Android の登録（Android Enterprise・AOSP）</a></li>
+  <li><a href="#c10">Linux・ChromeOS・特殊デバイス</a></li>
+  <li><a href="#c11">デバイス構成（設定カタログ・テンプレート・カスタム）</a></li>
+  <li><a href="#c12">ポリシー配信とチェックイン間隔</a></li>
+  <li><a href="#c13">コンプライアンスと条件付きアクセス</a></li>
+  <li><a href="#c14">アプリ管理（Win32・EAM・ストア・LOB・VPP）</a></li>
+  <li><a href="#c15">アプリ保護ポリシー（MAM）</a></li>
+  <li><a href="#c16">Windows Update 管理（更新リング・期限）</a></li>
+  <li><a href="#c17">エンドポイントセキュリティとセキュリティベースライン</a></li>
+  <li><a href="#c18">スクリプト・修復・Intune 管理拡張（IME）</a></li>
+  <li><a href="#c19">Intune Suite と高度な機能</a></li>
+  <li><a href="#c20">RBAC・スコープタグ・多管理者承認（MAA）</a></li>
+  <li><a href="#c21">レポート・監査ログ・エンドポイント分析</a></li>
+  <li><a href="#c22">ネットワーク要件とプロキシ／TLS 検査の制約</a></li>
+  <li><a href="#c23">Configuration Manager 共同管理とテナント接続</a></li>
+  <li><a href="#c24">時間軸で管理すべき確定事項（2025〜2027）</a></li>
+  <li><a href="#c25">制約事項・未確認事項</a></li>
+</ol>
+</div>
+
+<h2 id="c1">第1章　本書の位置づけと読み方</h2>
+
+<h3>1.1 目的</h3>
+<p>本書は、Microsoft Intune を設計・構築・運用する際に必要となる仕様を、判断に使える粒度で整理した技術仕様書である。第II編のパラメータシートが「値」を、本書が「その値が何を意味し、設計上どこに効くか」を担当する。章末に対応するパラメータ区分 ID を示すので、設計書の根拠欄にはパラメータ ID を記載し、別冊の URL で一次情報まで遡れる状態を保つ想定である。</p>
+
+<h3>1.2 記載の原則</h3>
+<ul>
+  <li>数値はすべて Microsoft 公式ドキュメントに記載された値を採用し、出典 ID（<code>S-01</code> 形式）を第II編に記す。</li>
+  <li>公式ドキュメントに記載を確認できなかった値は、本文または第II編で <span class="tag dt">未確認</span> と明示する。推定値を既定値として記載しない。</li>
+  <li>「既定値」と「変更可能範囲」を区別する。変更できない値には <span class="tag dt">変更不可</span> を付す。</li>
+  <li>公式ドキュメント間で記載が食い違う値は、両方の記載を併記し、<span class="tag dt">記載不一致</span> として明示する（第12章・第18章に該当あり）。</li>
+  <li>製品名は 2026-09 時点の名称に統一する。旧名称（Microsoft Endpoint Manager、Proactive Remediations、Azure AD など）は初出時のみ併記する。</li>
+</ul>
+
+<h3>1.3 対象外</h3>
+<p>Windows 365 / Azure Virtual Desktop のプロビジョニング仕様、Microsoft Defender for Endpoint の検知・対応機能、Microsoft Entra ID の条件付きアクセス自体の仕様、Microsoft Purview、Windows Autopatch のサービス内部仕様は、Intune との接点が生じる範囲でのみ言及し、それぞれの詳細仕様は対象外とする。Intune for Education、政府機関向けクラウド（GCC High / DoD）は、制約の差分がある箇所のみ注記する。</p>
+
+<h2 id="c2">第2章　Intune の全体アーキテクチャ ― MDM と MAM の 2 系統</h2>
+
+<h3>2.1 2 つの管理面</h3>
+<p>Intune の管理対象は「登録されたデバイス（MDM）」と「登録されていないデバイス上のアプリ（MAM／アプリ保護ポリシー）」の 2 系統に分かれる。この 2 系統は<strong>適用経路・配信間隔・評価タイミング・利用できる機能がすべて異なる</strong>ため、設計段階で明確に分離しておく必要がある。</p>
+
+<table class="tbl">
+<thead><tr><th style="width:150px">観点</th><th>MDM（デバイス登録）</th><th>MAM（アプリ保護ポリシー）</th></tr></thead>
+<tbody>
+<tr><td>適用単位</td><td>デバイス（および紐づくユーザー）</td><td>アプリ内の「職場アカウント」の ID</td></tr>
+<tr><td>適用経路</td><td>OS の MDM チャネル（Windows は CSP、Apple は MDM プロトコル／DDM、Android は Android Management API）</td><td>アプリに組み込まれた Intune App SDK／MAM SDK</td></tr>
+<tr><td>配信の起点</td><td>プッシュ通知（WNS／APNs／FCM）＋定期チェックイン</td><td>アプリ起動時のサービス照会と再試行間隔</td></tr>
+<tr><td>標準の同期間隔</td><td>約 8 時間（メンテナンス同期。最短 6.5 時間に 1 回）</td><td>登録済みユーザーで通常 30 分程度</td></tr>
+<tr><td>ワイプ</td><td>完全消去（Wipe）／組織データのみ削除（Retire）</td><td>選択的ワイプ（アプリ内の組織データのみ）</td></tr>
+<tr><td>割り当てフィルター</td><td>マネージドデバイス用フィルター（全ワークロード）</td><td>マネージドアプリ用フィルター（アプリ保護・アプリ構成のみ）</td></tr>
+<tr><td>デバイス専用ライセンス</td><td>利用可（用途限定）</td><td><strong>利用不可</strong>（アプリ保護ポリシーはデバイス専用サブスクリプションでは非対応）</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<p><strong>設計上の要点</strong>：アプリ保護ポリシー（MAM）は Intune の<strong>ユーザーライセンス</strong>が必要で、デバイス専用サブスクリプションでは使えない。また条件付きアクセスもデバイス専用ライセンスでは対象外である。キオスク・共有端末をデバイスライセンスで賄う設計を採る場合、その端末群には CA による制御が掛けられないことを前提に別の統制手段を用意する必要がある（<code>ILC-010</code>〜<code>ILC-013</code>）。</p>
+</div>
+
+<h3>2.2 管理コンソールと API</h3>
+<p>管理操作は Microsoft Intune 管理センターから行う。自動化は Microsoft Graph の Intune リソース経由で行い、管理センターの操作と同じ権限モデル（Intune RBAC）が適用される。多管理者承認（MAA）が有効なテナントでは、<strong>サービスプリンシパルによる Graph 呼び出しも承認対象となり、承認ヘッダーがない呼び出しは HTTP 403 を返す</strong>（2026-06 適用開始）。既存の自動化スクリプトはこの時点で影響を受ける（<code>IRA-030</code>）。</p>
+
+<h3>2.3 クライアント側のコンポーネント</h3>
+<ul>
+  <li><strong>Windows</strong>：OS 標準の MDM クライアント（omadmclient）に加え、Win32 アプリ／PowerShell スクリプト／修復／エンドポイント分析などを担う <strong>Intune 管理拡張（IME）</strong> が自動導入される。EPM を使う場合はさらに <code>Microsoft EPM Agent Service</code> が導入される。</li>
+  <li><strong>Apple</strong>：OS 標準の MDM／DDM。ポータルサイト（Company Portal）アプリは登録と自己解決の入口。</li>
+  <li><strong>Android</strong>：Android Enterprise は Google の Android Management API 経由。ポータルサイトアプリ（Android では App Protection Policy 受信にも必須）と Microsoft Intune アプリ（フルマネージド系）の 2 種類がある。</li>
+  <li><strong>Linux</strong>：Microsoft Intune アプリと Microsoft Edge を用いた登録。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：ILC / IPF / IOP</p>
+
+<h2 id="c3">第3章　ライセンス体系（Plan 1 / Plan 2 / Suite / アドオン）</h2>
+
+<h3>3.1 3 階層のプラン</h3>
+<p>Intune の機能は 3 つのプランに整理されている。ドキュメントと管理センターはこの名称でどの機能にどのプランが必要かを示す。</p>
+
+<table class="tbl">
+<thead><tr><th style="width:190px">プラン</th><th>位置づけ</th><th>主な内容</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Intune Plan 1</td><td>基本サービス</td><td>クラウドベースの統合エンドポイント管理（デバイスとアプリ）</td></tr>
+<tr><td>Microsoft Intune Plan 2</td><td>Plan 1 に加算</td><td>高度なエンドポイント管理機能。<strong>Remote Help と Advanced Analytics を含む</strong></td></tr>
+<tr><td>Microsoft Intune Suite</td><td>Plan 1 に加算</td><td>高度な管理機能とセキュリティ機能を統合。<strong>Plan 2 を含む</strong></td></tr>
+</tbody>
+</table>
+
+<p>多くの組織は Plan 1〜Suite を直接購入するのではなく、Microsoft 365 E3 / E5 / E7 などのバンドル経由で入手する。<strong>どのバンドルに何が含まれるかと価格は、Learn ではなく公式の価格ページ（aka.ms/MicrosoftIntunePricing）が唯一の情報源</strong>とされており、Learn 上には金額の記載がない。本書も金額は扱わない（<code>ILC-001</code>〜<code>ILC-004</code>）。</p>
+
+<h3>3.2 高度な機能（アドオン）</h3>
+<p>Microsoft が「advanced capabilities（高度な機能）」として列挙しているのは次の 8 つである。これらは Plan 2、Intune Suite、および一部の Microsoft 365 バンドルで提供される。</p>
+
+<table class="tbl">
+<thead><tr><th style="width:290px">機能</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>Android デバイスのファームウェア更新（OTA）</td><td>ユーザー操作なしで Android デバイスのファームウェアを無線配信（Samsung Knox E-FOTA 連携を含む）</td></tr>
+<tr><td>特殊デバイス管理</td><td>AR/VR ヘッドセット、大型スマートスクリーン、会議室デバイスの管理</td></tr>
+<tr><td>Microsoft Tunnel for MAM</td><td>Intune に登録していない Android / iOS デバイスへ Tunnel VPN を拡張</td></tr>
+<tr><td>Advanced Analytics</td><td>エンドポイント体験を分析するための高度な分析機能</td></tr>
+<tr><td>Remote Help</td><td>RBAC 付きのクラウドベース リモート支援</td></tr>
+<tr><td>Microsoft Cloud PKI</td><td>マネージド CA による証明書の発行・更新・失効</td></tr>
+<tr><td>Endpoint Privilege Management（EPM）</td><td>最小権限運用と、承認されたタスクのみの昇格</td></tr>
+<tr><td>Enterprise App Management（EAM）</td><td>Microsoft ホストの Enterprise App Catalog から Win32 アプリを配信</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<p><strong>試用（トライアル）の条件は共通で固定されている</strong>：期間 90 日／最大 250 ユーザー／1 テナントにつき 1 機能 1 回のみ／終了後 30 日の猶予期間。猶予期間を過ぎると管理センターから当該機能が消える（<code>ILC-020</code>〜<code>ILC-023</code>）。試用開始には Global 管理者または課金管理者が必要である。</p>
+</div>
+
+<h3>3.3 デバイス専用サブスクリプション</h3>
+<p>キオスク、専用端末、電話ルーム端末、IoT など特定ユーザーに紐づかないデバイス向けに「デバイス専用サブスクリプション」がある。適用されるのは次の登録方法に限られる。</p>
+<ul>
+  <li>Windows Autopilot 自己展開モード</li>
+  <li>Apple 自動デバイス登録（ユーザー アフィニティなし）</li>
+  <li>Apple School Manager（ユーザー アフィニティなし）</li>
+  <li>Apple Configurator（ユーザー アフィニティなし）</li>
+  <li>Android Enterprise 専用（dedicated）</li>
+  <li>デバイス登録マネージャー（DEM）アカウントによる登録</li>
+</ul>
+<p>デバイスライセンスで登録した端末では<strong>アプリ保護ポリシー・条件付きアクセス・ユーザーベースの機能（メール／予定表など）が利用できない</strong>。逆に、Intune ユーザーライセンスを持たないユーザーがサインインしていても、デバイス対象のポリシー・アプリ・管理アクションは処理される。</p>
+
+<h3>3.4 ライセンスなし管理者アクセス</h3>
+<p>2021-07 より後に作成されたテナントでは、管理者は Intune ライセンスなしで管理センターにサインインできる（既定で有効）。2021-07 以前のテナントは <strong>[Tenant administration] &gt; [Roles] &gt; [Administrator Licensing] &gt; [Allow access to unlicensed admins]</strong> を手動で有効化する必要があり、<strong>この操作は取り消せない</strong>。</p>
+<div class="warn">
+<p><strong>ライセンスなし管理者の 3 つの制約</strong>（<code>ILC-014</code>〜<code>ILC-016</code>）</p>
+<ol style="margin-bottom:0">
+  <li>1 セキュリティグループあたり最大 1,000 名まで。これを超える場合はグループを分割する。</li>
+  <li><strong>入れ子グループのメンバーは対象外</strong>。入れ子構成を維持する場合、その中の管理者は Intune ライセンスが必要。</li>
+  <li>アクセス変更の反映に最大 48 時間かかる。</li>
+</ol>
+</div>
+
+<h3>3.5 共同管理（Configuration Manager）のライセンス</h3>
+<p>Intune を含むライセンスの多くは、サブスクリプションが有効な間 Configuration Manager の使用権も付与する。Configuration Manager 管理下の既存デバイスをユーザー操作なしで大量に Intune へ登録する「自動登録」を使う場合、必要なのは各ユーザーへの <strong>Microsoft Entra ID P1 または P2</strong> と Intune Plan 1（Intune に自動的に含まれる）であり、<strong>この経路については個別の Intune ライセンス割り当ては不要</strong>とされている。ただし他の登録シナリオでは Intune ライセンスの割り当てが必要である（<code>ILC-017</code>〜<code>ILC-019</code>）。</p>
+
+<p class="tag">対応パラメータ区分：ILC</p>
+
+<h2 id="c4">第4章　対応プラットフォームとサポートポリシー</h2>
+
+<h3>4.1 「サポート対象」と「登録可能」の区別</h3>
+<p>Apple プラットフォームについて、Intune は 2 段階のサポート区分を使い分けている。この区別は設計上きわめて重要である。</p>
+<ul>
+  <li><strong>Supported（サポート対象）</strong>：直近 3 世代の OS。登録でき、該当するすべての Intune 機能を利用でき、新機能も動作する。</li>
+  <li><strong>Allowed（許可）</strong>：サポート対象の 3 世代よりさらに 3 世代以内の非サポートバージョン。登録でき対象機能も使えるが、<strong>期待どおり動作する保証はない</strong>。</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th style="width:230px">プラットフォーム</th><th style="width:240px">サポート対象</th><th>登録は許可</th></tr></thead>
+<tbody>
+<tr><td>iOS/iPadOS（ユーザー アフィニティあり）</td><td>17.x 以降</td><td>—</td></tr>
+<tr><td>macOS（ユーザー アフィニティあり）</td><td>14.x 以降</td><td>—</td></tr>
+<tr><td>iOS/iPadOS（アフィニティなし）</td><td>17.x 以降</td><td>15.x 以降</td></tr>
+<tr><td>macOS（アフィニティなし）</td><td>14.x 以降</td><td>12.x 以降</td></tr>
+</tbody>
+</table>
+<p>アプリ保護ポリシーとアプリ構成については、<strong>iOS/iPadOS 17.x 以降が必須</strong>である。</p>
+
+<h3>4.2 Android</h3>
+<p>Android は管理方式によって最低バージョンが分かれる。</p>
+<ul>
+  <li><strong>Android 10.0 以降</strong>：ユーザーベースの管理方式（個人所有の仕事用プロファイル、会社所有の仕事用プロファイル、フルマネージド、AOSP ユーザーベース、デバイス管理者）。</li>
+  <li><strong>Android 8.0 以降</strong>：ユーザーレスの管理方式（Android Enterprise 専用、AOSP ユーザーレス）。</li>
+  <li>アプリ保護ポリシーおよび「マネージドアプリ」アプリ構成ポリシーは <strong>Android 10.0 以上</strong>が必要。</li>
+  <li>Samsung KNOX Standard 3.0 以上。Knox 非対応の Samsung 機種は標準 Android として登録される（公式に機種一覧あり）。</li>
+</ul>
+<div class="warn">
+<p><strong>Android デバイス管理者（DA）は廃止済み</strong>。GMS（Google Mobile Services）を利用できるデバイスでは <strong>2024-12 に提供を終了</strong>しており、現在は利用できない。GMS のない一部の Android 15 以前のデバイス向けにサポートとドキュメントが残るのみである。Microsoft Teams Android デバイスはこの要件の対象外で引き続きサポートされる（<code>IED-001</code>〜<code>IED-003</code>）。</p>
+</div>
+
+<h3>4.3 Windows</h3>
+<p>サポート対象は Windows 11 の Home / S / Pro / Pro Education / Education / Enterprise / IoT Enterprise 各エディション、Windows 365 上の Windows 10/11 Cloud PC、Windows 10 LTSC 2019/2021 および Windows 11 LTSC 2024（Enterprise / IoT Enterprise）、Windows Holographic for Business である。</p>
+<ul>
+  <li><strong>Windows 10 は 2025-10-14 にサポート終了</strong>し、Intune 上は「allowed」扱い。登録も対象機能の利用もできるが、動作は保証されず挙動が変わりうる。</li>
+  <li><strong>UWF（Unified Write Filter）有効デバイスの管理は現在未対応</strong>。</li>
+  <li>IME は <strong>Windows Home と S モードでは動作しない</strong>（S モードは非ストアアプリを実行できないため）。結果として Win32 アプリ・PowerShell スクリプト・修復・カスタムコンプライアンス・エンドポイント分析がこれらの端末では機能しない。</li>
+  <li><strong>登録済み端末のクローンイメージ利用は非対応</strong>。物理・仮想（AVD を含む）を問わず、登録トークン／ID トークンが複製されると登録または同期が必ず失敗する。</li>
+</ul>
+
+<h3>4.4 Linux / ChromeOS</h3>
+<ul>
+  <li><strong>Linux</strong>：Ubuntu Desktop 24.04 / 26.04 LTS（GNOME デスクトップ環境）、Ubuntu LTS 24.04 / 26.04、Red Hat Enterprise Linux 9 / 10。</li>
+  <li><strong>ChromeOS</strong>：Chrome Enterprise コネクタ経由で管理。<strong>アプリ保護ポリシーは ChromeOS では非対応</strong>。</li>
+</ul>
+
+<h3>4.5 管理センターの対応ブラウザー</h3>
+<p>Microsoft Edge（最新版）、Safari（最新版・Mac のみ）、Chrome（最新版）、Firefox（最新版）。Apple MDM プッシュ証明書の作成・更新もこれらのブラウザーで行う必要がある。</p>
+
+<p class="tag">対応パラメータ区分：IPF</p>
+
+<h2 id="c5">第5章　テナント基盤・データ所在・データ保持</h2>
+
+<h3>5.1 データの所在（Geo）</h3>
+<p>Intune は全 Microsoft データセンターに展開されているわけではない。提供地域は次のとおり。</p>
+<ul>
+  <li><strong>北米</strong>（米国内のデータセンター）</li>
+  <li><strong>欧州</strong>（EU データ境界内：EU および EFTA のデータセンターのみ）</li>
+  <li><strong>アジア太平洋</strong>（オーストラリア、香港特別行政区、インド、日本、シンガポール、韓国）</li>
+  <li>ローカル地域として<strong>オーストラリア・インド・スイス</strong></li>
+</ul>
+<div class="warn">
+<p><strong>テナントのデータ所在は Entra ディレクトリの国／地域の値で決まり、後から変更できない</strong>。既存テナントの所在は管理センターの [Tenant administration] &gt; [Tenant status] で確認する。データ所在の移行（Data residency option）はサポート依頼で申請でき追加費用はないが、<strong>申請期間終了後、完了まで最大 24 か月かかる</strong>。移行中は一部機能が使えず、ダウンタイムはデータ量と利用機能に依存する。<strong>Cloud PKI 利用テナントにはデータ所在オプションが提供されていない</strong>（<code>IRP-020</code>〜<code>IRP-024</code>／<code>ISU-018</code>）。</p>
+</div>
+<p>なお CDN のようにグローバル動作が前提の機能、および登録・コンプライアンス通知メールは Geo の外で処理されうる。通知メールはソブリンクラウドの顧客は当該国内、EMEA の顧客は EMEA 内、それ以外は北米で処理される。プレビュー／ベータ機能は通常米国に保存され、グローバルに保存されることもある。</p>
+
+<h3>5.2 データ保持</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">対象</th><th>保持／削除</th></tr></thead>
+<tbody>
+<tr><td>Intune が収集した個人データ</td><td>削除後、一般に <strong>30 日以内</strong>に削除される</td></tr>
+<tr><td>監査ログ（セキュリティ目的）</td><td>最長 <strong>2 年</strong>保持。Graph API で 2 年分を取得可能。管理センターの UI では過去 1 年／1 か月／1 週／1 日の範囲で絞り込み</td></tr>
+<tr><td>デバイスアクション レポート</td><td>過去 <strong>180 日</strong>分</td></tr>
+<tr><td>デバイス割り当て状態レポート</td><td>生成後 <strong>3 日</strong>間有効。以後は再生成が必要</td></tr>
+<tr><td>Autopilot 展開レポート</td><td>直近 <strong>30 日</strong>分</td></tr>
+<tr><td>Autopilot device preparation 自動診断</td><td><strong>28 日</strong>間保持後に削除</td></tr>
+<tr><td>MAM 登録アプリ</td><td>直近 <strong>90 日</strong>チェックインがないアプリは MAM サービスから自動的に登録解除されうる</td></tr>
+</tbody>
+</table>
+<p>監査は全顧客で有効化されており<strong>無効化できない</strong>。作成・更新・削除・割り当て・リモートアクションが監査イベントを生成する。</p>
+
+<h3>5.3 テナント構成の確認</h3>
+<p>MDM 機関、ライセンス済みユーザー数、Intune ライセンス総数、テナントの所在（例：<em>North America 0501</em>）は [Tenant administration] &gt; [Tenant status] の [Tenant details] タブで確認する。<strong>テナント所在は macOS 向けアプリ／スクリプト配信 CDN、IME 用 CDN、Windows 11 の Device Health Attestation（MAA）エンドポイントの選択に直結する</strong>ため、ファイアウォール設計の前に必ず確認する（第22章）。</p>
+
+<p class="tag">対応パラメータ区分：IRP / INW</p>
+
+<h2 id="c6">第6章　登録（Enrollment）の共通設計</h2>
+
+<h3>6.1 登録制限の 2 種類</h3>
+<p>Intune の登録制限は「デバイスプラットフォーム制限」と「デバイス数制限」の 2 種類で、それぞれに既定ポリシーが 1 つ用意されている。上位優先度のポリシーを割り当てるまで、すべてのユーザー登録とユーザーレス登録に既定ポリシーが適用される。</p>
+<div class="warn">
+<p><strong>登録制限はセキュリティ機能ではない</strong>と公式に明記されている。侵害されたデバイスは属性を偽装しうるため、悪意のないユーザーに対する best-effort の障壁として位置づけられている。</p>
+</div>
+
+<h4>デバイス数制限</h4>
+<p>1 人が登録できるデバイス数を <strong>1〜15</strong> の範囲で設定する。ただし次の Windows 登録シナリオは共有デバイスモードを使うため<strong>デバイス数制限を適用できない</strong>。</p>
+<ul>
+  <li>共同管理での登録</li>
+  <li>グループポリシー（GPO）による登録</li>
+  <li>Microsoft Entra 参加による登録（一括登録を含む）</li>
+  <li>Windows Autopilot による登録</li>
+  <li>デバイス登録マネージャー（DEM）による登録</li>
+</ul>
+<p>これらに上限を設けたい場合は、Microsoft Entra ID 側のデバイス設定でハード上限を構成する。</p>
+
+<h4>デバイスプラットフォーム制限</h4>
+<p>プラットフォーム、OS バージョン（最小／最大）、製造元（Android のみ）、所有形態（個人所有）で登録をブロックできる。OS バージョン制限は Android DA / Android Enterprise 個人所有の仕事用プロファイル / iOS/iPadOS については<strong>ポータルサイトアプリ経由の登録に限って</strong>有効で、Windows は制限なく適用される。</p>
+<div class="note">
+<p><strong>15 分の反映遅延</strong>：デバイスプラットフォーム制限は割り当てフィルターを使用する。Microsoft Entra と Intune 間のユーザー・グループ・フィルター割り当ての処理は<strong>通常 15 分以内</strong>で、即時ではない。ユーザーをグループに追加した直後に登録させると意図しない制限が適用されうる（<code>IEN-006</code>）。</p>
+</div>
+
+<h3>6.2 ユーザー主導でない登録には既定ポリシーが適用される</h3>
+<p>登録制限が適用されるのは<strong>ユーザー主導の登録のみ</strong>である。次のシナリオはユーザー主導ではないため、優先度付きポリシーではなく<strong>既定ポリシーが強制的に適用される</strong>。</p>
+<ul>
+  <li>Windows Autopilot 自己展開モード、事前プロビジョニング展開</li>
+  <li>Windows Configuration Designer による一括登録</li>
+  <li>共同管理での登録（Entra デバイストークンで登録されるため）</li>
+  <li>ユーザーレスの Apple 自動デバイス登録</li>
+  <li>Azure Virtual Desktop / Windows 365</li>
+  <li>Android Enterprise 会社所有専用デバイス</li>
+</ul>
+
+<h3>6.3 所有形態の既定値</h3>
+<table class="tbl">
+<thead><tr><th style="width:180px">プラットフォーム</th><th>既定の分類</th><th>「会社所有」と見なす条件</th></tr></thead>
+<tbody>
+<tr><td>iOS/iPadOS</td><td>個人所有</td><td>シリアル番号または IMEI で会社デバイス識別子に登録済み／ADE 経由で登録</td></tr>
+<tr><td>macOS</td><td>個人所有</td><td>シリアル番号で会社デバイス識別子に登録済み／ADE 経由で登録</td></tr>
+<tr><td>Windows</td><td>—</td><td>Autopilot／GPO・ConfigMgr 自動登録／一括プロビジョニング パッケージ／DEM アカウント</td></tr>
+</tbody>
+</table>
+<p>個人所有 Windows デバイスの登録をブロックすると、Intune は新規 Windows 登録要求が会社登録として承認されているかを検査し、承認されないものをブロックする。<strong>Windows セットアップ中や設定アプリからの Entra 参加に伴う自動 MDM 登録、Autopilot for existing devices 経由の登録は、Autopilot 登録済みでない限りブロックされる</strong>（管理者がデバイス単位で制御できないため）。</p>
+
+<h3>6.4 デバイス登録マネージャー（DEM）</h3>
+<p>大量のデバイスを登録・準備する用途では DEM を使う。DEM アカウントは<strong>最大 1,000 台</strong>の会社所有デバイスを登録・管理できる。対して<strong>標準の非管理者アカウントは 15 台まで</strong>。ただし Apple 自動デバイス登録など DEM アカウントと互換性のない登録方法があるため、採用前に確認が必要である（<code>IEN-010</code>／<code>IEN-011</code>）。</p>
+
+<h3>6.5 登録前の初期化要否</h3>
+<p>他社 MDM から移行する場合、先に登録解除が必要である。さらに次のプラットフォームは<strong>Intune 登録前に工場出荷時リセットが必須</strong>である。</p>
+<table class="tbl">
+<thead><tr><th style="width:400px">プラットフォーム</th><th>初期化</th></tr></thead>
+<tbody>
+<tr><td>Android Enterprise 会社所有の仕事用プロファイル（COPE）／フルマネージド（COBO）／専用（COSU）</td><td>必要</td></tr>
+<tr><td>iOS/iPadOS（ADE）／tvOS（ADE）／visionOS（ADE）／macOS（ADE）</td><td>必要</td></tr>
+<tr><td>Android Enterprise 個人所有の仕事用プロファイル（BYOD）／Android DA／iOS/iPadOS（BYOD）／macOS（BYOD）／Linux／Windows</td><td>不要</td></tr>
+</tbody>
+</table>
+
+<h3>6.6 登録時グループ化（Enrollment time grouping）</h3>
+<p>動的デバイスグループは登録後の処理が必要なため、グループ追加までアプリとポリシーが配信されない。公式が推奨する代替は 3 つある。</p>
+<ol>
+  <li><strong>ユーザーグループ</strong>：セットアップ前にメンバーが確定しているため遅延しない。</li>
+  <li><strong>割り当てフィルター</strong>：グループメンバーシップ処理に依存せず、デバイスのチェックイン時に直接評価される。<em>All devices</em> のような広いグループにフィルターを適用するのが高速で予測可能。</li>
+  <li><strong>登録時グループ化</strong>：登録<em>後</em>ではなく登録<em>中</em>にセキュリティグループへ追加するため、初回チェックインで配信される。Apple ADE 登録ポリシーと Windows Autopilot device preparation で利用する。<strong>静的な Microsoft Entra セキュリティグループのみ選択可能</strong>で、カスタム RBAC ロールの「enrollment time device membership assignment」権限が必要。</li>
+</ol>
+
+<p class="tag">対応パラメータ区分：IEN</p>
+
+<h2 id="c7">第7章　Windows の登録と Autopilot / device preparation</h2>
+
+<h3>7.1 Windows の登録方式</h3>
+<table class="tbl">
+<thead><tr><th style="width:250px">方式</th><th>用途と要件</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Entra 参加＋自動登録</td><td>OOBE または設定アプリから職場アカウントで参加。所有形態が「会社所有」に変わり、個人所有では使えない管理機能が利用可能になる</td></tr>
+<tr><td>Windows Autopilot（ユーザー駆動／自己展開）</td><td>ユーザー駆動は Entra 参加・Entra ハイブリッド参加の両方、自己展開は Entra 参加のみ。<strong>Microsoft Entra ID P1 / P2 が必要</strong>。ハイブリッド参加には Intune Connector for Active Directory の導入とドメインコントローラーへの到達性が必要</td></tr>
+<tr><td>Windows Autopilot device preparation</td><td>Entra 参加のみ。登録時グループ化を用いる新方式（7.2）</td></tr>
+<tr><td>共同管理（Configuration Manager）</td><td>既存 ConfigMgr 環境からワークロード単位で移行（第23章）</td></tr>
+<tr><td>グループポリシーによる登録</td><td>Entra ハイブリッド参加デバイスをユーザー操作なしでバックグラウンド登録（スケジュールタスク経由）</td></tr>
+<tr><td>一括プロビジョニング パッケージ</td><td>Windows Configuration Designer で作成。再イメージ不要で大量登録</td></tr>
+<tr><td>BYOD（職場アカウント追加／ポータルサイト／M365 アプリのサインイン）</td><td>Entra 登録済みデバイスとして管理</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><strong>MAM スコープが MDM に優先する</strong>：Intune の自動登録構成でユーザーに対し MDM ユーザースコープと MAM ユーザースコープの両方が有効な場合、<strong>MAM が優先され、デバイスは Intune に登録・管理されない</strong>。BYOD Windows の設計で見落としやすい分岐である（<code>IEW-008</code>）。</p>
+</div>
+
+<h3>7.2 Windows Autopilot device preparation</h3>
+<p>Autopilot device preparation は、登録時グループ化を中核にした新しい展開プロファイルである。従来の Autopilot＋登録状態ページ（ESP）とは要件も挙動も異なる。</p>
+
+<table class="tbl">
+<thead><tr><th style="width:230px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>OS 要件</td><td>Windows 11 24H2 以降／23H2 または 22H2 は KB5035942 以降が必要</td></tr>
+<tr><td>Cloud PC</td><td>Windows 11 24H2 は KB5052093 以降。カスタムイメージは 2025-03 以降のメディアを使用</td></tr>
+<tr><td>エディション</td><td>Windows 11 Pro / Pro Education / Pro for Workstations / Enterprise / Education / Enterprise LTSC</td></tr>
+<tr><td>ID</td><td><strong>Microsoft Entra 参加のみ</strong>（ハイブリッド参加は非対応）</td></tr>
+<tr><td>OOBE 中に配信できるアプリ</td><td><strong>最大 25 個</strong>のマネージドアプリ（LOB と Win32 の混在が可能）</td></tr>
+<tr><td>OOBE 中に配信できるスクリプト</td><td><strong>最大 10 本</strong>の PowerShell スクリプト</td></tr>
+<tr><td>ポリシー</td><td>デバイスグループに割り当てたポリシーは同期されるが、<strong>展開中に適用されたかは追跡されない</strong>（展開中でも展開後でもありうる）</td></tr>
+<tr><td>ユーザー権限</td><td>既定でユーザーは標準（非管理者）ユーザーになる</td></tr>
+<tr><td>診断データ</td><td><code>lgmsapeweu.blob.core.windows.net</code> へアップロード。<strong>28 日間</strong>保持</td></tr>
+<tr><td>プロキシ</td><td><strong>Intune ポリシーによるプロキシ設定の配布は完全にはサポートされない</strong>。プロキシサーバー側で構成する</td></tr>
+<tr><td>ネットワーク（最小）</td><td>インターネット DNS 解決、全ホストへの TCP 80 / 443、UDP 123（NTP）</td></tr>
+<tr><td>認証</td><td>OOBE 中のスマートカード認証・証明書ベース認証は非対応</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<p><strong>Autopilot 登録済みデバイスとの優先順位</strong>：デバイスが Autopilot デバイスとして登録済みの場合、どちらの展開が動くかは「デバイスの関連付け（device association）状態」で決まる。<strong>テナントに関連付けられていなければ Autopilot プロファイルが優先し、関連付けられていれば device preparation が動く</strong>。関連付けずに device preparation を使いたい場合は、先に Autopilot からデバイスを登録解除する必要がある（<code>IEW-020</code>）。</p>
+</div>
+
+<div class="note">
+<p><strong>アプリ種別の混在に関する既知の落とし穴</strong>：Windows Autopilot（従来型）の登録中に Win32 アプリと LOB アプリの導入を混在させると、両者が同時に Trusted Installer サービスを使おうとして競合し、アプリ導入が失敗することがある。一方で <strong>Autopilot device preparation では Win32 と LOB の混在がサポートされている</strong>（<code>IAP-030</code>）。また、<strong>自動更新（auto-update）を有効にした Enterprise App Catalog アプリは、ESP／device preparation のブロッキングアプリとして指定できない</strong>（<code>IAP-047</code>）。</p>
+</div>
+
+<h3>7.3 Autopilot device preparation に必要な RBAC 権限</h3>
+<p>専用のカスタムロールを作る場合、次の権限が必要である：デバイス構成（読み取り・削除・割り当て・作成・更新）、登録プログラム（enrollment time device membership assignment）、マネージドアプリ（読み取り）、モバイルアプリ（読み取り）、組織（読み取り）。</p>
+
+<p class="tag">対応パラメータ区分：IEW / IEN</p>
+
+<h2 id="c8">第8章　Apple の登録（ADE・Configurator・User Enrollment）</h2>
+
+<h3>8.1 前提となる証明書とトークン</h3>
+<table class="tbl">
+<thead><tr><th style="width:250px">資格情報</th><th>有効期間と運用上の要点</th></tr></thead>
+<tbody>
+<tr><td>Apple MDM プッシュ証明書（APNs）</td><td><strong>365 日</strong>。年 1 回の更新が必須。<strong>期限切れ後 30 日間の猶予期間</strong>がある。作成に使ったのと<strong>同じ Apple ID で更新しなければならない</strong>。個人の Apple ID ではなく、複数人で監視できる配布リスト等の会社メールアドレスを使うことが推奨されている</td></tr>
+<tr><td>Apple 登録プログラム トークン（ADE トークン／.p7m）</td><td>有効なトークンが必要。ADE 登録の前提</td></tr>
+<tr><td>Apple VPP／Apple Business Manager ロケーション トークン</td><td><strong>365 日</strong>（1 年）。Intune は既定で<strong>1 日 1 回</strong>ライセンスを同期し、手動同期も可能。Apple Business Manager サービスとの同期は既定で 1 日 2 回<span class="tag dt">検索スニペット由来</span></td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>証明書・トークンの失効は登録停止に直結する</strong>。MDM プッシュ証明書が失効すると iOS/iPadOS・macOS の管理そのものが止まる。VPP トークンが期限切れ、またはポータルサイトの VPP ライセンス残数が不足すると<strong>デバイスの登録がブロックされる</strong>。Intune はトークンの期限切れ間近とライセンス残数低下をアラートする（<code>IEA-001</code>〜<code>IEA-006</code>）。Managed Apple ID へフェデレーションする場合は、既存の APNS 証明書の移行について Apple への連絡が必要である。</p>
+</div>
+
+<h3>8.2 自動デバイス登録（ADE）の登録ポリシー</h3>
+<p>ADE の登録ポリシーは <strong>1 登録トークンあたり 1,000 個</strong>まで作成できる。デバイスがアクティブになる前にポリシーを割り当てておく必要があり、<strong>既定ポリシーを早期に設定しておくこと</strong>が推奨されている。Apple Business / School Manager から同期されたデバイスにポリシーが割り当てられていない状態で電源を入れると、登録は失敗する。</p>
+<div class="warn">
+<p><strong>既存の登録ポリシーを変更しても、割り当て済みデバイスには工場出荷時リセットと再アクティベーションを行うまで新しい設定が反映されない。</strong>例外は<strong>デバイス名テンプレートの設定のみ</strong>で、これは次回チェックイン時に反映される（<code>IEA-010</code>）。</p>
+</div>
+
+<h4>主な構成項目</h4>
+<ul>
+  <li><strong>ユーザー アフィニティ</strong>：あり／なし／Microsoft Entra ID 共有モード。ありの場合の認証方法は「ポータルサイト」または「Setup Assistant with modern authentication」。<strong>Microsoft は後者を推奨し、レガシー認証は非推奨</strong>としている。</li>
+  <li><strong>Supervised（監視モード）</strong>：管理オプションが増え、アクティベーションロックが既定で無効化される。大量展開では ADE による監視モード化が推奨。Apple Shared iPad は監視必須。未監視で登録した端末を監視モードにするには Apple Configurator と Mac への USB 接続が必要。</li>
+  <li><strong>ロックされた登録（Locked enrollment）</strong>：管理プロファイルの削除ボタンを隠し、ユーザーによる登録解除を不可能にする。Entra 共有モードでは「はい」が必要。<strong>Apple Business 経由で購入していない端末を後から ADE に追加した場合、アクティベーション後 30 日間は削除ボタンが見える</strong>。</li>
+  <li><strong>Await final configuration</strong>：Setup Assistant の最後にロック画面を挟み、重要なデバイス構成ポリシーの適用を待つ。新規登録ポリシーの<strong>既定値は「はい」</strong>、既存ポリシーの既定値は「いいえ」。<strong>適用されるのはデバイス構成ポリシーのみでアプリは含まれない</strong>。Microsoft の製品検証では大半の端末が 15 分以内に解放されたが、<strong>最小／最大の時間制限は設けられていない</strong>。</li>
+  <li><strong>デバイス名テンプレート</strong>：変数込みで<strong>63 文字以内</strong>。例：<code>{{DEVICETYPE}}-{{SERIAL}}</code>。</li>
+</ul>
+
+<h4>Apple Shared iPad の数値</h4>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>キャッシュする最大ユーザー数</td><td>32 GB / 64 GB デバイスで最大 <strong>24 ユーザー</strong></td></tr>
+<tr><td>画面ロック後にパスワードを要求するまでの秒数</td><td>0 / 60 / 300 / 900 / 3600 / 14400 のいずれか（iPadOS 13.0 以降）</td></tr>
+<tr><td>非アクティブでユーザーセッションを終了するまでの秒数</td><td>最小 <strong>30</strong>。空欄または 0 で終了しない（iPadOS 14.5 以降）</td></tr>
+<tr><td>一時セッションを終了するまでの秒数</td><td>最小 <strong>30</strong>。空欄または 0 で終了しない（iPadOS 14.5 以降）</td></tr>
+<tr><td>必要な OS</td><td>iPadOS 13.4 以降（iPhone は非対応。iPadOS 13.3 以前の iPad も非対応で、誤送信するとワイプが必要）</td></tr>
+</tbody>
+</table>
+<p>Shared iPad を有効にすると、<strong>アクティベーション後の Setup Assistant ペインは構成に関わらずすべて自動でスキップされる</strong>。一時セッションのみを要求する設定を「はい」にすると、キャッシュユーザー数・画面ロック後パスワード・セッション終了秒数の 3 設定は無効化される。一時セッションの有無を後から変更するには<strong>端末の完全リセットが必要</strong>である。</p>
+
+<h3>8.3 ポータルサイトアプリの配布方法（ADE 特有の制約）</h3>
+<div class="warn">
+<p>ADE では<strong>ポータルサイトを App Store 版ではなく Intune 経由（VPP アプリ・デバイスライセンス）で配布しなければならない</strong>。App Store 版は ADE と互換性がなく、自動更新と可用性が得られない。自動更新を有効にするには、アプリトークンの設定で「Automatic app updates」を「はい」に変更する。</p>
+<p style="margin-bottom:0">さらに、登録ポリシーで「Install Company Portal」を「はい」にした場合、<strong>Intune が初回登録時にアプリ構成ポリシー設定を自動でプッシュする</strong>。同じ構成を手動で配布すると競合し、すでにインストール済みの管理ポリシーのダウンロードをユーザーに要求する誤った表示が出る（<code>IEA-024</code>）。</p>
+</div>
+
+<h3>8.4 Setup Assistant 画面の既知の制限</h3>
+<p><strong>iOS/iPadOS 14.5 以降では「Passcode」と「Touch ID and Face ID」の画面が正しく動作しない</strong>。両方を非表示にし、パスコードを必須にしたい場合はデバイス構成ポリシーまたはコンプライアンスポリシーで要求する。</p>
+
+<h3>8.5 その他の Apple 登録方式</h3>
+<ul>
+  <li><strong>Apple Configurator</strong>：Setup Assistant 登録（端末をワイプし、シリアル番号を管理センターに入力）と直接登録（ワイプせず、ユーザーに紐づかない＝共有／キオスク向け）の 2 経路。Mac への有線接続が必須。</li>
+  <li><strong>Apple User Enrollment</strong>：個人所有 iOS/iPadOS 向け。管理データとアプリを個人データと別ボリュームに分離する。iOS/iPadOS 15 以降の User Enrollment では<strong>自動的に DDM（宣言型デバイス管理）が使われ</strong>、DDM が動作しない場合に標準 MDM プロトコルへフォールバックする。</li>
+  <li><strong>Apple Device Enrollment</strong>：個人所有 iOS/iPadOS 向けで、User Enrollment より構成の制御幅が広い（パスコード要件をより細かく指定できるなど）。</li>
+  <li><strong>macOS BYOD</strong>：ポータルサイトアプリからユーザーが開始。</li>
+</ul>
+<div class="note">
+<p><strong>ADE 端末ではポータルサイトからの「デバイスの削除」「出荷時リセット」は、ロックされた登録の設定に関わらず常に利用不可</strong>である。ポータルサイト Web サイトからも削除できない（<code>IEA-016</code>）。</p>
+</div>
+
+<h3>8.6 登録制限との相互作用</h3>
+<div class="warn">
+<p>登録制限の既定の「All Users」ポリシーで iOS/iPadOS プラットフォームをブロックすると、<strong>ユーザーの構成に関わらず ADE 登録が失敗し、デバイスは「Invalid Profile」と表示される</strong>。会社管理デバイスのみ登録させたい場合は、プラットフォームごとブロックするのではなく<strong>「個人所有」のみをブロックする</strong>（<code>IEA-030</code>）。</p>
+</div>
+
+<p class="tag">対応パラメータ区分：IEA / IEN</p>
+
+<h2 id="c9">第9章　Android の登録（Android Enterprise・AOSP）</h2>
+
+<h3>9.1 前提</h3>
+<p>すべての Android Enterprise 管理オプション（個人所有の仕事用プロファイル、会社所有の仕事用プロファイル、フルマネージド、専用）には、<strong>Intune と managed Google Play アカウントの接続</strong>が必要である。GMS を持たない AOSP デバイスには AOSP 用の登録方法を使う。</p>
+<div class="warn">
+<p><strong>中国では GMS が利用できない</strong>ため、Intune 管理下のデバイスは Play Integrity Verdict、Google Play ストアからのアプリ管理、Android Enterprise 機能といった GMS 依存機能を利用できない。さらに Android 版ポータルサイトは GMS を使って Intune サービスと通信するため、<strong>一部のタスクに最大 8 時間かかることがある</strong>（<code>IED-020</code>／<code>IED-021</code>）。</p>
+</div>
+
+<h3>9.2 登録方式の一覧</h3>
+<table class="tbl">
+<thead><tr><th style="width:260px">方式</th><th>位置づけ</th></tr></thead>
+<tbody>
+<tr><td>個人所有の仕事用プロファイル（BYOD）</td><td>ユーザーがポータルサイトアプリから登録。仕事用プロファイルを分離。管理対象は仕事用プロファイル内のアプリとデータのみ。初期化不要</td></tr>
+<tr><td>会社所有の仕事用プロファイル（COPE）</td><td>私的利用も認める会社所有端末。ユーザーは Microsoft Intune アプリから登録。初期化必須</td></tr>
+<tr><td>フルマネージド（COBO）</td><td>業務専用の会社所有端末。1 ユーザーが紐づく。デバイス全体を管理。初期化必須</td></tr>
+<tr><td>専用（COSU）</td><td>デジタルサイネージ、券売、在庫管理などの単一用途／キオスク。初期化必須</td></tr>
+<tr><td>AOSP 会社所有ユーザーレス</td><td>GMS を持たない AOSP 端末。ユーザーに紐づかない共有端末（図書室・実験室など）</td></tr>
+<tr><td>AOSP 会社所有ユーザー関連付け</td><td>GMS を持たない AOSP 端末。1 ユーザーが紐づく業務専用端末</td></tr>
+<tr><td>Google ゼロタッチ登録</td><td>大量登録・リモートワーカー向け。事前準備した端末が電源投入で自動的にフルマネージドとして登録される</td></tr>
+<tr><td>Samsung Knox Mobile Enrollment</td><td>Samsung 端末の自動登録。Samsung サーバーへのアクセス許可が必要な場合がある</td></tr>
+</tbody>
+</table>
+
+<h3>9.3 個人所有 Android のブロックと COPE の関係</h3>
+<p>既定では Android Enterprise 仕事用プロファイルの設定と Android DA の設定は同一である。<strong>個人デバイスでの Android Enterprise 仕事用プロファイル登録をブロックすると、会社所有デバイスのみが「個人所有の仕事用プロファイル」で登録できる</strong>状態になる。両 Android プラットフォームを許可したグループでは、仕事用プロファイル対応端末は仕事用プロファイルで、非対応端末は Android DA プラットフォームで登録される（DA は現在 GMS 端末では利用不可）。</p>
+
+<h3>9.4 Android Management API への移行</h3>
+<p>2026 年時点で、個人所有の仕事用プロファイル デバイスについて <strong>Android Management API（AMAPI）の採用が進行中</strong>である。あわせて、Microsoft Intune アプリ（Android 版）は <strong>2026-05-01 以降、バージョン 2025.11.01 以上が必須</strong>となり、それ未満ではサインインが失敗する。影響範囲は [Apps] &gt; [Monitor] &gt; [Discovered apps] で Microsoft Intune アプリを確認することで把握できる（<code>IED-030</code>／<code>IED-031</code>）。</p>
+
+<h3>9.5 Managed Home Screen の構成方法変更</h3>
+<p>Managed Home Screen の<strong>ロックタスクモードのパスワードは、アプリ構成ポリシーでは構成できなくなった</strong>。デバイス構成プロファイルのロックタスクモード パスワード ポリシーへ移行する必要がある。対象は Android Enterprise COBO / COSU（<code>IED-032</code>）。</p>
+
+<p class="tag">対応パラメータ区分：IED / IEN</p>
+
+<h2 id="c10">第10章　Linux・ChromeOS・特殊デバイス</h2>
+
+<h3>10.1 Linux</h3>
+<p>Linux デスクトップの登録は<strong>管理センター側で有効化する操作が不要</strong>で、常時有効である。BYOD シナリオでユーザーが自分で登録し、Microsoft Edge から業務リソースへアクセスできるようになる。<strong>登録制限は Linux には適用されない</strong>。カスタムコンプライアンス設定は Ubuntu Desktop 24.04 / 26.04 LTS および RHEL 9 / 10 で利用できる。</p>
+
+<h3>10.2 ChromeOS</h3>
+<p>ChromeOS を Intune で管理するには、まず <strong>Chrome Enterprise コネクタ</strong>を構成し、Google 管理コンソールからデバイスを登録する。Intune 側からは限定的なアクションのみが可能で、利用できるのは「Deprovision（Google 管理ポリシーの削除）」「Lost mode（Chrome Enterprise では Disabled と呼ばれる）」「Restart」「Wipe（ユーザープロファイルのみ削除／工場出荷時リセット＝Powerwash）」の 4 つである。<strong>再登録には工場出荷時リセットが必要</strong>で、Powerwash 前にデプロビジョニングしておかないと Wi-Fi 接続時に自動で再登録される。<strong>アプリ保護ポリシーは ChromeOS で非対応</strong>。</p>
+
+<h3>10.3 tvOS / visionOS</h3>
+<p>tvOS 10.2 以降、visionOS 1.1 以降が Wipe の対象となっており、ADE による登録に対応する。利用できるデバイスアクションは限定的で、tvOS は Delete / Rename / Restart / Retire / Sync / Wipe、visionOS は Delete / Remote lock / Remove passcode / Retire / Sync / Wipe である。設定カタログでは tvOS / visionOS 向けに Apple Configurator や Apple Profile Manager で作成したファイルをインポートできるが、<strong>変数（プレースホルダー）は非対応</strong>である。</p>
+
+<h3>10.4 仮想デスクトップ</h3>
+<p>Azure Virtual Desktop と Windows 365 は登録制限の観点で「ユーザー主導でない登録」に分類され、既定ポリシーが適用される。AVD マルチセッションでは<strong>トークンローミングを無効化</strong>する必要があり、クローンイメージの利用は非対応である。Win32 アプリのスーパーセデンス（上位置換）は、<strong>AVD マルチセッションではシステムコンテキスト（デバイスベース）のアプリでのみサポートされる</strong>（<code>IAP-041</code>）。</p>
+
+<p class="tag">対応パラメータ区分：IPF / IEN</p>
+
+<h2 id="c11">第11章　デバイス構成（設定カタログ・テンプレート・カスタム）</h2>
+
+<h3>11.1 設定カタログとテンプレートの使い分け</h3>
+<p>構成プロファイルの作成方法は「設定カタログ」と「テンプレート」の 2 つである。</p>
+<ul>
+  <li><strong>テンプレート</strong>：キオスク、VPN、Wi-Fi など<strong>論理的にまとまった設定群</strong>。グルーピングを使いたい場合に選ぶ。</li>
+  <li><strong>設定カタログ</strong>：<strong>利用可能な設定をすべて一覧化</strong>し、必要な設定だけを選んで追加する。オンプレミスの GPO に近い粒度で構成したい場合の移行先として位置づけられている。</li>
+</ul>
+<p>設定カタログの対応プラットフォームは Android Enterprise、Android (AOSP)、iOS/iPadOS、macOS、tvOS、visionOS、Windows 10 and later。Windows の設定は CSP から、Apple の設定は Apple の Profile-Specific Payload Keys から直接生成される。Apple の DDM も設定カタログに組み込まれている。設定の全リストは <code>IntunePMFiles/DeviceConfig</code> GitHub リポジトリで公開されている。</p>
+
+<h3>11.2 「未構成（マイナス記号）」の意味</h3>
+<p>設定カタログで設定を追加すると、OS の既定値と同じ既定値が入る。マイナス記号（−）を選ぶと「未構成」と同義になり、次の 3 つが起きる。</p>
+<ol>
+  <li>Intune はその設定を変更・更新しない（管理対象から外れる）。</li>
+  <li>設定がポリシーから削除され、次回ポリシーを開いたときには表示されない（再追加は可能）。</li>
+  <li>次回デバイスがチェックインしたとき、デバイス上でその設定のロックが解除され、他のポリシーまたはユーザーが変更できるようになる。</li>
+</ol>
+
+<h3>11.3 ユーザースコープとデバイススコープ</h3>
+<p>設定名に <code>(User)</code> / <code>(Device)</code> のタグが付く設定は、適用先のスコープを示す。ユーザースコープは <code>HKEY_CURRENT_USER</code>、デバイススコープは <code>HKEY_LOCAL_MACHINE</code> に書き込まれる。割り当て先のグループ種別とスコープの組み合わせで挙動が変わる。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">ポリシーのスコープ</th><th style="width:150px">割り当て先</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>デバイススコープ</td><td>デバイス</td><td>そのデバイスの全ユーザーに適用</td></tr>
+<tr><td>デバイススコープ</td><td>ユーザー</td><td>当該ユーザーのサインインと同期後、デバイスの全ユーザーに適用</td></tr>
+<tr><td>ユーザースコープ</td><td>デバイス</td><td>そのデバイスの全ユーザーに適用（GPO のループバック「マージ」に相当）</td></tr>
+<tr><td>ユーザースコープ</td><td>ユーザー</td><td>そのユーザーのみに適用</td></tr>
+<tr><td colspan="2">同一設定を両スコープで割り当てた場合</td><td><strong>ユーザースコープがデバイススコープに優先する</strong></td></tr>
+</tbody>
+</table>
+<p>初回チェックインの早い段階ではユーザーハイブが存在しないことがあり、その場合ユーザースコープ設定が「適用されません（not applicable）」と表示されることがある。これは想定内の挙動である。</p>
+
+<h3>11.4 競合の解決規則</h3>
+<table class="tbl">
+<thead><tr><th style="width:290px">競合の組み合わせ</th><th>適用される値</th></tr></thead>
+<tbody>
+<tr><td>コンプライアンスポリシー vs 構成プロファイル（同一設定）</td><td><strong>コンプライアンスポリシーが常に優先</strong></td></tr>
+<tr><td>コンプライアンスポリシー同士</td><td><strong>最も制限の強い</strong>設定が適用</td></tr>
+<tr><td>構成ポリシー同士</td><td><strong>競合として表示される。手動で解決が必要</strong>（自動解決されない）</td></tr>
+<tr><td>アプリ保護ポリシー同士</td><td>最も制限の強い値。ただし数値入力欄（PIN 試行回数など）は「推奨設定」で作成したときと同じ値になる。先に適用済みのポリシーが優先し、後から配信されたものが競合として表示される</td></tr>
+<tr><td>カスタム iOS/macOS プロファイル、カスタム OMA-URI</td><td><strong>Intune はペイロードを評価しない（配信手段にすぎない）</strong>。競合すると <strong>Apple はランダムに設定を適用する</strong></td></tr>
+</tbody>
+</table>
+<div class="note">
+<p>管理センターでは、グループポリシー分析、エンドポイントセキュリティ、セキュリティベースラインなど<strong>複数の場所で構成ポリシーが作成できる</strong>。競合が出た場合は、設定した可能性のあるすべての場所を確認する必要がある。</p>
+</div>
+
+<h3>11.5 プロファイル削除時の挙動（タトゥーイング）</h3>
+<p>プロファイルを削除する、または割り当てグループからデバイスを外すと、設定は次のように扱われる。</p>
+<ul>
+  <li><strong>Wi-Fi・VPN・証明書・メールのプロファイル</strong>：対応する登録済みデバイスすべてから削除される。</li>
+  <li><strong>Android</strong>：その他のプロファイル種別の設定は<strong>デバイスから削除されない</strong>。</li>
+  <li><strong>iOS/iPadOS</strong>：音声ローミングの許可／データローミングの許可／ローミング中の自動同期の許可を除き、すべての設定が削除される。</li>
+  <li><strong>Windows</strong>：CSP 依存。設定を削除する CSP と、設定を残す CSP（タトゥーイング）がある。削除後に Entra ユーザーがサインインして同期する必要がある。</li>
+</ul>
+<p>ユーザーをグループから外した場合、設定が削除されるまで<strong>7 時間以上かかることがある</strong>（管理センターの割り当てからの削除と、プラットフォーム別のポリシー更新サイクルの両方を経るため）。また、より制限の緩いプロファイルを適用するには、<strong>Android・iOS/iPadOS・Windows で端末の廃棄（Retire）と再登録が必要になる場合がある</strong>。</p>
+
+<h3>11.6 ポリシーのインポート／エクスポートと複製</h3>
+<p>設定カタログのポリシーは JSON でエクスポートでき、インポートして新しいポリシーを作成できる。複製（Duplicate）は設定構成とスコープタグを引き継ぐが、<strong>割り当ては引き継がない</strong>。</p>
+
+<p class="tag">対応パラメータ区分：ICF</p>
+
+<h2 id="c12">第12章　ポリシー配信とチェックイン間隔</h2>
+
+<p>本章は Intune 設計でもっとも誤解の多い領域である。デバイスの同期には 3 種類あり、それぞれ起動条件が異なる。</p>
+
+<h3>12.1 変更ベースの同期（Change-based）</h3>
+<p>ポリシー・プロファイル・アプリの割り当て（解除）、更新、削除、Entra グループメンバーシップの変更などが、デバイスへの同期通知を引き起こす。オンラインのデバイスに Intune が通知を出し、<strong>通知時間は即時から数時間まで変動し、プラットフォームによっても異なる</strong>。アプリを「利用可能（available）」として追加するような変更は、即時通知を発生させない。オフラインまたは切断されたデバイスは通知を受け取れず、次回の同期でポリシーを取得する。</p>
+<p>プッシュ通知を受け取るには、デバイスが特定のネットワークエンドポイント（Windows は WNS、Apple は APNs、Android は FCM）に到達できる必要がある。</p>
+
+<h3>12.2 クライアント起動の同期（Client initiated）</h3>
+<table class="tbl">
+<thead><tr><th style="width:230px">種別</th><th>間隔</th></tr></thead>
+<tbody>
+<tr><td>メンテナンス同期（全プラットフォーム）</td><td>推定 <strong>約 8 時間ごと</strong></td></tr>
+<tr><td>メンテナンス同期の下限</td><td>クライアントのスケジュールとは独立に、<strong>6.5 時間に 1 回まで</strong>しか許可されない</td></tr>
+</tbody>
+</table>
+<p>新規登録直後は、構成・コンプライアンス・非準拠チェックのために頻度が上がる。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">プラットフォーム</th><th>推定の更新サイクル</th></tr></thead>
+<tbody>
+<tr><td>Android、AOSP</td><td>3 分ごとを 15 分間 → 15 分ごとを 2 時間 → 以降約 8 時間ごと</td></tr>
+<tr><td>iOS/iPadOS</td><td>15 分ごとを 1 時間 → 以降約 8 時間ごと</td></tr>
+<tr><td>macOS</td><td>15 分ごとを 1 時間 → 以降約 8 時間ごと</td></tr>
+<tr><td>Windows</td><td>3 分ごとを 15 分間 → 15 分ごとを 2 時間 → 以降約 8 時間ごと</td></tr>
+</tbody>
+</table>
+
+<h3>12.3 単一デバイスの同期（Single device）</h3>
+<ul>
+  <li><strong>エンドユーザー操作</strong>：ポータルサイト Web サイトまたはアプリでのコンプライアンス状態の確認、ポリシー／プロファイル更新の同期、アプリのインストール。</li>
+  <li><strong>管理者操作</strong>：管理センターからのデバイス同期、リモートロック、パスコードのリセットなど。<strong>Remote Help によるリモート支援はデバイスのチェックインを引き起こさない</strong>。</li>
+</ul>
+<p>Windows で「同期」を実行すると、MDM チェックインと IME チェックインの<strong>両方</strong>が開始され、構成ポリシー処理、アプリ検出と展開状態の更新、スクリプトと修復の処理などが横断的に実行される。進捗はデバイス概要ペインの [Device sync status] タブで追跡できる。</p>
+
+<h3>12.4 IME のチェックイン間隔（記載不一致）</h3>
+<div class="warn">
+<p><span class="tag dt">記載不一致</span> <strong>Intune 管理拡張（IME）のチェックイン間隔について、公式ドキュメント間で記載が食い違っている。</strong></p>
+<ul style="margin-bottom:0">
+  <li>Win32 アプリ管理のページ（S-05）：「Intune 管理拡張エージェントは<strong>1 時間ごと</strong>（またはサービス／デバイスの再起動時）に新しい Win32 アプリ割り当てをチェックする」</li>
+  <li>IME のページ（S-14）：「IME は<strong>8 時間ごと</strong>に新規／更新されたインストールを Intune サービスに確認する。このチェックインは MDM のチェックインとは独立している」</li>
+  <li>修復のページ（S-15）：クライアントが修復スクリプトのポリシーを取得するのは「デバイスまたは IME サービスの再起動後」「ユーザーのサインイン後」「<strong>8 時間に 1 回</strong>（IME サービス開始時点を基準とした固定スケジュール。ユーザーのサインインではスケジュールは変わらない）」</li>
+</ul>
+</div>
+<p>設計上は<strong>8 時間を前提に計画し、即時性が必要な場面では管理センターからの同期または Company Portal の [Sync] を使う</strong>のが安全である。</p>
+
+<h3>12.5 アプリ保護ポリシー（MAM）の配信タイミング</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">ユーザーの状態</th><th style="width:170px">再試行間隔</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>テナントがオンボードされていない</td><td>24 時間</td><td>アプリ保護は有効化されない</td></tr>
+<tr><td>ユーザーが未ライセンス</td><td>12 時間（Android は APP SDK 5.6.0 未満だと 24 時間）</td><td>同上</td></tr>
+<tr><td>ユーザーにアプリ保護ポリシーが未割り当て</td><td>12 時間</td><td>同上</td></tr>
+<tr><td>ポリシーはあるがアプリが定義されていない</td><td>12 時間</td><td>同上</td></tr>
+<tr><td>Intune MAM に登録成功</td><td><strong>通常 30 分</strong>（Intune サービスが負荷に応じて決定）</td><td>ポリシー設定どおりに適用され、この間隔で更新</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><strong>再試行にはアプリの実際の利用が必要</strong>である。再試行間隔が 24 時間でユーザーが 48 時間後にアプリを起動した場合、SDK は 48 時間後に再試行する。ネットワーク接続の問題で登録が失敗した場合は加速された再試行間隔が使われ、<strong>60 分に達するまで間隔を伸ばし、以後は 60 分間隔で成功するまで再試行</strong>する。</p>
+</div>
+
+<h3>12.6 コンプライアンスの再評価とクライアント駆動評価</h3>
+<p>コンプライアンス評価はデバイスのチェックインとポリシー更新サイクルに依存する。ただし Windows については<strong>クライアント駆動のコンプライアンス評価</strong>が追加されており、ファイアウォール、ウイルス対策、BitLocker、Defender の状態、OS ビルド、リアルタイム保護、セキュアブートといったコンプライアンス シグナルの変化を検出したデバイスが、スケジュールされたチェックインを待たずに自ら再評価を要求できる（2026-09 時点）。</p>
+
+<h3>12.7 ポータルサイトの登録修復フロー</h3>
+<p><strong>デバイスが 30 日以上 Intune と正常にチェックインしていない場合</strong>（または「Lost contact」で非準拠になっている場合）、ユーザーがポータルサイトにサインインすると登録修復フローに入る。Intune はもう一度チェックインを試み、それも失敗すると<strong>retire コマンドを発行し、ユーザーが手動で再登録できる状態にする</strong>（<code>ICP-030</code>）。</p>
+
+<p class="tag">対応パラメータ区分：ICF / ICP / IMA / ISC</p>
+
+<h2 id="c13">第13章　コンプライアンスと条件付きアクセス</h2>
+
+<h3>13.1 テナント全体のコンプライアンス ポリシー設定</h3>
+<table class="tbl">
+<thead><tr><th style="width:300px">設定</th><th style="width:120px">既定値</th><th>範囲・意味</th></tr></thead>
+<tbody>
+<tr><td>コンプライアンスポリシーが未割り当てのデバイスを次としてマーク</td><td><strong>準拠（Compliant）</strong></td><td>準拠／非準拠。<strong>既定はセキュリティ機能がオフの状態</strong>。条件付きアクセスと併用するなら「非準拠」へ変更する</td></tr>
+<tr><td>コンプライアンス状態の有効期間（日）</td><td><strong>30</strong></td><td><strong>1〜120</strong>。この期間内にすべての受信済みポリシーについて状態を報告できないデバイスは非準拠として扱われる。デバイス側の設定名は「Is active」</td></tr>
+<tr><td>拡張ジェイルブレイク検出</td><td>—</td><td>iOS/iPadOS 向け</td></tr>
+</tbody>
+</table>
+
+<h3>13.2 非準拠時のアクション</h3>
+<p>すべてのコンプライアンスポリシーには「デバイスを非準拠としてマーク」が既定アクションとして組み込まれ、<strong>スケジュールは 0 日（即時）</strong>である。この既定アクションは削除できないが、スケジュールは変更でき、変更した分が猶予期間になる。</p>
+<table class="tbl">
+<thead><tr><th style="width:240px">アクション</th><th>対応プラットフォーム</th></tr></thead>
+<tbody>
+<tr><td>デバイスを非準拠としてマーク（既定・削除不可）</td><td>Intune がサポートする全プラットフォーム</td></tr>
+<tr><td>エンドユーザーにメールを送信</td><td>全プラットフォーム</td></tr>
+<tr><td>非準拠デバイスをリモートロック</td><td>Android DA / AOSP / Android Enterprise 全形態 / iOS/iPadOS / macOS</td></tr>
+<tr><td>デバイスを廃棄リストに追加</td><td>Android DA / AOSP / Android Enterprise 全形態 / iOS/iPadOS / macOS / Windows</td></tr>
+<tr><td>エンドユーザーにプッシュ通知を送信</td><td>Android DA / Android Enterprise 全形態 / iOS/iPadOS</td></tr>
+</tbody>
+</table>
+
+<h4>スケジュールの指定方法</h4>
+<ul>
+  <li>範囲は<strong>非準拠後 0〜365 日</strong>。0 は即時。</li>
+  <li>管理センターは<strong>整数と 0.25 刻みの小数</strong>を受け付ける（0.25 = 6 時間、0.5 = 12 時間）。<strong>0.33（8 時間）のような他の小数値は Microsoft Graph からのみ設定できる</strong>。</li>
+  <li>同じアクションを複数回追加でき、それぞれ別のスケジュールを持てる。</li>
+</ul>
+
+<h4>メール通知の仕様</h4>
+<ul>
+  <li>送信元は <code>microsoft-noreply@microsoft.com</code>。<strong>このアドレスからの配信をブロックするメールボックスポリシーがあると通知が届かない</strong>。</li>
+  <li>非準拠としてマークされてから<strong>6 時間以内</strong>の送信が見込まれる。</li>
+  <li>Intune はユーザープロファイルのメールアドレスを使う（UPN ではない）。<strong>メールアドレスが登録されていなければ通知は送信されない</strong>。</li>
+  <li>件名は<strong>78 文字</strong>まで、本文は<strong>2,000 文字</strong>まで。</li>
+  <li>使える変数は <code>{{UserName}}</code>／<code>{{DeviceName}}</code>／<code>{{DeviceId}}</code>／<code>{{OSAndVersion}}</code>。</li>
+  <li>サポートされる HTML タグは <code>&lt;a&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;b&gt;</code> <code>&lt;u&gt;</code> <code>&lt;ol&gt;</code> <code>&lt;ul&gt;</code> <code>&lt;li&gt;</code> <code>&lt;p&gt;</code> <code>&lt;br&gt;</code> <code>&lt;code&gt;</code> <code>&lt;table&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;td&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;th&gt;</code> のみ。<strong>CSS や一覧外のタグを含むメッセージはプレーンテキストとして送信される</strong>。リンクは HTTPS URL のみ。</li>
+  <li>改行は Windows スタイルのみ <code>&lt;br&gt;</code> に変換される。macOS / Linux の改行は無視されるため、<code>&lt;br&gt;</code> を明示する。</li>
+</ul>
+
+<div class="note">
+<p><strong>「デバイスを廃棄リストに追加」は自動的に廃棄しない</strong>。管理センターの [Devices] &gt; [Compliance] &gt; [Retire noncompliant devices] タブに一覧されるだけで、<strong>管理者が明示的に廃棄を実行して初めて</strong>会社データの削除と Intune 管理からの除外が行われる。確認ダイアログでの承認も必要である（<code>ICP-020</code>）。</p>
+</div>
+
+<div class="warn">
+<p><strong>プッシュ通知は配信保証がない</strong>。Intune、ポータルサイトアプリ、Microsoft Intune アプリのいずれもプッシュ通知の配信を保証しておらず、数時間遅れることも、届かないこともある。<strong>緊急の連絡手段として使ってはならない</strong>。また、1 つのポリシー内で同じ日に複数のプッシュ通知をスケジュールしても、その日は 1 通しか送られない。逆に、同じ条件・同じスケジュールの複数ポリシーがあると、同じデバイスに同じ日に複数通届く。</p>
+</div>
+
+<h3>13.3 サードパーティのコンプライアンス パートナー管理デバイス</h3>
+<p>デバイス コンプライアンス管理パートナーが管理するデバイスでは、<strong>「メール送信」「リモートロック」「廃棄リストに追加」「プッシュ通知」の 4 アクションがサポートされない</strong>。またデバイスグループを対象にした場合、これらのデバイスはコンプライアンス アクションを受け取れない。</p>
+
+<h3>13.4 非準拠設定の扱い（修復と検疫）</h3>
+<p>非準拠時の挙動は 2 種類に分かれる。</p>
+<ul>
+  <li><strong>Remediated（修復）</strong>：OS がコンプライアンスを強制する。例：PIN の設定をユーザーに強制。</li>
+  <li><strong>Quarantined（検疫）</strong>：OS が強制しない。条件付きアクセスポリシーが適用されていればデバイスがブロックされ、ポータルサイトがユーザーに問題を通知する。</li>
+</ul>
+<table class="tbl">
+<thead><tr><th style="width:230px">設定</th><th>Remediated となるプラットフォーム</th><th>Quarantined となるプラットフォーム</th></tr></thead>
+<tbody>
+<tr><td>デバイス暗号化</td><td>iOS 8.0 以降（PIN 設定による）</td><td>Android 系、macOS 10.11 以降、Linux、Windows</td></tr>
+<tr><td>PIN／パスワード構成</td><td>iOS 8.0 以降、macOS 10.11 以降、Windows</td><td>Android 系、Linux</td></tr>
+<tr><td>ジェイルブレイク／root 化</td><td>—</td><td>Android 系、iOS 8.0 以降（設定項目ではない）</td></tr>
+<tr><td>最小／最大 OS バージョン</td><td>—</td><td>Android 系、iOS、macOS、Windows（Linux は Allowed Distros で判定）</td></tr>
+<tr><td>Windows 正常性構成証明</td><td>—</td><td>Windows</td></tr>
+<tr><td>メールプロファイル</td><td>—</td><td>iOS 8.0 以降、macOS 10.11 以降（Android・Linux・Windows は対象外）</td></tr>
+</tbody>
+</table>
+
+<h3>13.5 カスタム コンプライアンス設定</h3>
+<p>組み込みのコンプライアンス設定を拡張する仕組み。対応プラットフォームは <strong>Linux（Ubuntu Desktop 24.04 / 26.04 LTS、RHEL 9 / 10）、macOS、Windows</strong>。Windows では検出スクリプトの実行に IME が必要となるため、IME の前提条件（S モード・Home 非対応など）がそのまま制約となる。</p>
+
+<h3>13.6 条件付きアクセスとの連携</h3>
+<p>デバイスが Intune に登録されると Microsoft Entra ID に登録され、コンプライアンス状態が Entra ID へ報告される。条件付きアクセスのアクセス制御を「デバイスは準拠としてマークされている必要がある」に設定すると、この状態を使って許可／ブロックが決まる。<strong>条件付きアクセスによる制御は、コンプライアンスポリシー内の「非準拠時のアクション」とは独立した別の仕組み</strong>である点に注意する。</p>
+
+<p class="tag">対応パラメータ区分：ICP</p>
+
+<h2 id="c14">第14章　アプリ管理（Win32・EAM・ストア・LOB・VPP）</h2>
+
+<h3>14.1 Win32 アプリの基本仕様</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>アプリサイズの上限</td><td><strong>1 アプリあたり 30 GB</strong></td></tr>
+<tr><td>パッケージ形式</td><td>Microsoft Win32 Content Prep Tool で <code>.intunewin</code> 形式へ変換</td></tr>
+<tr><td>対応アーキテクチャ</td><td>32 ビット Windows、64 ビット Windows、ARM64。Windows S モードデバイスにも対応</td></tr>
+<tr><td>デバイス要件</td><td>Intune 登録済みかつ Entra 登録／参加／ハイブリッド参加のいずれか。Enterprise / Pro / Education エディション</td></tr>
+<tr><td>PowerShell スクリプト インストーラー</td><td>コマンドラインの代わりにスクリプトをアップロード可能。<strong>50 KB 以内</strong>。アプリインストーラーと同じコンテキスト（システムまたはユーザー）で実行され、戻り値でインストール成否を判定</td></tr>
+<tr><td>スーパーセデンス グラフの最大ノード数</td><td><strong>11</strong>（置換するアプリ・置換されるアプリ・関連するすべてのアプリの合計）。ただしスーパーセデンス チェーンの最大は <strong>10 ノード</strong>と記載</td></tr>
+<tr><td>1 アプリが持てる上位置換アプリ数（自動更新）</td><td><strong>最大 10</strong></td></tr>
+<tr><td>配信最適化</td><td>既定で有効。ピアツーピアで配信。割り当て単位でバックグラウンド／フォアグラウンドを選択可能</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>Intune は対話型のアプリインストールをサポートしない。</strong>配信するアプリはサイレントインストールできなければならず、インストール中のダイアログ・プロンプト・UI 入力を要求できない。<strong><code>serviceui.exe</code> のようなツールでサインイン中のユーザーセッションと対話させる手法はサポート対象外</strong>で、一貫性のない予測不能な動作を招くと明記されている（<code>IAP-005</code>）。</p>
+</div>
+
+<h3>14.2 割り当てと再起動の猶予期間</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定</th><th style="width:150px">既定値</th><th>範囲</th></tr></thead>
+<tbody>
+<tr><td>デバイス再起動の猶予期間（分）</td><td><strong>1,440</strong>（24 時間）</td><td>最大 <strong>2 週間</strong></td></tr>
+<tr><td>再起動カウントダウン ダイアログの表示（分前）</td><td><strong>15</strong></td><td>—</td></tr>
+<tr><td>スヌーズ期間（分）</td><td><strong>240</strong>（4 時間）</td><td>再起動猶予期間を超えられない</td></tr>
+</tbody>
+</table>
+<p>「再起動の猶予期間」は、[プログラム] セクションの [デバイスの再起動動作] が「戻り値に基づいて動作を決定する」または「Intune による強制的なデバイス再起動」のいずれかの場合にのみ設定できる。前者で戻り値がソフト再起動にマップされる場合は、<strong>再起動通知のみが表示され猶予期間設定は適用されない</strong>。猶予期間の UI は、管理者権限のない低権限ユーザーも操作できる。</p>
+
+<h4>インストール期限（Deadline）の決定規則</h4>
+<p>同一ユーザー／デバイスに複数の割り当てがある場合、インストール期限は次の規則で決まる。</p>
+<ol>
+  <li>具体的な期限が「できるだけ早く」より優先される。</li>
+  <li>より早い具体的な期限が、より遅い具体的な期限より優先される。</li>
+</ol>
+<p>期限付きで構成された Win32 アプリは<strong>ダウンロードはされるが期限まではインストールされない</strong>。ポータルサイトはこの粒度を表示せず、ダウンロード直後から「インストール中」と表示するため、実際のインストールまでの時間差は期限設定に依存する。</p>
+
+<h3>14.3 スーパーセデンス（上位置換）の挙動</h3>
+<div class="warn">
+<p><strong>置換するアプリには明示的な割り当てが必要</strong>である。割り当てのない置換アプリはエージェントに無視される。逆に、置換するアプリがデバイスに割り当てられていれば、<strong>置換されるアプリに割り当てがなくてもスーパーセデンスは実行される</strong>（「前のバージョンをアンインストール」が「はい」なら未割り当てでもアンインストールされる）。この挙動は「割り当て不要」の依存関係（Dependencies）と真逆である（<code>IAP-035</code>）。</p>
+</div>
+<p>依存関係とスーパーセデンスは同じサブグラフ内に作成でき、<strong>実施はスーパーセデンスが優先</strong>されるが、競合状態になると Intune が報告する。</p>
+<ul>
+  <li>A が B に依存し、C が B を置換する → <strong>A が競合状態を報告する</strong>。</li>
+  <li>A が B に依存し、C が A を置き換える → C がインストールされ A が置換され、<strong>B は残る</strong>。</li>
+  <li>A が B と C に依存し、B が C を置換する → <strong>スーパーセデンスが実行されない</strong>。</li>
+</ul>
+
+<h4>自動更新（Auto-update）付きスーパーセデンス</h4>
+<ul>
+  <li>割り当て種別が<strong>「登録済みデバイスで使用可能（Available for enrolled devices）」</strong>の場合のみ利用でき、必須（Required）で入れたユーザーは対象外。</li>
+  <li>置換アプリを受け取るには<strong>2 回の「available」チェックインが必要</strong>。1 回目は割り当て作成から<strong>通常 1〜8 時間後</strong>、2 回目はその<strong>8 時間後</strong>で、合計 <strong>8〜16 時間</strong>かかる。</li>
+  <li>ユーザーがデバイスにサインインしている必要がある。</li>
+  <li>失敗した場合、<strong>Intune はユーザーがポータルサイトからインストールを要求するまで無期限に再試行する</strong>。</li>
+  <li>割り当ての変更（グループからのユーザー除外、割り当ての削除、インテントの変更）を行うと<strong>ユーザーの同意が削除され、後で再び Available で対象にしても自動更新は動作しない</strong>。</li>
+  <li>アンインストール インテントは Available インテントに優先する。</li>
+</ul>
+
+<h3>14.4 Enterprise App Management（EAM）</h3>
+<p>Microsoft がホストする Enterprise App Catalog から、事前準備済みの Win32 アプリ（exe / msi）を配信する機能。<strong>Intune Plan 1 / Plan 2 に加えて追加サブスクリプションが必要</strong>で、スタンドアロン SKU または Intune Suite の一部として購入できる。公開クラウドに加え GCC High と DoD でも利用できる。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>自動的に前入力される内容</td><td>インストール／アンインストール コマンド、必要インストール時間、ユーザーによるアンインストール可否、インストールと再起動の動作、戻り値、システム／ユーザー コンテキスト、検出規則（ファイルサイズ・ファイルバージョン・レジストリ）、要件（OS アーキテクチャ・最小 OS）</td></tr>
+<tr><td>コンテンツの配信元</td><td>Microsoft ストレージ（<code>*.manage.microsoft.com</code>）。専用エンドポイント <code>aam-content-cdn.manage.microsoft.com</code></td></tr>
+<tr><td>カタログのキャッシュ</td><td><strong>最大 1 時間</strong>。悪意あるバージョンが失効した場合、<strong>最大 1 時間は古い状態が見えうる</strong></td></tr>
+<tr><td>更新の提供目標（SLO・保証ではない）</td><td>自動検証のみ：取り込みから <strong>24 時間以内に 80〜90%</strong>／手動検証が必要なもの：<strong>7 日以内</strong>／高利用・重要アプリで自動検証に失敗：<strong>48 時間</strong>を目標</td></tr>
+<tr><td>winget の利用</td><td><strong>使用しない</strong>。Enterprise App Catalog アプリは IME が直接インストールする</td></tr>
+<tr><td>ライセンスチェック</td><td><strong>Intune は行わない</strong>。ベンダーからのライセンス購入と配布は顧客の責任</td></tr>
+</tbody>
+</table>
+
+<h4>自動更新の制限（EAM）</h4>
+<ul>
+  <li>対象は<strong>必須（Required）割り当てのみ</strong>。Available は従来の更新ワークフロー。</li>
+  <li><strong>ロールバックや自動アンインストールによる修復はない</strong>。</li>
+  <li><strong>ロールアウトリングや段階展開に非対応</strong>。新バージョンは対象デバイス全体へ同時に配信される。</li>
+  <li>レポートは<strong>デバイスごとに最新状態のみを保持</strong>し、過去のバージョン状態や操作履歴は保持されない。</li>
+  <li><strong>ESP や Autopilot device preparation のブロッキングアプリとして指定できない</strong>。</li>
+  <li>同じアプリを対象とする他のアプリ種別と競合しうる（LOB とカタログアプリの二重管理は非対応）。</li>
+  <li>悪意あるバージョンが検出された場合、Microsoft はカタログから削除し管理センターに通知するが、<strong>影響デバイスの特定と修復は顧客の責任</strong>。</li>
+</ul>
+<p>アプリがカタログから削除された場合、<strong>既存の配信は影響を受けず動作を継続する</strong>が、新規配信はできなくなる。</p>
+
+<h3>14.5 Microsoft Store アプリ</h3>
+<p>Microsoft Store 経由でアプリを取得・インストール・更新する管理対象 Windows デバイスは、<code>displaycatalog.mp.microsoft.com</code>、<code>purchase.md.mp.microsoft.com</code>、<code>licensing.mp.microsoft.com</code>、<code>storeedgefd.dsx.mp.microsoft.com</code> への TCP 80 / 443 アクセスが必要で、<strong>これらのエンドポイントで SSL 検査はサポートされない</strong>。Win32 ストアアプリのダウンロード先はアプリごとに外部パブリッシャーが提供するため一定でなく、<code>winget show [PackageId]</code> の Installer Url で確認できる。Microsoft ホストのフォールバック キャッシュは <code>cdn.storeedgefd.dsx.mp.microsoft.com</code>。</p>
+
+<h3>14.6 Apple VPP / Apple Business Manager ロケーション トークン</h3>
+<p>ADE 環境でのポータルサイト配布に必須（8.3 参照）。トークンは<strong>365 日有効</strong>で、Intune は既定で<strong>1 日 1 回</strong>ライセンスを同期する<span class="tag dt">検索スニペット由来</span>。Managed Apple ID アカウントに変更（ドメイン変更、パスワード変更／期限切れ、アカウント無効化）があった場合はトークンの更新が必要で、これらの状況ではトークンが「無効」と表示される。</p>
+
+<h3>14.7 アプリのアンインストールに関する注意</h3>
+<div class="warn">
+<p><strong>Intune が導入した Win32 アプリは、デバイスが Intune 管理から外れても自動的にアンインストールされない。</strong>管理者はアプリの割り当てと導入を会社管理デバイスに限定し、アプリとデータが非管理状態になるリスクを抑える必要がある。また「登録済みデバイスで使用可能」で導入した Win32 アプリは、何らかの方法でアンインストールされても<strong>Intune が自動的に再インストールしない</strong>（<code>IAP-012</code>／<code>IAP-013</code>）。</p>
+</div>
+
+<p class="tag">対応パラメータ区分：IAP</p>
+
+<h2 id="c15">第15章　アプリ保護ポリシー（MAM）</h2>
+
+<h3>15.1 前提</h3>
+<p>Android では<strong>ポータルサイトアプリがデバイス上に必要</strong>（アプリ保護ポリシーの受信に必須）。iOS/iPadOS ではアプリ保護ポリシーとアプリ構成に <strong>iOS/iPadOS 17.x 以降</strong>、Android では <strong>Android 10.0 以上</strong>が必要である。ChromeOS ではアプリ保護ポリシーは非対応。</p>
+
+<h3>15.2 アクセス要件の既定値（iOS / Android 共通）</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定</th><th style="width:130px">既定値</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>アクセスのための PIN</td><td><strong>必須</strong></td><td>初回の業務利用時に設定を求められる</td></tr>
+<tr><td>PIN の種類</td><td><strong>数値</strong></td><td>パスコード型は英字 1 文字以上「または」特殊文字 1 文字以上</td></tr>
+<tr><td>単純な PIN</td><td><strong>許可</strong></td><td>ブロック時は 3 文字のスライディングウィンドウで判定（1235・1112 は不可、1122 は可）</td></tr>
+<tr><td>最小 PIN 長</td><td><strong>4</strong></td><td>—</td></tr>
+<tr><td>タイムアウト後に生体認証を PIN で上書き</td><td><strong>必須</strong></td><td>—</td></tr>
+<tr><td>上書きまでのタイムアウト（分）</td><td><strong>30</strong></td><td>「アクセス要件の再確認」の値より大きくする必要がある</td></tr>
+<tr><td>アクセス要件の再確認（非アクティブ分数）</td><td><strong>30</strong></td><td>Android は全 Intune 管理アプリで PIN を共有。iOS は<strong>同一発行元のアプリ間</strong>で共有</td></tr>
+<tr><td>一定日数後の PIN リセット</td><td><strong>いいえ</strong></td><td>有効時の日数の既定値は <strong>90</strong></td></tr>
+<tr><td>保持する過去の PIN 数</td><td><strong>0</strong>（Android）</td><td>—</td></tr>
+<tr><td>デバイス PIN 設定時のアプリ PIN</td><td><strong>必須</strong>（Android）／<strong>有効</strong>（iOS）</td><td>—</td></tr>
+<tr><td>アクセスに職場／学校アカウントの資格情報</td><td><strong>不要</strong></td><td>—</td></tr>
+</tbody>
+</table>
+
+<h3>15.3 条件付き起動（Conditional launch）の既定値</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">設定</th><th style="width:150px">既定値</th><th>アクション</th></tr></thead>
+<tbody>
+<tr><td>PIN 試行の最大回数</td><td><strong>5</strong></td><td>PIN のリセット／データのワイプ</td></tr>
+<tr><td>オフライン猶予期間：アクセスをブロック（分）</td><td><strong>1,440</strong>（24 時間）</td><td><strong>30 分未満は非推奨</strong>（起動・再開のたびに中断が起きうる）</td></tr>
+<tr><td>オフライン猶予期間：データのワイプ（日）</td><td><strong>90</strong></td><td>期間経過後の認証失敗で選択的ワイプ</td></tr>
+<tr><td>Company Portal の最大バージョン経過日数（Android）</td><td>—</td><td><strong>0〜365 日</strong>で指定</td></tr>
+</tbody>
+</table>
+<p>オフライン猶予期間のタイマーは<strong>アプリごとに、最後の Intune サービスへのチェックインを基準に個別計算される</strong>。タイマーはアプリがアクティブでオフラインを検出した時点から動き始める。</p>
+
+<h3>15.4 データ保護の主な既定値</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定</th><th style="width:170px">既定値</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td>組織データを他のアプリへ送信</td><td><strong>すべてのアプリ</strong></td><td>既定は開いた状態</td></tr>
+<tr><td>他のアプリからデータを受信</td><td><strong>すべてのアプリ</strong></td><td>同上</td></tr>
+<tr><td>切り取り・コピー・貼り付けの制限</td><td><strong>任意のアプリ</strong></td><td>同上</td></tr>
+<tr><td>任意アプリへの切り取り／コピー文字数上限</td><td><strong>0</strong></td><td>Android は Company Portal 5.0.4364.0 以降、iOS は SDK 9.0.14 以降</td></tr>
+<tr><td>組織データの暗号化</td><td><strong>必須</strong></td><td>Android は wolfSSL 256 ビット AES ＋ Android Keystore。新規ファイルは 256 ビット鍵。既存の 128 ビット鍵ファイルは移行を試みるが保証されない。FIPS 140-2 検証済み</td></tr>
+<tr><td>登録済みデバイスでの組織データ暗号化</td><td><strong>必須</strong>（Android）</td><td>—</td></tr>
+<tr><td>組織データの印刷</td><td><strong>許可</strong></td><td>—</td></tr>
+<tr><td>画面キャプチャと Google アシスタント（Android）</td><td><strong>許可</strong></td><td>ブロックで Circle to Search と Google アシスタントの組織データアクセスも遮断、アプリスイッチャーのプレビューもぼかす</td></tr>
+<tr><td>画面キャプチャ（iOS）</td><td><strong>許可</strong></td><td>ブロックでスクリーンショット、画面録画、Teams/Zoom の画面共有、AirPlay ミラーリング、Mac の QuickTime 録画、Siri の画面認識を遮断。SDK v19.7.12（Xcode 15）／v20.4.0（Xcode 16）以降が必要</td></tr>
+<tr><td>Genmoji／Writing Tools（iOS）</td><td><strong>許可</strong></td><td>同上の SDK バージョン要件</td></tr>
+<tr><td>サードパーティ キーボード（iOS）</td><td><strong>許可</strong></td><td>ブロックすると管理／個人の両アカウントに影響（非管理アプリには影響しない）</td></tr>
+<tr><td>承認済みキーボード（Android）</td><td><strong>不要</strong></td><td>要求する場合 Intune SDK for Android 6.2.0 以降。<strong>複数ポリシーが当たるユーザーは全ポリシーに共通のキーボードのみ使用可</strong></td></tr>
+<tr><td>組織データの通知</td><td><strong>許可</strong></td><td>ウェアラブルやスマートスピーカーなど接続デバイスにも影響</td></tr>
+<tr><td>Android バックアップサービスへのバックアップ</td><td><strong>許可</strong></td><td>—</td></tr>
+<tr><td>iTunes / iCloud バックアップ</td><td><strong>許可</strong></td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<p><strong>データ転送の例外リストは固定ではない</strong>。Android では <code>com.android.phone</code>、<code>com.android.vending</code>（Play ストア）、WebView、Google Text-to-speech、Android システム設定、Authenticator、ポータルサイト、連絡先プロバイダーなどが<strong>完全に例外扱い</strong>される。Chrome、Skype、メディアコンテンツプロバイダー、Google Play services、Google Maps、ドキュメントピッカーは<strong>条件付き例外</strong>である。iOS では <code>skype</code>、<code>app-settings</code>、App Store 系スキーム、<code>calshow</code> が例外。<strong>2020-06-15 より前に作成されたポリシーには <code>tel</code>／<code>telprompt</code> が既定の例外として含まれており、現在は「電話データの転送先」設定で置き換えるべき</strong>とされている（<code>IMA-040</code>）。</p>
+</div>
+
+<h3>15.5 Android 固有のデバイス条件</h3>
+<ul>
+  <li><strong>Play Integrity verdict</strong>：Basic integrity または Basic integrity & certified devices。強力な整合性チェック（strong integrity）を評価タイプに指定できるが、<strong>対応しないデバイスはブロックまたはワイプされる</strong>。ハードウェアバックの構成証明は Android 8.1 以降で出荷された端末が前提で、旧バージョンからアップグレードした端末には必要なハードウェア コンポーネントがない可能性が高い。</li>
+  <li><strong>Samsung Knox デバイス構成証明</strong>：<strong>非 Samsung デバイスではユーザーが Knox の利用規約に同意できないためブロックされる</strong>。マネージドアプリ用の割り当てフィルターで Samsung のみを対象にする必要がある。One UI 7.0 以前の Samsung 端末はユーザーが Knox 規約に同意しないとアクションが発動する。Android 15＋One UI 7.0 以上のみを対象とする「サポート対象デバイスでアクセスをブロック」という選択肢もある。</li>
+  <li><strong>デバイスロックの要求</strong>：Low / Medium / High の複雑さ。<strong>Android 11 以前では low / medium / high のいずれを指定しても Low Complexity の挙動になる</strong>。</li>
+  <li><strong>Android 版 Company Portal は 5.0.5421.0 未満のサポートが 2025-10-01 に終了</strong>している。</li>
+</ul>
+
+<h3>15.6 選択的ワイプとアプリの登録解除</h3>
+<p>アプリから職場／学校データを削除する選択的ワイプを実行すると、<strong>ポリシー管理アプリからネイティブアプリへ直接同期されたデータは削除される</strong>が、ネイティブアプリからさらに外部へ同期されたデータは削除されない。<strong>90 日間 Intune MAM サービスにチェックインしていないアプリは自動的に登録解除されうる</strong>。次回起動時に SDK が自動で再登録を試み、ユーザーにインターネット接続と資格情報の入力を求めることがある。</p>
+
+<p class="tag">対応パラメータ区分：IMA</p>
+
+<h2 id="c16">第16章　Windows Update 管理（更新リング・期限）</h2>
+
+<h3>16.1 更新リング ポリシーの設定と範囲</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">設定</th><th style="width:130px">範囲</th><th>CSP</th></tr></thead>
+<tbody>
+<tr><td>品質更新プログラムの延期期間（日）</td><td><strong>0〜30</strong></td><td><code>DeferQualityUpdatesPeriodInDays</code></td></tr>
+<tr><td>機能更新プログラムの延期期間（日）</td><td><strong>0〜365</strong></td><td><code>DeferFeatureUpdatesPeriodInDays</code></td></tr>
+<tr><td>機能更新プログラムのアンインストール期間（日）</td><td><strong>2〜60</strong></td><td><code>ConfigureFeatureUpdateUninstallPeriod</code></td></tr>
+<tr><td>機能更新プログラムの期限（日）</td><td><strong>2〜30</strong></td><td><code>ConfigureDeadlineForFeatureUpdates</code></td></tr>
+<tr><td>品質更新プログラムの期限（日）</td><td><strong>2〜30</strong></td><td><code>ConfigureDeadlineForQualityUpdates</code></td></tr>
+<tr><td>猶予期間（日）</td><td><strong>0〜7</strong></td><td><code>ConfigureDeadlineGracePeriod</code></td></tr>
+<tr><td>期限前の自動再起動</td><td>はい（推奨）／いいえ</td><td><code>ConfigureDeadlineNoAutoReboot</code></td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>期限の計算起点は「クライアントの更新スキャンが最初にその更新を検出した時点」</strong>であり、Microsoft がリリースした日ではない。一方、<strong>機能更新の延期期間は Microsoft がリリースした時点から起算</strong>される。両者の起点の違いは展開計画の見積もりに直接影響する（<code>IUP-004</code>／<code>IUP-008</code>）。</p>
+<p style="margin-bottom:0">また、<strong>アンインストール期間を過ぎたデバイスは前バージョンのビットが削除されるためロールバックできない</strong>。アンインストール期間 20 日のリングで 25 日後にロールバックを決断した場合、20 日以上前に更新を適用したデバイスは戻せず、19 日以内に適用したデバイスのみが（20 日以内にアンインストール コマンドを受け取れれば）戻せる。</p>
+</div>
+
+<h3>16.2 自動更新の動作（Automatic update behavior）</h3>
+<table class="tbl">
+<thead><tr><th style="width:290px">選択肢</th><th>挙動</th></tr></thead>
+<tbody>
+<tr><td>ダウンロードを通知</td><td>ダウンロード前に通知。ユーザーが何もしなければ<strong>構成した期限までインストールされない</strong></td></tr>
+<tr><td>メンテナンス時間に自動インストール</td><td>未使用かつ電源接続時に自動メンテナンスで導入。再起動が必要な場合<strong>最大 7 日間ユーザーに再起動を促し、その後強制再起動</strong>。アクティブ時間で再起動を抑止</td></tr>
+<tr><td>メンテナンス時間に自動インストールして再起動</td><td>未使用時に再起動（非管理デバイスの既定動作）。アクティブ時間で抑止</td></tr>
+<tr><td>スケジュールされた時刻に自動インストールして再起動</td><td>未指定の場合<strong>毎日 3 AM にインストールし、15 分のカウントダウン後に再起動</strong>。サインイン中のユーザーはカウントダウンと再起動を遅延できる</td></tr>
+<tr><td>エンドユーザーの制御なしで自動インストールして再起動</td><td>ユーザーのコントロールパネルを読み取り専用にする</td></tr>
+<tr><td>既定にリセット</td><td>Windows がアクティブ時間を自動判定し、最適な時刻を選ぶ</td></tr>
+</tbody>
+</table>
+
+<h3>16.3 再起動チェック（EDU Restart）</h3>
+<p>「スキップ」を選ぶと、アクティブ時間外に限ってダウンロードとインストールを行い、<strong>サインイン中のユーザーがいてもバッテリー駆動でも、バッテリー残量が 70% を超えていれば</strong>更新を開始する。Windows は<strong>アクティブ時間終了の 1 時間後（60 分のランダム遅延付き）にスリープから復帰するようスケジュール</strong>し、更新後すぐに再起動する。保留中の更新が残っていれば<strong>1 時間ごとに 4 時間まで再試行</strong>する。教室のカートで夜間スリープさせる EDU 端末向けの設定で、1:1 端末向けではない。</p>
+<div class="note">
+<p>この設定が「スキップ」になっている既存ポリシーは、「許可」に変更して保存するまで値が保持されるが、<strong>新規ポリシーでは選択できなくなっている</strong>。必要な場合は設定カタログで構成する（<code>IUP-020</code>）。</p>
+</div>
+
+<h3>16.4 その他の更新設定</h3>
+<ul>
+  <li><strong>Microsoft 製品の更新</strong>：Microsoft Update からのアプリ更新スキャンを許可／ブロック。</li>
+  <li><strong>Windows ドライバー</strong>：Windows Update のドライバーを更新に含めるか（<code>ExcludeWUDriversInQualityUpdate</code>）。</li>
+  <li><strong>Windows 10 を最新の Windows 11 へアップグレード</strong>：「はい」で対象 Windows 10 デバイスを最新の Windows 11 リリースへ。</li>
+  <li><strong>プレリリースビルドの有効化</strong>：Windows Insider - Release Preview / Beta Channel / Dev Channel のいずれかを指定。</li>
+  <li><strong>更新通知レベル</strong>：既定の通知を使用／再起動警告を除くすべてをオフ／再起動警告を含むすべてをオフ。<strong>この設定はダウンロードとインストールのタイミングを制御しない</strong>。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：IUP</p>
+
+<h2 id="c17">第17章　エンドポイントセキュリティとセキュリティベースライン</h2>
+
+<h3>17.1 セキュリティベースラインの正体</h3>
+<p>Intune のセキュリティベースラインは、Windows セキュリティチームが推奨する設定群をまとめたテンプレートである。ベースライン プロファイルを作成すると、実体としては<strong>複数のデバイス構成プロファイル</strong>が生成される。各設定は対応する CSP を通じて適用される。</p>
+<p>2023-05 以降、新しいベースラインのリリースやバージョン更新には新しい形式が採用され、設定名と構成オプションが<strong>管理対象の CSP から直接取得される</strong>ようになった。2023-05 以降に登場した新バージョンへ既存プロファイルを移行する場合は、通常の更新とは異なる<strong>一度限りの移行プロセス</strong>が適用される。</p>
+
+<h3>17.2 提供されているベースライン（2026-09 時点）</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">ベースライン</th><th>利用可能なバージョン</th></tr></thead>
+<tbody>
+<tr><td>Security Baseline for Windows 10 and later</td><td>25H2 / 24H2 / 23H2 / 2021年11月 / 2020年12月 / 2020年8月</td></tr>
+<tr><td>Microsoft Defender for Endpoint baseline</td><td>24H1 / 6 / 5 / 4 / 3</td></tr>
+<tr><td>Microsoft 365 Apps for Enterprise（Office）</td><td>2512（2026年6月リリース）／2306（2023年11月）／2023年5月</td></tr>
+<tr><td>Microsoft Edge Baseline</td><td>139（2026年4月）／128（2025年1月）／117（2023年11月）／112 以降（2023年5月）／85 以降（2020年9月）／80 以降（2020年4月）／77 以降（2019年10月・プレビュー）</td></tr>
+<tr><td>HoloLens 2 — Advanced security</td><td>バージョン 1（2025年1月）</td></tr>
+<tr><td>HoloLens 2 — Standard security</td><td>バージョン 1（2025年1月）</td></tr>
+<tr><td>Local AI Agent Baseline — OpenClaw（プレビュー）</td><td>バージョン 1（2026年5月）</td></tr>
+<tr><td>Windows 365 for Agents security baseline</td><td>24H1</td></tr>
+<tr><td>Windows 365 Security Baseline</td><td>24H1 / 2021年11月</td></tr>
+<tr><td>STIG Audit Baseline（<strong>GCC High のみ</strong>）</td><td>Microsoft Windows 11 STIG SCAP Benchmark — Version 2, Release 7（2026年1月）</td></tr>
+</tbody>
+</table>
+<p>適用対象は Windows 11 および Windows 10 バージョン 1809 以降。</p>
+
+<h3>17.3 ベースライン運用上の要点</h3>
+<div class="warn">
+<p><strong>新バージョンが出ると、旧バージョンに基づくプロファイルの設定は読み取り専用になる。</strong>旧バージョンのプロファイルは使い続けられ、名前・説明・割り当ては編集できるが、<strong>設定構成の変更はできず、旧バージョンに基づく新規プロファイルも作成できない</strong>。バージョンの切り替えは、新規プロファイルを作らずに既存プロファイルのバージョンを変更する組み込み機能で行う（<code>ISE-010</code>）。</p>
+</div>
+<ul>
+  <li>ベースラインごとに<strong>同じ設定でも既定値が異なることがある</strong>（例：Windows の MDM ベースラインと Defender ベースライン）。Intune はどちらが適切かを判断できないため、管理者が各設定の意図を CSP のドキュメントで確認する必要がある。</li>
+  <li><strong>ほぼすべてのシナリオで、ベースラインの既定設定は最も制限が強い</strong>。他のポリシーや機能と競合しないことを確認する。例として、ファイアウォール構成の既定値は接続セキュリティ規則とローカルポリシー規則を MDM 規則とマージしないため、<strong>配信最適化を使っている場合は割り当て前に検証が必要</strong>。</li>
+  <li><strong>Defender for Endpoint ベースラインは物理デバイス向けに最適化されており、VM や VDI エンドポイントでの使用は現時点で推奨されていない</strong>。仮想環境のリモート対話セッションに影響する設定がある。</li>
+  <li>プレビュー版ベースラインの本番利用は推奨されない（プレビュー期間中に設定が変わりうる）。</li>
+  <li>STIG Audit Baseline は<strong>監査専用</strong>で設定を構成・強制しない。<strong>GCC High テナント限定</strong>かつ <strong>Advanced Analytics ライセンスが必要</strong>。</li>
+</ul>
+<p>Intune のベースラインは CIS や NIST に厳密準拠するものではなく、Microsoft セキュリティチームが CIS などの組織と協議して編成した推奨値である旨が明記されている。グループポリシー版ベースラインとの差分は、オンプレミス ドメインコントローラー固有の設定が Intune の推奨から除外されている点のみで、それ以外は同一とされている。</p>
+
+<h3>17.4 エンドポイントセキュリティ ノードの位置づけ</h3>
+<p>管理センターの [Endpoint security] からは、ウイルス対策、ディスク暗号化、ファイアウォール、エンドポイントの検出と対応（EDR）、攻撃面の減少、アカウント保護、アプリ制御（Managed Installers を含む）、Device compliance、セキュリティベースラインが管理できる。共同管理環境では、<strong>Device restrictions プロファイル内の Microsoft Defender ウイルス対策設定は Endpoint Protection スライダーの対象外</strong>であり、[Endpoint security] &gt; [Antivirus] の新しいポリシー種別を使う必要がある（第23章）。</p>
+
+<p class="tag">対応パラメータ区分：ISE</p>
+
+<h2 id="c18">第18章　スクリプト・修復・Intune 管理拡張（IME）</h2>
+
+<h3>18.1 IME が導入される条件</h3>
+<p>IME は次のいずれかがユーザーまたはデバイスに割り当てられたときに<strong>自動的に導入される</strong>：PowerShell スクリプト、修復（Remediations）、カスタムコンプライアンス用の検出スクリプト、Win32 アプリ、Microsoft Store アプリ、エンドポイント分析、Remote Help、Managed Installers、Windows BIOS 更新の構成ポリシー。</p>
+<table class="tbl">
+<thead><tr><th style="width:280px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>必須バージョン</td><td><strong>1.58.103.0 以降</strong>。これ未満のデバイスは Win32 アプリ、PowerShell スクリプト、修復、プラットフォームスクリプトなど IME 依存の構成・更新を受け取れない</td></tr>
+<tr><td>導入先</td><td><code>%ProgramFiles(x86)%\Microsoft Intune Management Extension</code>。ログは <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code></td></tr>
+<tr><td>サービス名</td><td><code>IntuneManagementExtension</code></td></tr>
+<tr><td>非対応</td><td>Windows Home、S モード、Surface Hub</td></tr>
+<tr><td>削除条件</td><td>PowerShell スクリプトの割り当てが解除された／デバイスが管理対象でなくなった／IME が 24 時間（デバイス稼働時間）以上復旧不能な状態にある</td></tr>
+<tr><td>管理対象外になった場合</td><td>IME は即座には削除されず、次回チェックイン（通常 8 時間ごと）で非管理を検出してスクリプト実行を中止する。<strong>その間、ローカルに保存されたスクリプトは実行されうる</strong>。チェックインできない場合は最大 24 時間（稼働時間）再試行してから自身を削除する</td></tr>
+</tbody>
+</table>
+
+<h3>18.2 プラットフォーム スクリプト（PowerShell）</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>スクリプトサイズ</td><td><strong>200 KB 未満（ASCII）</strong></td></tr>
+<tr><td>タイムアウト</td><td><strong>30 分</strong></td></tr>
+<tr><td>実行タイミング</td><td>割り当て時と、スクリプトまたはポリシーが変更されたときのみ。<strong>サインインのたびには実行されない</strong></td></tr>
+<tr><td>失敗時の再試行</td><td><strong>3 回</strong>（次の 3 回連続の IME チェックイン）。以後、変更がなければ再試行しない</td></tr>
+<tr><td>Win32 アプリとの順序</td><td><strong>PowerShell スクリプトが先に実行され、その後 Win32 アプリが実行される</strong></td></tr>
+<tr><td>サインインしたユーザーの資格情報で実行</td><td>既定 <strong>はい</strong>。いいえでシステムコンテキスト</td></tr>
+<tr><td>スクリプト署名チェックの強制</td><td>既定 <strong>はい</strong></td></tr>
+<tr><td>64 ビット PowerShell ホストで実行</td><td>既定 <strong>いいえ</strong>（32 ビットホスト）</td></tr>
+<tr><td>デバイスに割り当てた場合</td><td>サインインする新規ユーザーごとに実行される（ユーザーチェックインが無効なマルチセッション SKU を除く）</td></tr>
+<tr><td>対象にできるグループ</td><td>Entra のデバイス／ユーザー セキュリティグループ。ただし <strong>WPJ（職場参加）デバイスにはデバイスグループのみ有効でユーザー対象は無視される</strong></td></tr>
+<tr><td>Entra 登録のみのデバイス</td><td><strong>スクリプトを受け取らない</strong>（参加＝join が必要）</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>システム時計が数か月〜数年ずれているデバイスではスクリプトが実行されない。</strong>時計を正常な値に戻すと期待どおり動作する（<code>ISC-010</code>）。</p>
+</div>
+
+<h3>18.3 修復（Remediations、旧 Proactive Remediations）</h3>
+<table class="tbl">
+<thead><tr><th style="width:330px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>スクリプトパッケージ数の上限</td><td><strong>200</strong></td></tr>
+<tr><td>出力サイズの上限</td><td><strong>2,048 文字</strong></td></tr>
+<tr><td>エンコード</td><td><strong>UTF-8</strong>（署名チェックを有効にする場合は BOM なし UTF-8）</td></tr>
+<tr><td>修復スクリプトの実行条件</td><td>検出スクリプトが <code>exit 1</code> を返したときのみ。空の出力も「問題なし」と判定される</td></tr>
+<tr><td>スケジュール</td><td>1 回のみ／時間単位（<strong>24 時間未満</strong>の任意間隔）／日単位</td></tr>
+<tr><td>既定の再実行</td><td>カスタム スクリプトパッケージは <strong>24 時間ごと</strong>に再実行</td></tr>
+<tr><td>実行時刻の基準</td><td>既定はデバイスのローカル時刻。<strong>Use UTC</strong> で協定世界時に切り替え可能。実行を逃した場合はデバイスがオンラインになり次第できるだけ早く実行</td></tr>
+<tr><td>ポリシー取得タイミング</td><td>デバイス／IME サービスの再起動後、ユーザーのサインイン後、<strong>8 時間に 1 回</strong>（IME サービス開始時点基準の固定スケジュール）</td></tr>
+<tr><td>レポート送信</td><td>1 回実行は実行後に報告。定期実行は<strong>7 日周期</strong>で、最初の 6 日間は変化があったときのみ、7 日ごとに変化がなくても送信</td></tr>
+<tr><td>署名チェック有効時の実行ポリシー</td><td>デバイスの PowerShell 実行ポリシーに従う（Windows クライアントの既定は <strong>Restricted</strong>、Windows Server は <strong>RemoteSigned</strong>）。無効時は <strong>Bypass</strong></td></tr>
+<tr><td>ライセンス</td><td>Windows Enterprise E3 / E5（M365 F3・E3・E5 に含む）、Windows Education A3 / A5（M365 A3・A5 に含む）、Windows VDA per user のいずれか</td></tr>
+<tr><td>オンデマンド実行（プレビュー）</td><td>単一 Windows デバイスに対して実行。<strong>同時に 1 件のみ</strong>で、短時間に複数実行すると上書きされうる。オフラインまたは WNS に到達できないデバイスは受け取らない</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><strong>検出スクリプトは安定した結果を返すよう設計する。</strong>タイムスタンプのように実行のたびに変わる値を返すと、変化とみなされて毎回レポートが送信される。重い処理や緊急でない処理は 7 日ごとのような低頻度スケジュールにすることが公式に推奨されている。<strong>検出／修復スクリプトに再起動コマンドを入れてはならない</strong>。</p>
+</div>
+<p>組み込みのスクリプトパッケージとして「Update stale Group Policies」「Restart Office Click-to-run service」が用意されている。割り当ての include / exclude で<strong>ユーザーグループとデバイスグループを混在させてはならない</strong>。</p>
+
+<h3>18.4 IME のログファイル</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">ログ</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>IntuneManagementExtension.log</code></td><td>主ログ。チェックイン、ポリシー要求・処理、レポート</td></tr>
+<tr><td><code>AgentExecutor.log</code></td><td>PowerShell スクリプトの実行</td></tr>
+<tr><td><code>AppActionProcessor.log</code></td><td>割り当てアプリの検出と適用可否チェック</td></tr>
+<tr><td><code>AppWorkload.log</code></td><td>Win32 アプリの展開</td></tr>
+<tr><td><code>ClientCertCheck.log</code></td><td>デバイスのクライアント証明書チェック</td></tr>
+<tr><td><code>ClientHealth.log</code></td><td>IME 自身の正常性</td></tr>
+<tr><td><code>DeviceHealthMonitoring.log</code></td><td>ハードウェア対応状況、デバイス インベントリなどのデータコレクター</td></tr>
+<tr><td><code>HealthScripts.log</code></td><td>定期実行される修復の正常性</td></tr>
+<tr><td><code>NotificationInfra.log</code></td><td>リアルタイム通信チャネル経由の通知</td></tr>
+<tr><td><code>Sensor.log</code></td><td>エンドポイント分析のデータコレクター（起動性能、アプリ信頼性など）</td></tr>
+<tr><td><code>Win32AppInventory.log</code></td><td>アプリインベントリ コレクター</td></tr>
+</tbody>
+</table>
+<p>これらのログは CMTrace で閲覧する。IME はスクリプト実行後にログをクリーンアップするため、スクリプトの標準出力／エラー出力を保全したい場合は <code>agentexecutor.exe</code> を直接呼び出す手法が公式に案内されている。</p>
+
+<h3>18.5 プライバシー上の必須事項</h3>
+<p>公式ドキュメントは PowerShell スクリプトと修復スクリプトについて次を明示している：<strong>パスワード等の機微情報をスクリプトに含めない／個人データを含めない／個人データの収集にスクリプトを使わない</strong>。</p>
+
+<p class="tag">対応パラメータ区分：ISC</p>
+
+<h2 id="c19">第19章　Intune Suite と高度な機能</h2>
+
+<h3>19.1 Endpoint Privilege Management（EPM）</h3>
+<p>ユーザーを標準ユーザーのまま運用し、管理者権限が必要なタスクだけを一時的に昇格させる機能。対象は Windows。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>ポリシー種別</td><td><strong>昇格設定ポリシー</strong>（EPM クライアント、レポートレベル、既定の昇格動作を制御）と<strong>昇格規則ポリシー</strong>（バイナリ／スクリプト単位の昇格動作を定義）の 2 種類。いずれもユーザーまたはデバイスのグループに割り当て可能</td></tr>
+<tr><td>クライアント</td><td>昇格設定ポリシー割り当て時に自動導入。サービス名 <code>Microsoft EPM Agent Service</code>、配置先 <code>C:\Program Files\Microsoft EPM Agent</code></td></tr>
+<tr><td>昇格の実装</td><td><strong>仮想アカウント</strong>を使用（Elevate as current user を除く）。<strong>いずれのアカウントもローカル Administrators グループには追加されない</strong></td></tr>
+<tr><td>対応ファイル種別</td><td><code>.exe</code>、<code>.msi</code>、<code>.ps1</code></td></tr>
+</tbody>
+</table>
+
+<h4>昇格の種類</h4>
+<ul>
+  <li><strong>自動（Automatic）</strong>：ユーザーの操作なしで昇格。広すぎる規則は組織のセキュリティ態勢に広範な影響を与える。</li>
+  <li><strong>ユーザー確認（User confirmed）</strong>：右クリックの「Run with elevated access」から実行。認証プロンプト、業務上の正当性の入力、またはその両方を要求できる。</li>
+  <li><strong>現在のユーザーとして昇格（Elevate as Current User）</strong>：プロファイルパス・環境変数・実行時設定などユーザー固有リソースが必要なアプリ向け。<strong>仮想アカウントを使わずサインイン中のユーザー自身のアカウントで昇格プロセスを実行</strong>するため、攻撃面が広がり、ユーザーデータからの分離が弱まる。Windows 認証が必要で、昇格前に有効な資格情報での再認証が求められる。<strong>仮想アカウントの昇格でアプリが失敗する場合にのみ使用</strong>すべきとされる。</li>
+  <li><strong>サポート承認（Support approved）</strong>：ユーザーが要求を送信し、管理者が承認して初めて再試行できる。</li>
+  <li><strong>拒否（Deny）</strong>：昇格コンテキストでの実行をブロックする。</li>
+</ul>
+
+<h4>規則の粒度</h4>
+<p>ファイル名・パスなど 1 つ以上の属性で規則を作成でき、加えて<strong>子プロセス制御</strong>（昇格プロセスが生成する子プロセスの扱い）、<strong>引数サポート</strong>（特定パラメーターのみ昇格を許可）、<strong>ファイルハッシュ</strong>、<strong>発行元証明書</strong>での一致が使える。</p>
+
+<h4>レポート</h4>
+<p>「非管理昇格（Unmanaged elevation）」＝EPM を使わずに発生した昇格（管理者権限を持つユーザーが「管理者として実行」した場合など）と、「管理昇格（Managed elevation）」＝EPM が仲介した昇格の 2 系統でレポートされる。EPM のオプションのレポートデータは <code>*.events.data.microsoft.com</code> へ送信される。</p>
+<div class="warn">
+<p><strong>EPM が必要とするエンドポイント（<code>*.dm.microsoft.com</code>、<code>*.events.data.microsoft.com</code>）では SSL 検査がサポートされない</strong>（<code>INW-020</code>）。</p>
+</div>
+
+<h3>19.2 Microsoft Cloud PKI</h3>
+<p>オンプレミスの CA・NDES・証明書コネクタを不要にするクラウド PKI サービス。Intune Plan 1 / Plan 2 に加えて追加サブスクリプションが必要。</p>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>対応プラットフォーム</td><td>Android、iOS/iPadOS、macOS、Windows。Intune 登録済みで<strong>SCEP 証明書プロファイルに対応するプラットフォーム</strong>であること</td></tr>
+<tr><td>CA 数の上限</td><td><strong>1 テナントあたり 3 つ</strong>（ライセンス版は Azure mHSM 鍵で 3、試用版も 3）。<strong>Cloud PKI ルート CA／発行 CA／BYOCA 発行 CA のすべてが上限に算入される</strong></td></tr>
+<tr><td>鍵アルゴリズム</td><td>RSA。鍵長 <strong>2048 / 3072 / 4096</strong></td></tr>
+<tr><td>ハッシュアルゴリズム</td><td><strong>SHA-256 / SHA-384 / SHA-512</strong></td></tr>
+<tr><td>鍵の保護</td><td>Azure Managed HSM（Azure サブスクリプション不要）。<strong>試用期間中に作成した CA はソフトウェア鍵（<code>System.Security.Cryptography.RSA</code>）で、ライセンス購入後も HSM 鍵へは変換できない</strong></td></tr>
+<tr><td>CRL</td><td>Intune が CA ごとに CDP をホスト。<strong>CRL の有効期間は 7 日、発行と更新は 3.5 日ごと</strong>。失効のたびに CRL が更新される</td></tr>
+<tr><td>AIA</td><td>発行 CA ごとに Intune がホスト</td></tr>
+<tr><td>プロトコル</td><td>SCEP（PKCS#7）。発行 CA ごとにクラウド登録局（Certificate Registration Authority）を提供</td></tr>
+<tr><td>レポート更新間隔</td><td><strong>24 時間ごと</strong></td></tr>
+<tr><td>BYOCA</td><td>AD CS または非 Microsoft の証明書サービスの既存ルート CA に発行 CA をチェーンできる。外部プライベート CA の N 階層にも対応</td></tr>
+<tr><td>データ所在オプション</td><td><strong>Cloud PKI 利用テナントには現在提供されない</strong></td></tr>
+</tbody>
+</table>
+<p>RBAC 権限は「CA の読み取り」「証明機関の作成」「発行済みリーフ証明書の失効」が提供され、CA にスコープタグを付与できる。秘密鍵はデバイス上で生成され<strong>デバイスから出ない</strong>。SCEP チャレンジは Intune SCEP RA 鍵で暗号化・署名される。</p>
+
+<h3>19.3 Microsoft Tunnel</h3>
+<p>Linux 上のコンテナで動作する VPN ゲートウェイ。iOS/iPadOS と Android Enterprise から、モダン認証と条件付きアクセスを用いてオンプレミス リソースへアクセスする。<strong>Microsoft Tunnel 本体は Intune Plan 1 と Azure サブスクリプションが前提</strong>で、<strong>Tunnel for MAM（未登録デバイス向け）のみが追加ライセンスを要する高度な機能</strong>である。</p>
+
+<h4>サイジング（公式ガイダンス）</h4>
+<table class="tbl">
+<thead><tr><th style="width:120px">デバイス数</th><th style="width:80px">CPU 数</th><th style="width:100px">メモリ GB</th><th style="width:100px">サーバー数</th><th style="width:80px">サイト数</th><th>ディスク GB</th></tr></thead>
+<tbody>
+<tr><td class="num">1,000</td><td class="num">4</td><td class="num">4</td><td class="num">1</td><td class="num">1</td><td class="num">30</td></tr>
+<tr><td class="num">2,000</td><td class="num">4</td><td class="num">4</td><td class="num">1</td><td class="num">1</td><td class="num">30</td></tr>
+<tr><td class="num">5,000</td><td class="num">8</td><td class="num">8</td><td class="num">2</td><td class="num">1</td><td class="num">30</td></tr>
+<tr><td class="num">10,000</td><td class="num">8</td><td class="num">8</td><td class="num">3</td><td class="num">1</td><td class="num">30</td></tr>
+<tr><td class="num">20,000</td><td class="num">8</td><td class="num">8</td><td class="num">4</td><td class="num">1</td><td class="num">30</td></tr>
+<tr><td class="num">40,000</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">1</td><td class="num">30</td></tr>
+</tbody>
+</table>
+<p>スケールは線形で、<strong>1 つの Microsoft Tunnel は最大 64,000 同時接続に対応する</strong>が、1 台のデバイスが複数の接続を開くことがある。CPU は 64 ビットの AMD / Intel プロセッサ。</p>
+
+<h4>対応 Linux とコンテナ</h4>
+<ul>
+  <li><strong>Red Hat Enterprise Linux</strong>：8.9（Podman 4.4.1）／8.10（4.9.4-rhel）／9.3（4.6.1）／9.4（4.9.4-rhel）／9.5（5.2.2）／9.6（5.4.0）／9.7（5.8.2）／9.8（5.8.2+）／10.0（5.4.0）／10.1（5.8.2）／10.2（5.8.2）。<strong>RHEL 8.9 / 9.3 / 9.4 は 2025-11 でサポート終了</strong>。<strong>RHEL は ip_tables モジュールを自動ロードしないため、Tunnel 導入前に手動ロードが必要</strong>。Podman v3 以前で作成したコンテナは v4.2 以降で使用できない</li>
+  <li><strong>Ubuntu</strong>：24.04 / 26.04（Docker CE）。Docker は 19.03 CE 以降</li>
+  <li>rootless Podman コンテナにも対応（追加の前提条件とインストール時のコマンドライン変更が必要）</li>
+  <li>一覧にないバージョンは<strong>サポート対象外</strong>と明記されている</li>
+</ul>
+
+<h4>ネットワークと証明書</h4>
+<table class="tbl">
+<thead><tr><th style="width:250px">項目</th><th>仕様</th></tr></thead>
+<tbody>
+<tr><td>受信ポート</td><td>TCP 443（必須）、UDP 443（必須）、TCP 22（任意・SSH/SCP）</td></tr>
+<tr><td>送信ポート</td><td>TCP 443（Intune サービス、Docker/Podman のイメージ取得）</td></tr>
+<tr><td>チャネル構成</td><td>TCP/TLS の制御チャネル（バックアップのデータチャネル兼用）と、DTLS による UDP の主データチャネル。UDP が確立できない場合は TCP/TLS にフォールバック</td></tr>
+<tr><td>TLS バージョン</td><td>既定 <strong>TLS 1.3</strong>。利用できない場合 TLS 1.2 へフォールバック</td></tr>
+<tr><td>TLS 証明書の SAN</td><td>Tunnel ゲートウェイサーバーの IP または FQDN と一致する必要がある</td></tr>
+<tr><td>証明書の有効期限（iOS）</td><td>ルート CA 発行の公的 TLS 証明書は<strong>最大 398 日</strong>。ユーザー／管理者が追加したルート CA 発行なら<strong>最大 2 年（730 日）</strong></td></tr>
+<tr><td>証明書の有効期限（Android）</td><td>公的 TLS 証明書は<strong>最大 398 日</strong>を推奨</td></tr>
+<tr><td>ワイルドカード</td><td><code>*.contoso.com</code> は可、<code>cont*.com</code> は不可</td></tr>
+<tr><td>クライアント証明書の鍵長</td><td><strong>2048 ビット以上</strong>。より長い鍵が推奨</td></tr>
+<tr><td>スプリットトンネル規則</td><td>include と exclude の合計で<strong>最大 500 規則</strong>（include を 300 作れば exclude は 200 まで）</td></tr>
+<tr><td>既定のブリッジネットワーク</td><td>Docker <strong>172.17.0.0/16</strong>、Podman <strong>10.88.0.0/16</strong>。社内ネットワークと衝突する場合は変更が必要（Tunnel 導入後にのみ変更可能）</td></tr>
+<tr><td>アドレス変換</td><td>PAT（多対一の NAT）。クライアントのトラフィックは Linux ホストの送信元 IP になり、割り当てたクライアント IP は他のデバイスから見えない</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>Tunnel は SSL / TLS の Break and Inspect と深層パケット検査に対応しない。</strong>クライアントセッションを終端・検査するファイアウォール、プロキシ、ロードバランサーの使用はサポートされず、クライアント接続が失敗する。Tunnel が送信プロキシ経由でインターネットへ出る構成でも、<strong>管理エージェントが Intune への接続に TLS 相互認証を使うためプロキシで Break and Inspect できない</strong>。<strong>認証プロキシも非対応</strong>。<strong>Microsoft Entra アプリケーション プロキシも非対応</strong>（<code>ISU-040</code>〜<code>ISU-043</code>）。</p>
+</div>
+<div class="note">
+<p><strong>対応プラットフォームの制約</strong>：iOS/iPadOS と Android Enterprise（フルマネージド／会社所有の仕事用プロファイル／個人所有の仕事用プロファイル）のみ。<strong>Android Enterprise 専用（dedicated）デバイスは非対応</strong>。<strong>Android 10 のサポートは 2026-03-31 に終了</strong>しており、Android 11 以降へのアップグレードが必要。プロキシ対応は Android 11 以降と iOS/iPadOS のみ。<strong>Tunnel と Global Secure Access（GSA）は同一デバイス上で同時に使用できない</strong>。ソブリンクラウドは GCC High のみ対応、21Vianet 版 Azure は非対応。<strong>Tunnel は FIPS 準拠アルゴリズムを使用していない</strong>。</p>
+</div>
+
+<h3>19.4 Remote Help</h3>
+<p>ヘルパー（支援側）とシェアラー（画面共有側）の双方が<strong>組織の Microsoft Entra アカウントでサインインする必要があり、テナントを越えた支援はできない</strong>。既定では無効で、有効化するとテナント全体で使用可能になる。</p>
+<table class="tbl">
+<thead><tr><th style="width:200px">プラットフォーム</th><th>主な機能</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>昇格（UAC 資格情報の入力）、リモート起動（Intune から通知を送ってセッション開始）、<strong>無人制御＝リモートサインイン</strong>（ヘルパー自身の資格情報で企業所有・Intune 管理の<strong>物理</strong>Windows デバイスにサインインし、ユーザー不在でトラブルシュート）、未登録デバイスの支援（既定オフ）、条件付きアクセス、チャット</td></tr>
+<tr><td>macOS</td><td>条件付きアクセス、チャット、未登録デバイスの支援（既定オフ）</td></tr>
+<tr><td>Android</td><td><strong>無人制御</strong>（毎回の承認が不要）。ただし<strong>Android Enterprise 専用（dedicated）デバイスとして登録されている必要がある</strong></td></tr>
+<tr><td>共通</td><td>非準拠デバイスへの接続時に警告、RBAC による権限分離（閲覧のみ／完全制御の要求など）、アクティブセッションの監視と過去セッションの詳細、Intune の監査ログ</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p><strong>無人制御は例外扱いが多い</strong>：条件付きアクセスポリシーとチャット機能は「エンドユーザーが承認して参加するセッション」に適用され、<strong>無人アクセスには適用されない</strong>。未登録デバイスの支援設定も無人制御には適用されず、無人制御は Intune 登録済みデバイスのみが対象である。未登録デバイスでは Remote Help セッションの監査が限定される（<code>ISU-055</code>〜<code>ISU-057</code>）。ネイティブアプリを導入できないシェアラー向けに Web アプリがあるが、<strong>ヘルパーは閲覧のみ</strong>になる。</p>
+</div>
+
+<h3>19.5 Advanced Analytics / エンドポイント分析</h3>
+<p>エンドポイント分析は起動時間、アプリの信頼性、リモートワーク対応度などのレポートを提供する。<strong>Advanced Analytics はより深い分析と拡張レポートを提供し、追加ライセンスが必要</strong>である。</p>
+<ul>
+  <li><strong>対応エディション</strong>：Windows Pro / Pro Education / Enterprise / Education。</li>
+  <li><strong>対応構成</strong>：Intune 管理、共同管理、Configuration Manager 管理（テナント接続経由）、Entra 参加、Entra ハイブリッド参加。</li>
+  <li><strong>必須</strong>：Connected User Experiences and Telemetry サービス（DiagTrack）が有効かつ実行中であること。</li>
+  <li><strong>エンドポイント</strong>：Intune 管理デバイスは <code>https://*.events.data.microsoft.com</code> への到達性が必要。Configuration Manager 管理デバイスはコネクタ経由で送信するため直接のパブリッククラウド アクセスは不要（サーバーロールが <code>https://graph.windows.net</code> と <code>https://*.manage.microsoft.com</code> を使用）。</li>
+  <li><strong>単一のエンドポイント分析インスタンスに複数の Configuration Manager 階層を接続する構成はサポートされない</strong>。</li>
+  <li>エンドポイント分析は Microsoft Adoption Score の technology experiences カテゴリに寄与する。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：ISU</p>
+
+<h2 id="c20">第20章　RBAC・スコープタグ・多管理者承認（MAA）</h2>
+
+<h3>20.1 Intune の組み込みロール</h3>
+<table class="tbl">
+<thead><tr><th style="width:230px">ロール</th><th>権限の概要</th></tr></thead>
+<tbody>
+<tr><td>Application Manager</td><td>モバイル／マネージドアプリの管理、デバイス情報の読み取り、デバイス構成プロファイルの表示</td></tr>
+<tr><td>Endpoint Privilege Manager</td><td>EPM ポリシーの管理</td></tr>
+<tr><td>Endpoint Privilege Reader</td><td>EPM ポリシーの表示</td></tr>
+<tr><td>Endpoint Security Manager</td><td>セキュリティベースライン、デバイスコンプライアンス、条件付きアクセス、Defender for Endpoint などの管理</td></tr>
+<tr><td>Help Desk Operator</td><td>ユーザーとデバイスへのリモートタスク、アプリ／ポリシーの割り当て</td></tr>
+<tr><td>Intune Role Administrator</td><td>カスタムロールの管理と組み込みロールへの割り当て追加。<strong>管理者へ権限を割り当てられる唯一の Intune ロール</strong></td></tr>
+<tr><td>Policy and Profile Manager</td><td>コンプライアンスポリシー、構成プロファイル、Apple 登録、会社デバイス識別子、セキュリティベースライン</td></tr>
+<tr><td>Read Only Operator</td><td>ユーザー・デバイス・登録・構成・アプリ情報の閲覧のみ</td></tr>
+<tr><td>School Administrator</td><td>Intune for Education 向け。アプリ・設定・デバイスの管理、リモートロック／再起動／廃棄</td></tr>
+<tr><td>Cloud PC Administrator / Cloud PC Reader</td><td>Windows 365 サブスクリプションがある場合に表示される（既定では非表示）</td></tr>
+</tbody>
+</table>
+<p>組み込みロールの説明・種別・権限は編集できない。必要に応じてカスタムロールを作成する。</p>
+
+<h3>20.2 Microsoft Entra ロールから Intune への権限</h3>
+<table class="tbl">
+<thead><tr><th style="width:280px">Entra ロール</th><th style="width:230px">すべての Intune データ</th><th>Intune 監査データ</th></tr></thead>
+<tbody>
+<tr><td>Global Administrator（特権ロール）</td><td>読み取り／書き込み</td><td>読み取り／書き込み</td></tr>
+<tr><td>Intune Administrator（特権ロール）</td><td>読み取り／書き込み</td><td>読み取り／書き込み</td></tr>
+<tr><td>Conditional Access Administrator（特権ロール）</td><td>なし</td><td>なし</td></tr>
+<tr><td>Security Administrator（特権ロール）</td><td>読み取りのみ（<strong>Endpoint Security ノードは完全な管理権限</strong>）</td><td>読み取りのみ</td></tr>
+<tr><td>Security Operator / Security Reader（特権ロール）</td><td>読み取りのみ</td><td>読み取りのみ</td></tr>
+<tr><td>Compliance Administrator / Compliance Data Administrator</td><td>なし</td><td>読み取りのみ</td></tr>
+<tr><td>Global Reader（特権ロール）</td><td>読み取りのみ</td><td>読み取りのみ</td></tr>
+<tr><td>Helpdesk administrator（特権ロール）</td><td>読み取りのみ（Intune の Help Desk Operator と等価）</td><td>読み取りのみ</td></tr>
+<tr><td>Reports Reader</td><td>なし</td><td>読み取りのみ</td></tr>
+</tbody>
+</table>
+<p>Microsoft は<strong>Global Administrator も Intune Administrator も日常の Intune 管理には使わない</strong>よう明記している。一部の MTD コネクタなど Global Administrator が必要な機能では、必要なときだけ使いタスク完了後に外す運用が推奨される。Graph API と PowerShell では Intune Administrator は <strong>Intune Service Administrator</strong> と表示される。</p>
+
+<h3>20.3 PIM による昇格の所要時間</h3>
+<table class="tbl">
+<thead><tr><th style="width:400px">方式</th><th>昇格に要する時間</th></tr></thead>
+<tbody>
+<tr><td>Entra 組み込みの Intune Administrator ロールに対する PIM（JIT）</td><td><strong>通常 10 秒以内</strong></td></tr>
+<tr><td>PIM for Groups と Intune RBAC ロール割り当ての組み合わせ</td><td><strong>通常 最大 15 分</strong></td></tr>
+</tbody>
+</table>
+
+<h3>20.4 ロール割り当ての構造とスコープタグ</h3>
+<p>ロール割り当ては「メンバー（管理者グループ）」「スコープ（グループ）」「スコープタグ」の 3 要素で構成される。</p>
+<ul>
+  <li><strong>スコープ（グループ）</strong>：この割り当てを持つ管理者が管理できるユーザー／デバイスのグループ。<strong>「すべてのユーザーを追加」「すべてのデバイスを追加」は選ばない</strong>ことが推奨されている。ポリシー／アプリ割り当てで除外グループを指定する場合、そのグループは RBAC 割り当てのスコープグループに入れ子になっているか、別途スコープグループとして列挙されている必要がある。</li>
+  <li><strong>スコープタグ</strong>：管理者が定義する自由記述のテキスト値。<strong>ロールに付けたスコープタグはそのロール自体の可視性を制御し、ロール割り当てに付けたスコープタグは Intune オブジェクト（ポリシー・アプリ・デバイス）の可視性を制御する</strong>という違いがある。</li>
+</ul>
+
+<h4>複数のロール割り当てを持つ場合</h4>
+<ul>
+  <li>同じオブジェクトに対する権限は<strong>加算</strong>される（読み取り＋読み書き＝読み書き。両割り当てが同じスコープタグを対象とする場合）。</li>
+  <li><strong>Assign 権限とスコープタグは、そのロール割り当てのスコープ（グループ）内のオブジェクトにのみ適用される</strong>。他の割り当てのオブジェクトには及ばない。</li>
+  <li>Create / Read / Update / Delete などその他の権限とスコープタグは、<strong>ユーザーのいずれかの割り当てに含まれる同一種別のすべてのオブジェクト</strong>に適用される。</li>
+  <li>種別が異なるオブジェクト（ポリシーとアプリ）の間で権限は相互に及ばない。</li>
+  <li>スコープタグが無い、または異なる割り当てから複数のスコープタグが付与されている場合、ユーザーは一部のスコープタグに属するデバイスしか見えず、すべてのデバイスは見えない。</li>
+</ul>
+<div class="warn">
+<p><strong>異なるスコープタグを持つ複数のロール割り当てがある管理者は、意図より広いアクセスを得ることがある。</strong>Intune には、各ロール割り当ての権限をそれぞれのスコープタグのコンテキストに封じ込めるオプトインのプレビュー設定が用意されている。テナントへの影響を評価したうえで有効化を検討する（<code>IRA-020</code>）。</p>
+</div>
+
+<h3>20.5 RBAC の監視ビュー</h3>
+<p>[Tenant administration] &gt; [Roles] &gt; [Monitor] に 3 つのビューがある。</p>
+<ul>
+  <li><strong>My permissions</strong>：サインイン中のユーザーの実効権限（全割り当て分をマージした一覧。どの割り当て由来かは示されない）。</li>
+  <li><strong>Roles by permission</strong>：特定の権限がどのロール・ロール割り当て・グループ経由で付与されているか。</li>
+  <li><strong>Admin permissions</strong>：指定したアカウントが現在持つ権限の一覧。</li>
+</ul>
+
+<h3>20.6 多管理者承認（Multi Admin Approval / MAA）</h3>
+<p>保護対象リソースへの変更に、第 2 の管理者アカウントによる承認を要求する仕組み。対象にできるリソースは次の 7 種類である。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">リソース種別</th><th>適用範囲</th></tr></thead>
+<tbody>
+<tr><td>Apps</td><td>アプリの展開。<strong>アプリ保護ポリシーは対象外</strong></td></tr>
+<tr><td>Compliance policies</td><td>コンプライアンスポリシーの作成と管理</td></tr>
+<tr><td>Configuration policies</td><td><strong>設定カタログ経由のポリシー</strong>の作成と管理</td></tr>
+<tr><td>Device actions</td><td><strong>wipe / retire / delete</strong> のデバイスアクション</td></tr>
+<tr><td>Role-based access control</td><td>ロールの変更（権限、管理者グループ、メンバーグループ割り当て）</td></tr>
+<tr><td>Scripts</td><td>Windows デバイスへのスクリプト展開</td></tr>
+<tr><td>Tenant Configuration</td><td>デバイスカテゴリの作成・編集・削除</td></tr>
+</tbody>
+</table>
+<p>アクセスポリシー自体の変更も第 2 の管理者の承認を必要とするが、これは自動的に保護されるためポリシー作成時のプロファイル種別としては選択できない。</p>
+
+<h4>数値と挙動</h4>
+<table class="tbl">
+<thead><tr><th style="width:330px">項目</th><th>値・挙動</th></tr></thead>
+<tbody>
+<tr><td>要求の有効期限</td><td><strong>3 日</strong>以内に処理されないと Expired になり、再提出が必要</td></tr>
+<tr><td>状態の表示期間</td><td>状態変更後<strong>最大 30 日</strong>表示される</td></tr>
+<tr><td>除外できるエンタープライズ アプリケーション数</td><td><strong>1 アクセスポリシーあたり 50</strong></td></tr>
+<tr><td>Graph API への適用</td><td>アプリ認証（app-auth）と委任認証の両方に適用。<strong>承認ヘッダーのない呼び出しは HTTP 403</strong></td></tr>
+<tr><td>除外の適用範囲</td><td><strong>app-auth の呼び出しのみ</strong>。委任認証の呼び出しは除外しても必ず MAA の対象</td></tr>
+<tr><td>承認者グループの要件</td><td><strong>セキュリティグループであること</strong>（配布リスト・M365 グループ・メール有効セキュリティグループは非対応でサイレントに失敗する）。かつ<strong>Intune の RBAC ロール割り当てにメンバーグループとして直接割り当てられていること</strong>（そうでないと承認者グループのメンバーが定期的に除外される）。<strong>ユーザーは直接メンバーであること</strong>（入れ子は不安定）</td></tr>
+<tr><td>自己承認</td><td><strong>不可</strong>。承認者グループのメンバーであっても自分の要求は承認できない。Global / Intune Administrator が提出した変更も別の管理者の承認が必要</td></tr>
+<tr><td>同一オブジェクトの重複要求</td><td>承認待ちがある間は新しい要求を提出できない</td></tr>
+<tr><td>通知</td><td><strong>Intune は要求作成や状態変更の通知を送らない</strong>。緊急時は承認者へ直接連絡する必要がある</td></tr>
+</tbody>
+</table>
+<div class="warn">
+<p><strong>Role ポリシー種別のデッドロックに注意</strong>。Role 種別のアクセスポリシーを有効にすると、RBAC ロールとロール割り当ての作成・更新・削除すべてが MAA の承認を要するようになり、<strong>MAA 自体が必要とする RBAC 割り当てを構成できなくなる</strong>。回避するには、他のすべての MAA アクセスポリシーと RBAC 割り当てを先に構成してから Role ポリシーを有効にする。デッドロックに陥った場合は Role 種別のアクセスポリシーを削除し、3〜5 分待ってから RBAC 割り当てを完了させる（<code>IRA-035</code>）。</p>
+<p style="margin-bottom:0"><strong>MAA 有効時は、アプリ作成時に PowerShell スクリプトをアップロードできない</strong>。先にアプリを作成してから、スクリプトを追加・変更する必要がある（<code>IAP-006</code>）。</p>
+</div>
+<p>承認フローは「提出 → 承認 → <strong>提出者が [Complete] を選択</strong> → Intune が処理 → Completed」であり、承認だけでは変更が適用されない点に注意する。</p>
+
+<p class="tag">対応パラメータ区分：IRA</p>
+
+<h2 id="c21">第21章　レポート・監査ログ・エンドポイント分析</h2>
+
+<h3>21.1 レポートの特性</h3>
+<ul>
+  <li>コンプライアンス系レポートは、<strong>フィルターを適用して [Generate report] を押した時点でデータが更新される</strong>方式（大規模データセット向け）と、ワークロードに並置されたタイムリーな運用レポートの 2 系統がある。</li>
+  <li>非準拠設定レポートは<strong>「デバイス × 非準拠設定」で 1 行ずつ生成</strong>される。4 つの設定で非準拠なデバイスは 4 行に現れる。</li>
+  <li>設定カタログのレポートはほぼリアルタイムで自動更新される。</li>
+  <li><strong>デバイス割り当て状態レポート</strong>は既定で空で、生成して初めてデータが出る。<strong>生成後 3 日間</strong>有効で、以後は再生成が必要。</li>
+  <li><strong>Autopilot 展開レポート</strong>は直近 30 日分。</li>
+  <li><strong>デバイスアクション レポート</strong>は過去 180 日分。</li>
+  <li>「Unhealthy endpoints」「Active malware」レポートでは<strong>一度に最大 100 デバイス</strong>を選択して一括操作できる。</li>
+  <li>エクスポートは検索条件を保持したまま行える。<code>ExportJobs</code> API を直接呼ぶ場合も同様。プラットフォームスクリプトのデバイス状態エクスポートは Intune Export API を使用し、CSV の列名が API スキーマに一致する。</li>
+</ul>
+
+<h3>21.2 監査ログ</h3>
+<ul>
+  <li><strong>すべての顧客で有効。無効化できない</strong>。作成・更新（編集）・削除・割り当て・リモートアクションが監査イベントを生成する。</li>
+  <li>閲覧できるのは <strong>Entra の Intune Administrator ロール</strong>、または <strong>Audit data の Read 権限</strong>を持つ Intune ロールを割り当てられた管理者。</li>
+  <li>管理センターの日付フィルターは<strong>過去 1 年／1 か月／1 週／1 日</strong>の範囲で指定できる。カテゴリ（Compliance、Device、Role など）とアクティビティで絞り込める。</li>
+  <li><strong>Graph API（<code>List auditEvents</code>）では 2 年分の監査イベントを取得できる</strong>。</li>
+  <li>[Tenant administration] &gt; [Audit logs] &gt; [Export] から Azure Monitor（ストレージ、イベントハブ、Log Analytics）へルーティングできる。CSV エクスポートではローカルに保存される。</li>
+  <li>CSV の「Initiated by (actor)」に実行者と実行場所が含まれる。Intune を Azure ポータルから操作した場合、Application は常に <strong>Microsoft Intune portal extension</strong> となり Application ID も固定の GUID になる。</li>
+</ul>
+
+<h3>21.3 エンドポイント分析に必要な RBAC</h3>
+<table class="tbl">
+<thead><tr><th style="width:250px">目的</th><th>必要なロール／権限</th></tr></thead>
+<tbody>
+<tr><td>エンドポイント分析の構成</td><td>School Administrator、またはカスタムロール（Endpoint Analytics の Read／Create・Update・Delete、Organization Read、Managed Devices Read、Device configurations の Create・Read・Assign）</td></tr>
+<tr><td>レポートの閲覧</td><td>Help Desk Operator / Read Only Operator / Endpoint Security Manager / School Administrator、またはカスタムロール（Endpoint Analytics Read、Organization Read、Managed Devices Read）。Entra の <strong>Reports Reader</strong> でも閲覧可</td></tr>
+</tbody>
+</table>
+
+<p class="tag">対応パラメータ区分：IRP</p>
+
+<h2 id="c22">第22章　ネットワーク要件とプロキシ／TLS 検査の制約</h2>
+
+<h3>22.1 基本方針</h3>
+<p>Intune はクラウド専用サービスであり、オンプレミスのサーバーやゲートウェイを必要としない。ファイアウォール／プロキシの背後でデバイスを管理するには、<strong>「すべてのユーザー（All Users）」がサービスへアクセスできる構成</strong>が必要である。一部のタスクでは、<code>manage.microsoft.com</code>、<code>*.azureedge.net</code>、<code>graph.microsoft.com</code> への<strong>認証なしのプロキシアクセス</strong>が必要になる。</p>
+<div class="warn">
+<p><strong>SSL / TLS 検査がサポートされないエンドポイント</strong>（該当すると機能が壊れる）</p>
+<ul style="margin-bottom:0">
+  <li><code>*.manage.microsoft.com</code>、<code>*.dm.microsoft.com</code>、および Device Health Attestation（DHA）エンドポイント</li>
+  <li>Microsoft Defender for Endpoint に必要なエンドポイント</li>
+  <li>Endpoint Privilege Management に必要なエンドポイント</li>
+  <li>Microsoft Store API（AppInstallManager）に必要なエンドポイント</li>
+  <li>Microsoft Tunnel のクライアント接続（第19章）</li>
+</ul>
+</div>
+<p>また、<strong>スクリプトと Win32 アプリのエンドポイントでは「HTTP 部分応答（Partial response）」の許可が必須</strong>であり、配信最適化ではバイト範囲要求（Byte Range requests）の許可が必須である。</p>
+<div class="note">
+<p><strong>旧来の取得方法は使えない</strong>：Intune のエンドポイント IP / FQDN を取得していた PowerShell スクリプトは、Office 365 Endpoint サービスから正確なデータを返さなくなっている。公式ドキュメントに掲載された統合リストを使う必要がある（<code>INW-001</code>）。</p>
+</div>
+
+<h3>22.2 主要なエンドポイント</h3>
+<table class="tbl">
+<thead><tr><th style="width:70px">ID</th><th style="width:230px">用途</th><th style="width:230px">主なアドレス</th><th>ポート</th></tr></thead>
+<tbody>
+<tr><td class="id">163</td><td>Intune クライアント／ホストサービス（必須）</td><td><code>*.manage.microsoft.com</code>、<code>manage.microsoft.com</code>、<code>*.dm.microsoft.com</code>、<code>EnterpriseEnrollment.manage.microsoft.com</code>、および多数の IP レンジ＋Azure Front Door（<code>AzureFrontDoor.MicrosoftSecurity</code>）</td><td>TCP 80, 443</td></tr>
+<tr><td class="id">170</td><td>Win32 アプリ CDN</td><td><code>swda01/swda02/swdb01/swdb02/swdc01/swdc02/swdd01/swdd02/swdin01/swdin02-mscdn.manage.microsoft.com</code>、<code>aam-content-cdn.manage.microsoft.com</code>（EAM 専用）</td><td>TCP 80, 443</td></tr>
+<tr><td class="id">172</td><td>配信最適化</td><td><code>*.do.dsp.mp.microsoft.com</code>、<code>*.dl.delivery.mp.microsoft.com</code></td><td>TCP 80, 443（P2P は TCP 7680、NAT 越えの Teredo は 3544）</td></tr>
+<tr><td class="id">171</td><td>WNS（Windows デバイスのアクション／即時処理に必須）</td><td><code>*.notify.windows.com</code>、<code>*.wns.windows.com</code> ほか</td><td>TCP 443</td></tr>
+<tr><td class="id">179</td><td>Android AOSP 依存</td><td><code>intunecdnpeasd.manage.microsoft.com</code></td><td>TCP 443</td></tr>
+<tr><td class="id">56</td><td>認証と ID（必須）</td><td><code>login.microsoftonline.com</code>、<code>graph.windows.net</code></td><td>TCP 80, 443</td></tr>
+<tr><td class="id">59</td><td>ID 補助サービスと CDN</td><td><code>enterpriseregistration.windows.net</code>、<code>certauth.enterpriseregistration.windows.net</code></td><td>TCP 80, 443</td></tr>
+<tr><td class="id">190</td><td>エンドポイント探索</td><td><code>go.microsoft.com</code></td><td>TCP 80, 443</td></tr>
+<tr><td class="id">192</td><td>組織メッセージ</td><td><code>fd.api.orgmsg.microsoft.com</code>、<code>ris.prod.api.personalization.ideas.microsoft.com</code></td><td>TCP 443</td></tr>
+<tr><td class="id">181/187/188</td><td>Remote Help（および Web PubSub、GCC 向け）</td><td><code>*.support.services.microsoft.com</code>、<code>remotehelp.microsoft.com</code>、<code>*.trouter.communications.svc.cloud.microsoft</code>（2026-03〜06 に順次展開）ほか多数</td><td>TCP 443</td></tr>
+<tr><td class="id">164/165/169/173/182</td><td>Windows Autopilot（Windows Update、NTP、WNS、サードパーティ TPM、診断アップロード）</td><td><code>*.windowsupdate.com</code>、<code>time.windows.com</code>、<code>ekop.intel.com</code>／<code>ftpm.amd.com</code>／<code>ekcert.spserv.microsoft.com</code>、<code>amsu*/amsub*/amsuc*/amsud*/amsuin*lmsas.blob.core.windows.net</code></td><td>TCP 80/443、UDP 123</td></tr>
+</tbody>
+</table>
+
+<h3>22.3 テナント所在で変わるエンドポイント</h3>
+<p>次の 2 系統は<strong>テナントの所在地域によってホスト名が異なる</strong>ため、ファイアウォール設計の前にテナント所在を確認する必要がある。</p>
+<table class="tbl">
+<thead><tr><th style="width:150px">地域</th><th style="width:290px">macOS アプリ／スクリプト配信 CDN</th><th>スクリプト／Win32 アプリ（IME）CDN</th></tr></thead>
+<tbody>
+<tr><td>北米</td><td><code>macsidecar.manage.microsoft.com</code></td><td><code>imeswda-afd-primary / -secondary / -hotfix.manage.microsoft.com</code></td></tr>
+<tr><td>欧州</td><td><code>macsidecareu.manage.microsoft.com</code></td><td><code>imeswdb-afd-primary / -secondary / -hotfix.manage.microsoft.com</code></td></tr>
+<tr><td>アジア太平洋</td><td><code>macsidecarap.manage.microsoft.com</code></td><td><code>imeswdc-afd-primary / -secondary / -hotfix.manage.microsoft.com</code></td></tr>
+</tbody>
+</table>
+
+<h3>22.4 Device Health Attestation（Windows 11 の MAA 移行）</h3>
+<p>Windows コンプライアンスポリシーの「デバイスの正常性」設定（BitLocker、セキュアブート、コード整合性）を有効にすると、<strong>Windows 11 デバイスはテナント所在に応じた Microsoft Azure Attestation（MAA）サービスを使い始める</strong>。Windows 10 および GCCH / DoD 環境は従来の DHA エンドポイント <code>has.spserv.microsoft.com</code> を使い続ける。</p>
+<div class="warn">
+<p><strong>MAA エンドポイントがファイアウォールでブロックされていると、デバイスの正常性設定を含むコンプライアンスポリシーが割り当てられた Windows 11 デバイスは非準拠になる。</strong>該当エンドポイント（北米：<code>intunemaape1〜6</code>、欧州：<code>intunemaape7〜12</code>、アジア太平洋：<code>intunemaape13/17/18/19</code>、いずれも <code>*.attest.azure.net</code>）への送信 HTTPS/443 を許可し、SSL 検査を行わないこと（<code>INW-030</code>）。</p>
+</div>
+
+<h3>22.5 接続診断ツール</h3>
+<p>Azure Front Door の IP レンジとサービスエンドポイントへの到達性を検証するため、公式に <code>Test-IntuneAFDConnectivity.ps1</code> が提供されている。DNS 解決、ポート 80/443 の送信 TCP 接続、Intune クラウドサービスへの HTTPS 検証を行う。PowerShell 5.1 以降が必要で、ユーザーコンテキストでも PsExec 経由の SYSTEM コンテキストでも実行できる。政府クラウドは <code>-CloudType gov</code> を指定する。</p>
+
+<h3>22.6 Android と GMS</h3>
+<p>Android のプッシュ通知には Google Firebase Cloud Messaging（FCM）が使われ、Android DA と Android Enterprise の双方で必要である。Android Enterprise に必要なポートとホスト名は Google のドキュメントが一次情報となる。</p>
+
+<p class="tag">対応パラメータ区分：INW</p>
+
+<h2 id="c23">第23章　Configuration Manager 共同管理とテナント接続</h2>
+
+<h3>23.1 共同管理のワークロード</h3>
+<p>共同管理では、次の 7 ワークロードを個別に、複数同時に、またはすべて同時に Configuration Manager から Intune へ切り替えられる。切り替えない限り Configuration Manager が管理を継続する。スライダーは「Pilot Intune」と「Intune」の 2 段階で運用できる。</p>
+<table class="tbl">
+<thead><tr><th style="width:230px">ワークロード</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>コンプライアンスポリシー</td><td>カスタム構成ベースラインの評価をコンプライアンス評価ルールとして追加できる</td></tr>
+<tr><td>Windows Update ポリシー</td><td>切り替え後、<strong>Configuration Manager 側のクライアント設定を手動で調整</strong>し、ソフトウェア更新ワークフローを無効化する必要がある。<strong>Windows Autopatch を使うにはこのワークロードを Intune へ移し、ConfigMgr のソフトウェア更新クライアント設定を「いいえ」にする</strong></td></tr>
+<tr><td>リソースアクセスポリシー</td><td><strong>バージョン 2203 以降、ConfigMgr 側の該当機能とこのワークロードはサポート終了</strong>。デバイス構成ワークロードの一部でもある。<strong>バージョン 2403 でノードが削除され、スライダーは Intune に固定、旧ポリシーが残るとアップグレードがブロックされる</strong></td></tr>
+<tr><td>Endpoint Protection</td><td>Defender ウイルス対策、Application Guard、SmartScreen、Defender for Endpoint、ファイアウォール、Windows 暗号化（BitLocker）、Exploit Guard、Application Control、Security Center を含む。<strong>切り替え後も Intune ポリシーが上書きするまで ConfigMgr ポリシーがデバイスに残る</strong>（移行中も保護が途切れないようにするため）</td></tr>
+<tr><td>デバイス構成</td><td>切り替えると<strong>リソースアクセスと Endpoint Protection のワークロードも一緒に移動する</strong>。<strong>設定カタログから作成したポリシーは内容に関わらずこのスライダーで制御される</strong></td></tr>
+<tr><td>Office Click-to-Run アプリ</td><td>切り替え後、アプリはデバイスのポータルサイトに表示される。<strong>Office 更新はデバイスを再起動しない限り反映に約 24 時間かかることがある</strong>。新規 M365 アプリケーションには既定でグローバル条件が要件として付き、共同管理クライアントは条件を満たさないため ConfigMgr 経由の M365 は導入されなくなる</td></tr>
+<tr><td>クライアントアプリ</td><td>Intune の Available アプリはポータルサイト、ConfigMgr のアプリはソフトウェアセンターに表示される。<strong>Windows 10 1903 以降では、このワークロードを切り替えていなくても PowerShell スクリプトは共同管理デバイスで実行される</strong>。新しいストアアプリ（winget）を Intune から配信するにはこのワークロードの切り替えが必要</td></tr>
+</tbody>
+</table>
+
+<h3>23.2 ConfigMgr 側の例外構成</h3>
+<p>Intune がデバイス構成の権限を持っていても、ConfigMgr の構成ベースラインで<strong>「共同管理クライアントに対してもこのベースラインを常に適用する」</strong>オプションを有効にすれば、ConfigMgr から設定を配信し続けられる。Intune にまだ存在しない設定が必要な場合の例外手段として位置づけられている。</p>
+<div class="note">
+<p><strong>Endpoint Protection の設定をタトゥー解除（削除）するには、デバイス構成ワークロードも切り替える必要がある。</strong>また、Windows Information Protection のポリシーはデバイス構成ワークロードを Intune へ移すまで ConfigMgr からも適用され続ける（<code>IOP-020</code>）。</p>
+</div>
+
+<h3>23.3 共同管理デバイスと Intune の各機能</h3>
+<ul>
+  <li><strong>登録制限</strong>：共同管理デバイスは Entra デバイストークンで登録されるため、<strong>既定の登録制限のみが適用される</strong>。デバイス数制限は適用できない。</li>
+  <li><strong>IME</strong>：Win32 アプリを導入する場合は [Apps] ワークロードを「Pilot Intune」または「Intune」にする。<strong>PowerShell スクリプトは [Apps] ワークロードが Configuration Manager のままでも実行される</strong>。デバイスは Entra 参加またはハイブリッド参加で、サポート対象の Windows である必要がある。</li>
+  <li><strong>Microsoft Connected Cache</strong>：ConfigMgr の配布ポイントに導入すると、Intune の Win32 アプリコンテンツを共同管理クライアントに配信できる。ただし<strong>2026-06 以降、Connected Cache ノードで HTTPS を構成していないと、コンテンツ要求がキャッシュをバイパスして CDN にフォールバックし、インターネット通信量が増える</strong>。</li>
+  <li><strong>テナント接続（Tenant attach）</strong>：エンドポイント分析を利用するには必須。Configuration Manager を Intune に接続し、Intune 管理センターからデバイスの同期やリモートタスクを実行できるようにする。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：IOP</p>
+
+<h2 id="c24">第24章　時間軸で管理すべき確定事項（2025〜2027）</h2>
+
+<table class="tbl">
+<thead><tr><th style="width:130px">時期</th><th style="width:290px">事項</th><th>内容と必要な対応</th></tr></thead>
+<tbody>
+<tr><td><strong>2024-12</strong>（実施済）</td><td>Android デバイス管理者（DA）の終了</td><td>GMS 搭載デバイスでの DA 管理は提供終了。別の Android 管理方式へ移行する。GMS のない一部 Android 15 以前のデバイスのみドキュメントが残る</td></tr>
+<tr><td><strong>2025-10-01</strong>（実施済）</td><td>Android 版 Company Portal の旧バージョン サポート終了</td><td>5.0.5421.0 未満のサポートが終了</td></tr>
+<tr><td><strong>2025-10-14</strong>（実施済）</td><td>Windows 10 サポート終了</td><td>Intune 上は「allowed」。登録も機能利用もできるが動作は保証されない</td></tr>
+<tr><td><strong>2025-11</strong>（実施済）</td><td>Microsoft Tunnel の RHEL 一部バージョン サポート終了</td><td>RHEL 8.9 / 9.3 / 9.4 が対象。サポート対象の RHEL へ移行する</td></tr>
+<tr><td><strong>2026-03〜06</strong></td><td>Remote Help のエンドポイント追加</td><td><code>*.trouter.communications.svc.cloud.microsoft</code> と地域別ホスト（<code>go-amer</code> / <code>go-apac</code> / <code>go-eu</code>）が順次展開。ファイアウォールの事前許可が必要</td></tr>
+<tr><td><strong>2026-03-31</strong>（実施済）</td><td>Microsoft Tunnel の Android 10 サポート終了</td><td>Android 11 以降へアップグレードしないと Tunnel を継続利用できない</td></tr>
+<tr><td><strong>2026-05-01</strong></td><td>Microsoft Intune アプリ（Android）の最小バージョン</td><td><strong>2025.11.01 以上が必須</strong>。未満ではサインインが失敗する。[Apps] &gt; [Monitor] &gt; [Discovered apps] で影響範囲を確認</td></tr>
+<tr><td><strong>2026-06</strong></td><td>Multi Admin Approval の API 適用</td><td>サービスプリンシパルと自動化からの Graph API 呼び出しにも MAA が適用され、<strong>承認ヘッダーのない呼び出しは HTTP 403</strong>。即時のコード修正が難しい場合はアクセスポリシーの [Exclusions] タブでアプリを除外する（1 ポリシー 50 アプリまで）</td></tr>
+<tr><td><strong>2026-06</strong></td><td>Managed Win32 アプリ コンテンツの HTTPS 要件</td><td>Microsoft Connected Cache ノードで HTTPS を構成しないと、キャッシュをバイパスして CDN へフォールバックし通信量が増える</td></tr>
+<tr><td><strong>2026-06〜（90 日）</strong></td><td>Vulnerability Remediation Agent の ID 移行</td><td>人間ユーザー ID のサポートが 2026-06-08 から 90 日後に終了。Microsoft Entra のエージェント ID へ移行する（プレビュー・順次展開）</td></tr>
+<tr><td><strong>時期未定</strong></td><td>Apple Intelligence 関連設定の非推奨化</td><td>MDM ペイロードによる制限設定（Allow Apple Intelligence Report、Allow Assistant、Allow Writing Tools ほか多数）と、デバイス制限テンプレートの組み込みアプリ設定（Block Siri、Block Spell Check ほか）が非推奨。<strong>2026-03 リリースの DDM 構成へ移行する</strong>。対象は OS 26.4 以降の iOS/iPadOS と macOS。<strong>非推奨だが UI からはまだ削除されていない</strong></td></tr>
+<tr><td><strong>時期未定</strong></td><td>Apple ADE の旧「Profiles」体験の廃止</td><td>[Enrollment program tokens] &gt; [Profiles] の旧体験は将来的に廃止される。新機能は追加されないため、新規は [Enrollment policies] で作成する</td></tr>
+<tr><td><strong>時期未定</strong></td><td>Managed Home Screen のロックタスクモード パスワード</td><td>アプリ構成ポリシーでは構成できなくなった。デバイス構成プロファイルへ移行する（Android Enterprise COBO / COSU）</td></tr>
+<tr><td><strong>時期未定</strong></td><td>Win32 アプリのスクリプトプロパティと MAA</td><td>現在は <code>enforceSignatureCheck</code> と <code>runAs32Bit</code> が MAA 要求なしで編集できるが、<strong>将来の更新で MAA 承認が必要になる</strong>と予告されている</td></tr>
+<tr><td><strong>実施済</strong></td><td>Windows 8.1 のサポート終了</td><td>2022-10-22 に終了。技術支援と自動更新は提供されない</td></tr>
+<tr><td><strong>実施済</strong></td><td>ConfigMgr リソースアクセス機能の廃止</td><td>バージョン 2203 でサポート終了、2403 でノード削除。旧ポリシーが残るとアップグレードがブロックされる</td></tr>
+</tbody>
+</table>
+
+<h2 id="c25">第25章　制約事項・未確認事項</h2>
+
+<h3>25.1 本書で確認できなかった値</h3>
+<p>次の項目は、本調査の範囲で Microsoft 公式ドキュメントに明示的な記載を確認できなかった。第II編でも <span class="tag dt">未確認</span> として扱う。設計値として採用する前に、実環境での実測または公式ドキュメントでの再確認を行うこと。</p>
+<ul>
+  <li><strong>テナントあたりの構成プロファイル数・コンプライアンスポリシー数・アプリ数の上限</strong>。Intune に Entra ID のような「サービス制限」ページに相当する一覧が存在しないため、上限値そのものが公表されていない可能性が高い。</li>
+  <li><strong>スコープタグの最大数</strong>、<strong>Intune ロール割り当ての最大数</strong>、<strong>カスタムロールの最大数</strong>。</li>
+  <li><strong>1 ポリシーあたりの設定数の上限</strong>（設定カタログ）。公式には「複数の値を 1 つのフィールドに入力すると文字数制限に達することがある」との記載のみで、具体的な数値がない。</li>
+  <li><strong>Win32 アプリの依存関係（Dependencies）の最大数と最大深度</strong>。スーパーセデンスについては 11 ノード／チェーン 10 ノード／自動更新 10 アプリの記載があるが、依存関係側の数値は確認できていない。</li>
+  <li><strong>Win32 アプリの検出規則・要件規則の最大数</strong>。</li>
+  <li><strong>Apple VPP トークンのテナントあたりの最大数</strong>。有効期間 365 日と 1 日 1 回の同期は検索スニペットで確認したが、本文の直接取得には至っていない。</li>
+  <li><strong>Intune 固有の Microsoft Graph スロットリング上限</strong>。Graph の共通スロットリング仕様は存在するが、Intune ワークロード固有の数値は本調査では確認していない。</li>
+  <li><strong>Intune のサービスリリース周期とロールアウト日数</strong>。月次のサービスリリース（2608 のような番号）が存在することは What's new から読み取れるが、公式なロールアウト日数の記載は本調査では確認できなかった。</li>
+  <li><strong>Enterprise App Catalog の収録アプリ総数</strong>。公式は一覧を掲載するのみで総数を明示していない。</li>
+  <li><strong>Autopilot device preparation のデバイス名テンプレートの文字数上限</strong>。Apple ADE 側の 63 文字は確認したが、Windows 側の数値は確認できていない（デバイス関連付け済みデバイスでのみ OOBE 設定が有効という記載のみ）。</li>
+</ul>
+
+<h3>25.2 公式ドキュメント間で記載が一致しない値</h3>
+<ul>
+  <li><span class="tag dt">記載不一致</span> <strong>IME のチェックイン間隔</strong>：Win32 アプリ管理のページは「1 時間ごと」、IME のページと修復のページは「8 時間ごと」。本書は 8 時間を前提に設計することを推奨する（第12章）。</li>
+  <li><span class="tag dt">記載不一致</span> <strong>スーパーセデンス グラフのノード数</strong>：手順部分は「スーパーセデンス関係の最大ノード数は 10」、制限事項の節は「単一のスーパーセデンス グラフの最大ノード数は 11（置換アプリ・被置換アプリ・関連アプリの合計）」。本書は両方を併記する（第14章）。</li>
+</ul>
+
+<h3>25.3 設計上とくに注意すべき点</h3>
+<ol>
+  <li><strong>登録制限はセキュリティ機能ではない</strong>。公式が明示している。統制は条件付きアクセスとコンプライアンスで担保する。</li>
+  <li><strong>コンプライアンスポリシー未割り当てデバイスの既定は「準拠」</strong>。条件付きアクセスと併用するなら必ず「非準拠」へ変更する。</li>
+  <li><strong>構成ポリシー同士の競合は自動解決されない</strong>。管理センターに競合として表示されるだけで、管理者が手動で解決する必要がある。</li>
+  <li><strong>カスタム OMA-URI と Apple のカスタムプロファイルは Intune が内容を評価しない</strong>。競合すると Apple はランダムに設定を適用する。</li>
+  <li><strong>プッシュ通知は配信保証がない</strong>。緊急の連絡手段として設計してはならない。</li>
+  <li><strong>デバイスアクションには 1 日あたりのテナント上限がある</strong>（Wipe 500／Retire 1,000／Delete 1,000）。大量の端末入れ替えは日数を分けて計画する。</li>
+  <li><strong>ADE の登録ポリシーは変更しても工場出荷時リセットまで反映されない</strong>（デバイス名テンプレートを除く）。</li>
+  <li><strong>Intune が導入した Win32 アプリは、管理対象外になっても自動削除されない</strong>。</li>
+</ol>
+
+<footer>
+<p>Microsoft Intune 技術仕様書（INT-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+記載内容はすべて Microsoft 公式ドキュメント（参照日 2026-09-19）に基づく。数値は変更されうるため、適用前に別冊の URL で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

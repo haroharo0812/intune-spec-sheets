@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第II編 パラメータシート — Microsoft Intune</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html" class="current">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT II / PARAMETER SHEET</p>
+  <h1>Microsoft Intune<br>パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>INT-PARAM-2026-01（v1.0）</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td></tr>
+    <tr><th>収録件数</th><td>18 区分・554 パラメータ</td></tr>
+    <tr><th>列の意味</th><td>ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典（別冊の出典 ID）</td></tr>
+    <tr><th>凡例</th><td><span class="tag dt">変更不可</span> 設定変更できない値　<span class="tag dt">未確認</span> 公式ドキュメントで原文を確認できていない値　<span class="tag dt">記載不一致</span> 公式内で記載が一致しない値　「—」該当なし・既定値なし</td></tr>
+  </table>
+</div>
+
+<div class="filter">
+  <input id="q" type="search" placeholder="キーワード検索（例：チェックイン、猶予、30、PIN、SSL）">
+  <select id="grp">
+    <option value="">すべての区分</option>
+    <option value="ILC">ILC｜ライセンス・プラン・アドオン</option>
+    <option value="IPF">IPF｜対応プラットフォーム・OS</option>
+    <option value="IEN">IEN｜登録（共通・制限）</option>
+    <option value="IEA">IEA｜Apple 登録</option>
+    <option value="IED">IED｜Android 登録</option>
+    <option value="IEW">IEW｜Windows 登録・Autopilot</option>
+    <option value="ICF">ICF｜構成プロファイル・設定カタログ</option>
+    <option value="ICP">ICP｜コンプライアンス・条件付きアクセス</option>
+    <option value="IAP">IAP｜アプリ管理（Win32・EAM・ストア）</option>
+    <option value="IMA">IMA｜アプリ保護ポリシー（MAM）</option>
+    <option value="IUP">IUP｜Windows Update 管理</option>
+    <option value="ISE">ISE｜エンドポイントセキュリティ・ベースライン</option>
+    <option value="ISC">ISC｜スクリプト・修復・IME</option>
+    <option value="ISU">ISU｜Intune Suite・高度な機能</option>
+    <option value="IRA">IRA｜RBAC・スコープタグ・MAA</option>
+    <option value="IRP">IRP｜レポート・監査・データ</option>
+    <option value="INW">INW｜ネットワーク・エンドポイント</option>
+    <option value="IOP">IOP｜運用・デバイスアクション・共同管理</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl" id="ps">
+<thead>
+<tr>
+  <th style="width:82px">ID</th>
+  <th style="width:280px">パラメータ</th>
+  <th style="width:140px">既定値</th>
+  <th>設定可能範囲・上限</th>
+  <th style="width:70px">単位</th>
+  <th style="width:120px">適用スコープ</th>
+  <th style="width:72px">出典</th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="grp"><td colspan="7">ILC｜ライセンス・プラン・アドオン（28 件）</td></tr>
+<tr><td class="id">ILC-001</td><td>Intune のプラン構成</td><td>—</td><td>Plan 1（基本）／Plan 2（Plan 1 に加算）／Intune Suite（Plan 1 に加算・Plan 2 を含む）</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-002</td><td>Plan 2 に含まれる代表機能</td><td>—</td><td>Remote Help、Advanced Analytics</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-003</td><td>Intune Suite と Plan 2 の関係</td><td>—</td><td>Suite は Plan 2 を包含する</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-004</td><td>価格・バンドル別内訳の一次情報</td><td>—</td><td>Learn には金額の記載なし。aka.ms/MicrosoftIntunePricing が唯一の情報源</td><td>—</td><td>—</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-005</td><td>ライセンスが必要な対象</td><td>—</td><td>Intune サービスから直接・間接に利益を受けるすべてのユーザーまたはデバイス（Microsoft API 経由のアクセスを含む）</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-006</td><td>Intune for Education Plan 1 を含むライセンス</td><td>—</td><td>Microsoft 365 Education A5／A3</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-007</td><td>高度な機能（advanced capabilities）の数</td><td>—</td><td>8（Android ファームウェア更新／特殊デバイス管理／Tunnel for MAM／Advanced Analytics／Remote Help／Cloud PKI／EPM／EAM）</td><td>個</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-008</td><td>高度な機能の提供経路</td><td>—</td><td>Intune Plan 2、Intune Suite、一部の Microsoft 365 バンドル</td><td>—</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-009</td><td>Intune 本体の管理センターでのアドオン確認場所</td><td>—</td><td>[Tenant administration] &gt; [Intune add-ons]。[Your add-ons] タブは Global/課金管理者のみ表示</td><td>—</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-010</td><td>デバイス専用サブスクリプションの適用登録方法</td><td>—</td><td>Autopilot 自己展開／Apple ADE（アフィニティなし）／Apple School Manager（同）／Apple Configurator（同）／Android Enterprise 専用／DEM アカウント</td><td>—</td><td>デバイス</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-011</td><td>デバイス専用ライセンスで利用不可：アプリ保護ポリシー</td><td>—</td><td>サポートされない</td><td>—</td><td>デバイス</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-012</td><td>デバイス専用ライセンスで利用不可：条件付きアクセス</td><td>—</td><td>サポートされない</td><td>—</td><td>デバイス</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-013</td><td>デバイス専用ライセンスで利用不可：ユーザーベース機能</td><td>—</td><td>メール・予定表などのユーザーベース管理機能</td><td>—</td><td>デバイス</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-014</td><td>ライセンスなし管理者アクセスの既定</td><td>有効</td><td>2021-07 より後に作成されたテナントで既定有効</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-015</td><td>ライセンスなし管理者の有効化（2021-07 以前のテナント）</td><td>無効</td><td>[Allow access to unlicensed admins] を手動で有効化。<span class="tag dt">変更不可</span>（有効化後は取り消せない）</td><td>—</td><td>テナント</td><td class="src">S-01, S-34</td></tr>
+<tr><td class="id">ILC-016</td><td>ライセンスなし管理者の上限</td><td>—</td><td>1 セキュリティグループあたり 1,000。超える場合は複数グループに分割</td><td>人</td><td>グループ</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-017</td><td>入れ子セキュリティグループのライセンスなし管理者</td><td>—</td><td>対象外。入れ子内の管理者は Intune ライセンスが必要</td><td>—</td><td>グループ</td><td class="src">S-01, S-11</td></tr>
+<tr><td class="id">ILC-018</td><td>ライセンスなし管理者のアクセス変更反映時間</td><td>—</td><td>最大 48</td><td>時間</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-019</td><td>共同管理での自動登録に必要なライセンス</td><td>—</td><td>各ユーザーに Microsoft Entra ID P1 または P2。Intune Plan 1 は自動的に含まれ個別割り当て不要</td><td>—</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">ILC-020</td><td>高度な機能の試用期間</td><td>—</td><td>90</td><td>日</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-021</td><td>高度な機能の試用の最大ユーザー数</td><td>—</td><td>250 / テナント</td><td>人</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-022</td><td>高度な機能の試用回数</td><td>—</td><td>1 テナントにつき 1 機能 1 回のみ</td><td>回</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-023</td><td>試用終了後の猶予期間</td><td>—</td><td>30。経過後は管理センターから機能が利用できなくなる</td><td>日</td><td>テナント</td><td class="src">S-22</td></tr>
+<tr><td class="id">ILC-024</td><td>Cloud PKI のライセンス</td><td>—</td><td>Intune Plan 1 / Plan 2 に加えて追加サブスクリプションが必要</td><td>—</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">ILC-025</td><td>Enterprise App Management のライセンス</td><td>—</td><td>Intune Plan 1 / Plan 2 に加えて追加サブスクリプションが必要。スタンドアロン SKU または Suite の一部として購入可</td><td>—</td><td>テナント</td><td class="src">S-38</td></tr>
+<tr><td class="id">ILC-026</td><td>Microsoft Tunnel 本体のライセンス</td><td>—</td><td>Azure サブスクリプション＋Intune Plan 1。Tunnel for MAM のみ追加ライセンスが必要</td><td>—</td><td>テナント</td><td class="src">S-23</td></tr>
+<tr><td class="id">ILC-027</td><td>修復（Remediations）のライセンス</td><td>—</td><td>Windows Enterprise E3/E5、Windows Education A3/A5、Windows VDA per user のいずれか</td><td>—</td><td>ユーザー</td><td class="src">S-15</td></tr>
+<tr><td class="id">ILC-028</td><td>STIG Audit Baseline のライセンス</td><td>—</td><td>Advanced Analytics ライセンス＋GCC High テナント</td><td>—</td><td>テナント</td><td class="src">S-16</td></tr>
+
+<tr class="grp"><td colspan="7">IPF｜対応プラットフォーム・OS（26 件）</td></tr>
+<tr><td class="id">IPF-001</td><td>サポート対象 OS ファミリ</td><td>—</td><td>Android／iOS・iPadOS／Linux／macOS／Windows／Chrome OS</td><td>—</td><td>テナント</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-002</td><td>iOS/iPadOS サポート対象（ユーザー アフィニティあり）</td><td>—</td><td>17.x 以降</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-003</td><td>macOS サポート対象（ユーザー アフィニティあり）</td><td>—</td><td>14.x 以降</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-004</td><td>iOS/iPadOS 登録が許可されるバージョン（アフィニティなし）</td><td>—</td><td>15.x 以降（サポート対象は 17.x 以降）</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-005</td><td>macOS 登録が許可されるバージョン（アフィニティなし）</td><td>—</td><td>12.x 以降（サポート対象は 14.x 以降）</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-006</td><td>「Supported」の定義</td><td>—</td><td>直近 3 世代。全機能が利用でき新機能も動作する</td><td>世代</td><td>—</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-007</td><td>「Allowed」の定義</td><td>—</td><td>サポート対象の 3 世代以内の非サポート版。登録と機能利用はできるが動作保証なし</td><td>世代</td><td>—</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-008</td><td>アプリ保護ポリシー／アプリ構成の最低 iOS バージョン</td><td>—</td><td>iOS/iPadOS 17.x 以降</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-009</td><td>Android 最低バージョン（ユーザーベース管理）</td><td>—</td><td>10.0 以降（個人所有仕事用プロファイル、会社所有仕事用プロファイル、フルマネージド、AOSP ユーザーベース、DA）</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-010</td><td>Android 最低バージョン（ユーザーレス管理）</td><td>—</td><td>8.0 以降（Android Enterprise 専用、AOSP ユーザーレス）</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-011</td><td>アプリ保護ポリシーの最低 Android バージョン</td><td>—</td><td>10.0 以上</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-012</td><td>Samsung KNOX の最低要件</td><td>—</td><td>KNOX Standard 3.0 以上。非対応機種は標準 Android として登録される</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-013</td><td>Microsoft Teams Android デバイスの扱い</td><td>—</td><td>Android 最低バージョン要件の対象外。引き続きサポート</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-014</td><td>Linux 対応ディストリビューション</td><td>—</td><td>Ubuntu Desktop 24.04／26.04 LTS（GNOME）、Ubuntu LTS 24.04／26.04、RHEL 9／10</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-015</td><td>Windows 対応エディション</td><td>—</td><td>Windows 11 Home／S／Pro／Pro Education／Education／Enterprise／IoT Enterprise</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-016</td><td>Windows LTSC の対応</td><td>—</td><td>Windows 10 LTSC 2019／2021、Windows 11 LTSC 2024（Enterprise・IoT Enterprise）</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-017</td><td>Windows 10 の扱い</td><td>—</td><td>2025-10-14 にサポート終了。Intune 上は「allowed」。登録と機能利用は可能だが動作保証なし</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-018</td><td>UWF（Unified Write Filter）有効デバイス</td><td>—</td><td>現在管理に未対応</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-019</td><td>Windows 11 マルチアプリ キオスク</td><td>—</td><td>Intune では現時点でシングルアプリ キオスクのみ構成可能</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-020</td><td>登録済みデバイスのクローンイメージ</td><td>—</td><td>物理・仮想（AVD 含む）とも非対応。登録・同期が失敗する</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-021</td><td>ChromeOS のアプリ保護ポリシー</td><td>—</td><td>サポートされない</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-022</td><td>ChromeOS の管理前提</td><td>—</td><td>Chrome Enterprise コネクタの構成と Google 管理コンソールでの登録</td><td>—</td><td>テナント</td><td class="src">S-31</td></tr>
+<tr><td class="id">IPF-023</td><td>tvOS の最低バージョン（Wipe 対象）</td><td>—</td><td>10.2 以降</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IPF-024</td><td>visionOS の最低バージョン（Wipe 対象）</td><td>—</td><td>1.1 以降</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IPF-025</td><td>管理センターの対応ブラウザー</td><td>—</td><td>Microsoft Edge／Safari（Mac のみ）／Chrome／Firefox の各最新版</td><td>—</td><td>管理者</td><td class="src">S-02</td></tr>
+<tr><td class="id">IPF-026</td><td>Windows 8.1 のサポート</td><td>—</td><td>2022-10-22 に終了。技術支援と自動更新は提供されない</td><td>—</td><td>デバイス</td><td class="src">S-04, S-06</td></tr>
+
+<tr class="grp"><td colspan="7">IEN｜登録（共通・制限）（27 件）</td></tr>
+<tr><td class="id">IEN-001</td><td>登録制限の種類</td><td>—</td><td>デバイスプラットフォーム制限／デバイス数制限の 2 種類。各 1 つの既定ポリシーを持つ</td><td>—</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-002</td><td>登録制限の性質</td><td>—</td><td>セキュリティ機能ではない。悪意のないユーザーに対する best-effort の障壁</td><td>—</td><td>—</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-003</td><td>1 ユーザーが登録できるデバイス数</td><td>—</td><td>1〜15</td><td>台</td><td>ユーザー</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-004</td><td>デバイス数制限が適用できない Windows シナリオ</td><td>—</td><td>共同管理／GPO 登録／Entra 参加（一括含む）／Autopilot／DEM 登録。代わりに Entra ID 側でハード上限を構成</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-005</td><td>登録制限が使えるプラットフォーム</td><td>—</td><td>Android DA／Android Enterprise 個人所有仕事用プロファイル／iOS／macOS／Windows（制限種別により差異あり）</td><td>—</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-006</td><td>Entra ↔ Intune のユーザー・グループ・フィルター割り当て処理時間</td><td>—</td><td>通常 15 分以内。即時ではない</td><td>分</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-007</td><td>OS バージョン制限が有効なプラットフォーム</td><td>—</td><td>Android DA／Android Enterprise 個人所有仕事用プロファイル／iOS・iPadOS（いずれもポータルサイト経由の登録のみ）、Windows</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-008</td><td>製造元による制限</td><td>—</td><td>Android のみ</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-009</td><td>ユーザー主導でない登録の扱い</td><td>—</td><td>既定ポリシーが適用される（Autopilot 自己展開・事前プロビジョニング、一括登録、共同管理、ユーザーレス ADE、AVD、Windows 365、Android Enterprise 専用）</td><td>—</td><td>テナント</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-010</td><td>デバイス登録マネージャー（DEM）の登録可能台数</td><td>—</td><td>1,000</td><td>台</td><td>DEM アカウント</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-011</td><td>標準の非管理者アカウントが登録できる台数</td><td>—</td><td>15</td><td>台</td><td>ユーザー</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-012</td><td>DEM の互換性</td><td>—</td><td>Apple 自動デバイス登録など一部の登録方法とは非互換</td><td>—</td><td>—</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-013</td><td>iOS/iPadOS の既定の所有形態</td><td>個人所有</td><td>会社所有と見なす条件：シリアル番号／IMEI で会社デバイス識別子に登録、または ADE 登録</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-014</td><td>macOS の既定の所有形態</td><td>個人所有</td><td>会社所有と見なす条件：シリアル番号で会社デバイス識別子に登録、または ADE 登録</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-015</td><td>Windows で会社登録として承認される方法</td><td>—</td><td>Autopilot／GPO・ConfigMgr 自動登録／一括プロビジョニング パッケージ／DEM アカウント</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-016</td><td>個人所有 Windows ブロック時にブロックされる登録</td><td>—</td><td>Windows セットアップ中／設定アプリからの Entra 参加に伴う自動 MDM 登録、Autopilot for existing devices（Autopilot 登録済みを除く）</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-017</td><td>個人デバイスでブロックされる登録方法</td><td>—</td><td>設定アプリの「職場アカウントの追加」、MDM のみの登録、ポータルサイトアプリ、M365 アプリの「組織による管理を許可」</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-018</td><td>個人 Android 仕事用プロファイルのブロック効果</td><td>—</td><td>会社所有デバイスのみが「個人所有の仕事用プロファイル」で登録可能になる</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-019</td><td>Workplace Join 端末のブロック条件</td><td>—</td><td>過去に同テナントへ Entra 参加していた端末はブロックされうる。事前に登録解除と Entra オブジェクト削除が必要</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IEN-020</td><td>登録前に工場出荷時リセットが必要なプラットフォーム</td><td>—</td><td>Android Enterprise COPE／COBO／COSU、iOS・iPadOS（ADE）、tvOS（ADE）、visionOS（ADE）、macOS（ADE）</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-021</td><td>登録前のリセットが不要なプラットフォーム</td><td>—</td><td>Android Enterprise 個人所有仕事用プロファイル、Android DA、iOS・iPadOS（BYOD）、macOS（BYOD）、Linux、Windows</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-022</td><td>Linux の登録制限</td><td>—</td><td>登録制限は Linux には適用されない。管理センターでの有効化操作も不要（常時有効）</td><td>—</td><td>テナント</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-023</td><td>登録時グループ化で選択できるグループ</td><td>—</td><td>静的な Microsoft Entra セキュリティグループのみ</td><td>—</td><td>テナント</td><td class="src">S-20, S-40</td></tr>
+<tr><td class="id">IEN-024</td><td>登録時グループ化に必要な RBAC 権限</td><td>—</td><td>カスタムロールの [Enrollment programs] &gt; enrollment time device membership assignment</td><td>—</td><td>管理者</td><td class="src">S-20, S-41</td></tr>
+<tr><td class="id">IEN-025</td><td>登録時の MFA 要求</td><td>—</td><td>条件付きアクセス＋MFA ポリシーで構成。<strong>Linux を除く全プラットフォーム</strong>。Microsoft Entra ID P1／P2 が必要</td><td>—</td><td>ユーザー</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-026</td><td>利用規約（Terms and conditions）</td><td>—</td><td>ポータルサイトアプリで表示。より細かい制御が必要な場合は Microsoft Entra terms of use を使う</td><td>—</td><td>ユーザー</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEN-027</td><td>デバイスカテゴリ</td><td>—</td><td>Linux を除く全プラットフォームで利用可。該当デバイスを対応するデバイスグループへ自動追加</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+
+<tr class="grp"><td colspan="7">IEA｜Apple 登録（35 件）</td></tr>
+<tr><td class="id">IEA-001</td><td>Apple MDM プッシュ証明書の有効期間</td><td>—</td><td>365<span class="tag dt">変更不可</span></td><td>日</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">IEA-002</td><td>MDM プッシュ証明書の期限切れ後の猶予期間</td><td>—</td><td>30</td><td>日</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">IEA-003</td><td>MDM プッシュ証明書の更新条件</td><td>—</td><td>作成に使ったのと同じ Apple アカウントで更新する必要がある</td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">IEA-004</td><td>MDM プッシュ証明書に使う Apple ID の推奨</td><td>—</td><td>複数人が監視する会社メールアドレス（配布リスト等）。個人の Apple ID は避ける</td><td>—</td><td>テナント</td><td class="src">S-37</td></tr>
+<tr><td class="id">IEA-005</td><td>Apple VPP／ロケーション トークンの有効期間</td><td>—</td><td>365（1 年）<span class="tag dt">検索スニペット由来</span></td><td>日</td><td>トークン</td><td class="src">S-42</td></tr>
+<tr><td class="id">IEA-006</td><td>Intune と Apple のライセンス同期間隔</td><td>1 日 1 回</td><td>手動同期も可能。Apple Business Manager サービスとの同期は既定 1 日 2 回<span class="tag dt">検索スニペット由来</span></td><td>回/日</td><td>トークン</td><td class="src">S-42</td></tr>
+<tr><td class="id">IEA-007</td><td>VPP トークンのテナントあたり上限</td><td>—</td><td><span class="tag dt">未確認</span></td><td>個</td><td>テナント</td><td class="src">—</td></tr>
+<tr><td class="id">IEA-008</td><td>VPP トークン失効・ライセンス不足時の影響</td><td>—</td><td>デバイスの登録がブロックされる。Intune は期限接近とライセンス残数低下をアラート</td><td>—</td><td>テナント</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-009</td><td>1 登録トークンあたりの登録ポリシー数</td><td>—</td><td>1,000</td><td>個</td><td>トークン</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-010</td><td>登録ポリシー変更の反映条件</td><td>—</td><td>割り当て済みデバイスは工場出荷時リセットと再アクティベーションが必要。<strong>デバイス名テンプレートのみ例外</strong>で次回チェックインに反映</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-011</td><td>ユーザー アフィニティの選択肢</td><td>—</td><td>アフィニティあり／なし／Microsoft Entra ID 共有モード</td><td>—</td><td>ポリシー</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-012</td><td>アフィニティありの認証方法</td><td>—</td><td>ポータルサイト／Setup Assistant with modern authentication（<strong>後者が推奨</strong>。レガシー認証は非推奨）</td><td>—</td><td>ポリシー</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-013</td><td>ユーザーレス端末にプライマリ ユーザーを関連付ける方法</td><td>—</td><td>アプリ構成ポリシーで <code>IntuneUDAUserlessDevice</code> キーを送る。最初にサインインしたユーザーがプライマリになる（以後変わらない）</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-014</td><td>Single App Mode（ポータルサイト固定）の要件</td><td>—</td><td>iOS/iPadOS 11.3.1 以降。<strong>MFA は非対応</strong>（別アプリに切り替えられないため第 2 要素は別デバイスで行う必要がある）</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-015</td><td>ロックされた登録（Locked enrollment）の猶予</td><td>—</td><td>Apple Business 経由でない端末を後から ADE に追加した場合、アクティベーション後 30 日は削除ボタンが表示される</td><td>日</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-016</td><td>ADE 端末のポータルサイトからの自己解決</td><td>—</td><td>ロックされた登録の設定に関わらず「デバイスの削除」「出荷時リセット」は常に利用不可。Web サイトからも削除不可</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-017</td><td>Await final configuration の既定値（新規ポリシー）</td><td>はい</td><td>はい／いいえ</td><td>—</td><td>ポリシー</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-018</td><td>Await final configuration の既定値（既存ポリシー）</td><td>いいえ</td><td>はい／いいえ</td><td>—</td><td>ポリシー</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-019</td><td>Await final configuration の待機時間</td><td>—</td><td>最小・最大の時間制限は設けられていない。製品検証では大半が 15 分以内に解放された</td><td>分</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-020</td><td>Await final configuration の対象</td><td>—</td><td>デバイス構成ポリシーのみ。<strong>アプリは含まれない</strong></td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-021</td><td>Await final configuration の対応デバイス</td><td>—</td><td>iOS/iPadOS 13 以降で、Setup Assistant with modern authentication／アフィニティなし／Entra 共有モードのいずれかで登録</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-022</td><td>デバイス名テンプレートの長さ</td><td>—</td><td>変数込みで 63 以内</td><td>文字</td><td>ポリシー</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-023</td><td>ポータルサイトの配布方法（ADE）</td><td>—</td><td>Intune から VPP アプリ（デバイスライセンス）として必須配布。<strong>App Store 版は ADE と非互換</strong></td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-024</td><td>「Install Company Portal」有効時のアプリ構成</td><td>—</td><td>Intune が初回登録時に自動でプッシュする。<strong>手動配布すると競合し誤った再サインイン要求が出る</strong></td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-025</td><td>Shared iPad のキャッシュ最大ユーザー数</td><td>—</td><td>32 GB／64 GB デバイスで最大 24</td><td>人</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-026</td><td>Shared iPad：画面ロック後にパスワードを要求する秒数</td><td>—</td><td>0／60／300／900／3600／14400 のいずれか（iPadOS 13.0 以降）</td><td>秒</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-027</td><td>Shared iPad：非アクティブでセッション終了する秒数</td><td>—</td><td>最小 30。空欄または 0 で終了しない（iPadOS 14.5 以降）</td><td>秒</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-028</td><td>Shared iPad：一時セッションの終了秒数</td><td>—</td><td>最小 30。空欄または 0 で終了しない（iPadOS 14.5 以降）</td><td>秒</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-029</td><td>Shared iPad の必要 OS</td><td>—</td><td>iPadOS 13.4 以降。iPhone は非対応、iPadOS 13.3 以前の iPad も非対応（誤送信するとワイプが必要）</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-030</td><td>Shared iPad 有効時の Setup Assistant</td><td>—</td><td>アクティベーション後のペインは構成に関わらずすべて自動スキップ</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-031</td><td>一時セッションのみ要求「はい」の副作用</td><td>—</td><td>キャッシュユーザー数・画面ロック後パスワード・セッション終了秒数の 3 設定が無効化される</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-032</td><td>一時セッション構成の変更</td><td>—</td><td>端末の完全リセットと新しい登録ポリシーの送信が必要</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-033</td><td>Setup Assistant の既知の不具合</td><td>—</td><td>iOS/iPadOS 14.5 以降で「Passcode」「Touch ID and Face ID」画面が正しく動作しない。両方を非表示にする</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-034</td><td>登録制限との相互作用</td><td>—</td><td>既定「All Users」で iOS/iPadOS プラットフォームをブロックすると ADE が失敗し「Invalid Profile」になる。<strong>個人所有のみをブロックする</strong></td><td>—</td><td>テナント</td><td class="src">S-20</td></tr>
+<tr><td class="id">IEA-035</td><td>セルラー データプランの有効化</td><td>—</td><td>iOS/iPadOS 13.0 以降。キャリアのアクティベーション サーバー URL が必要で、事前にキャリア側のプロビジョニングが必要</td><td>—</td><td>デバイス</td><td class="src">S-20</td></tr>
+
+<tr class="grp"><td colspan="7">IED｜Android 登録（18 件）</td></tr>
+<tr><td class="id">IED-001</td><td>Android デバイス管理者（DA）の状態</td><td>—</td><td><strong>非推奨・提供終了</strong>。GMS 搭載デバイスでは 2024-12 に終了</td><td>—</td><td>デバイス</td><td class="src">S-02, S-03</td></tr>
+<tr><td class="id">IED-002</td><td>DA のサポートが残る範囲</td><td>—</td><td>GMS を持たない一部の Android 15 以前のデバイス</td><td>—</td><td>デバイス</td><td class="src">S-03</td></tr>
+<tr><td class="id">IED-003</td><td>Android Enterprise の前提</td><td>—</td><td>Intune と managed Google Play アカウントの接続</td><td>—</td><td>テナント</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-004</td><td>Android Enterprise の管理形態</td><td>—</td><td>個人所有の仕事用プロファイル（BYOD）／会社所有の仕事用プロファイル（COPE）／フルマネージド（COBO）／専用（COSU）</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-005</td><td>AOSP の管理形態</td><td>—</td><td>会社所有ユーザーレス／会社所有ユーザー関連付け</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-006</td><td>大量登録の推奨方式</td><td>—</td><td>Google ゼロタッチ登録（電源投入でフルマネージドとして自動プロビジョニング）</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-007</td><td>Samsung Knox Mobile Enrollment</td><td>—</td><td>Samsung サーバーへのアクセス許可が必要になる場合がある</td><td>—</td><td>デバイス</td><td class="src">S-02</td></tr>
+<tr><td class="id">IED-008</td><td>COPE での登録アプリ</td><td>—</td><td>Microsoft Intune アプリ</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-009</td><td>BYOD 仕事用プロファイルでの登録アプリ</td><td>—</td><td>Intune ポータルサイトアプリ</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IED-010</td><td>アプリ保護ポリシー受信の前提（Android）</td><td>—</td><td><strong>Intune ポータルサイトがデバイス上に必要</strong></td><td>—</td><td>デバイス</td><td class="src">S-27</td></tr>
+<tr><td class="id">IED-011</td><td>Android プッシュ通知の基盤</td><td>—</td><td>Google Firebase Cloud Messaging（FCM）。Android DA と Android Enterprise の双方で必要</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">IED-012</td><td>AOSP 依存エンドポイント</td><td>—</td><td><code>intunecdnpeasd.manage.microsoft.com</code>（TCP 443）</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">IED-013</td><td>GMS が利用できない環境（中国）の制約</td><td>—</td><td>Play Integrity Verdict、Google Play ストアからのアプリ管理、Android Enterprise 機能が利用できない</td><td>—</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">IED-014</td><td>GMS が利用できない環境のタスク所要時間</td><td>—</td><td>一部のタスクに最大 8 時間かかることがある</td><td>時間</td><td>デバイス</td><td class="src">S-09</td></tr>
+<tr><td class="id">IED-015</td><td>Microsoft Intune アプリ（Android）の最小バージョン</td><td>—</td><td>2025.11.01 以上（<strong>2026-05-01 以降</strong>）。未満はサインイン失敗</td><td>—</td><td>デバイス</td><td class="src">S-25</td></tr>
+<tr><td class="id">IED-016</td><td>Android 版 Company Portal の旧バージョン サポート</td><td>—</td><td>5.0.5421.0 未満は 2025-10-01 にサポート終了</td><td>—</td><td>デバイス</td><td class="src">S-27</td></tr>
+<tr><td class="id">IED-017</td><td>Android Management API（AMAPI）の採用</td><td>—</td><td>個人所有の仕事用プロファイル デバイスで採用が進行中（2026）</td><td>—</td><td>デバイス</td><td class="src">S-25</td></tr>
+<tr><td class="id">IED-018</td><td>Managed Home Screen ロックタスクモード パスワード</td><td>—</td><td>アプリ構成ポリシーでは構成不可。デバイス構成プロファイルへ移行（COBO／COSU）</td><td>—</td><td>デバイス</td><td class="src">S-25</td></tr>
+
+<tr class="grp"><td colspan="7">IEW｜Windows 登録・Autopilot（22 件）</td></tr>
+<tr><td class="id">IEW-001</td><td>Windows の自動登録方式</td><td>—</td><td>Entra 参加＋自動登録／Autopilot（ユーザー駆動・自己展開）／共同管理／GPO 登録</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-002</td><td>Autopilot に必要なライセンス</td><td>—</td><td>Microsoft Entra ID P1 または P2</td><td>—</td><td>ユーザー</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-003</td><td>Autopilot 自己展開モードの参加形態</td><td>—</td><td>Microsoft Entra 参加のみ</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-004</td><td>Autopilot ハイブリッド参加の追加要件</td><td>—</td><td>Intune Connector for Active Directory の導入と、オンプレミス網／VPN 経由でのドメインコントローラー到達性</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-005</td><td>BYOD Windows の登録方法</td><td>—</td><td>設定アプリからの職場アカウント追加／ポータルサイトアプリ／M365 アプリのサインイン時に「組織による管理を許可」</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-006</td><td>BYOD Windows の ID 状態</td><td>—</td><td>Microsoft Entra 登録済み（registered）</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-007</td><td>一括登録の手段</td><td>—</td><td>Windows Configuration Designer で作成したプロビジョニング パッケージ（OOBE 中または設定アプリから適用）</td><td>—</td><td>デバイス</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-008</td><td>MDM スコープと MAM スコープの優先順位</td><td>—</td><td><strong>MAM ユーザースコープが優先</strong>し、デバイスは Intune に登録・管理されない</td><td>—</td><td>ユーザー</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-009</td><td>CNAME 検証</td><td>—</td><td>Entra ID P1／P2 と自動登録がない環境で、登録要求を Intune サーバーへリダイレクトする DNS エイリアス</td><td>—</td><td>テナント</td><td class="src">S-32</td></tr>
+<tr><td class="id">IEW-010</td><td>Autopilot device preparation の OS 要件</td><td>—</td><td>Windows 11 24H2 以降／23H2・22H2 は KB5035942 以降</td><td>—</td><td>デバイス</td><td class="src">S-40, S-41</td></tr>
+<tr><td class="id">IEW-011</td><td>Autopilot device preparation（Cloud PC）の OS 要件</td><td>—</td><td>Windows 11 24H2 は KB5052093 以降。カスタムイメージは 2025-03 以降のメディアを使用</td><td>—</td><td>デバイス</td><td class="src">S-41</td></tr>
+<tr><td class="id">IEW-012</td><td>Autopilot device preparation の対応エディション</td><td>—</td><td>Windows 11 Pro／Pro Education／Pro for Workstations／Enterprise／Education／Enterprise LTSC</td><td>—</td><td>デバイス</td><td class="src">S-41</td></tr>
+<tr><td class="id">IEW-013</td><td>Autopilot device preparation の参加形態</td><td>—</td><td><strong>Microsoft Entra 参加のみ</strong>（ハイブリッド参加は非対応）</td><td>—</td><td>デバイス</td><td class="src">S-40</td></tr>
+<tr><td class="id">IEW-014</td><td>device preparation の OOBE 中に配信できるアプリ数</td><td>—</td><td>25（ユーザー駆動・自動モードの両方、全 Cloud PC 提供形態を含む）</td><td>個</td><td>ポリシー</td><td class="src">S-43</td></tr>
+<tr><td class="id">IEW-015</td><td>device preparation の OOBE 中に実行できるスクリプト数</td><td>—</td><td>10（PowerShell）</td><td>本</td><td>ポリシー</td><td class="src">S-43</td></tr>
+<tr><td class="id">IEW-016</td><td>device preparation のポリシー追跡</td><td>—</td><td>デバイスグループ割り当てポリシーは同期されるが、展開中に適用されたかは追跡されない</td><td>—</td><td>デバイス</td><td class="src">S-40</td></tr>
+<tr><td class="id">IEW-017</td><td>device preparation のユーザー権限</td><td>標準ユーザー</td><td>既定で非管理者ユーザーになる</td><td>—</td><td>デバイス</td><td class="src">S-40</td></tr>
+<tr><td class="id">IEW-018</td><td>device preparation の診断データ保持</td><td>—</td><td>28。アップロード先は <code>lgmsapeweu.blob.core.windows.net</code></td><td>日</td><td>デバイス</td><td class="src">S-41</td></tr>
+<tr><td class="id">IEW-019</td><td>device preparation の最小ネットワーク要件</td><td>—</td><td>インターネット DNS 解決、全ホストへ TCP 80／443、UDP 123（NTP）</td><td>—</td><td>デバイス</td><td class="src">S-41</td></tr>
+<tr><td class="id">IEW-020</td><td>Autopilot 登録済みデバイスとの優先順位</td><td>—</td><td>テナント未関連付け＝Autopilot プロファイルが優先／関連付け済み＝device preparation が動く。関連付けずに使うには先に Autopilot から登録解除</td><td>—</td><td>デバイス</td><td class="src">S-40</td></tr>
+<tr><td class="id">IEW-021</td><td>device preparation の OOBE 中の認証</td><td>—</td><td>スマートカード認証・証明書ベース認証は非対応</td><td>—</td><td>デバイス</td><td class="src">S-41</td></tr>
+<tr><td class="id">IEW-022</td><td>device preparation のプロキシ設定配布</td><td>—</td><td>Intune ポリシーによる配布は完全にはサポートされない。プロキシサーバー側で構成する</td><td>—</td><td>デバイス</td><td class="src">S-41</td></tr>
+
+<tr class="grp"><td colspan="7">ICF｜構成プロファイル・設定カタログ（27 件）</td></tr>
+<tr><td class="id">ICF-001</td><td>プロファイル種別</td><td>—</td><td>設定カタログ／テンプレート の 2 種類</td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-002</td><td>設定カタログの対応プラットフォーム</td><td>—</td><td>Android Enterprise／Android (AOSP)／iOS・iPadOS／macOS／tvOS／visionOS／Windows 10 and later</td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-003</td><td>設定カタログの設定の出所</td><td>—</td><td>Windows は CSP、Apple は Profile-Specific Payload Keys と DDM から直接生成</td><td>—</td><td>—</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-004</td><td>設定一覧の公開場所</td><td>—</td><td><code>IntunePMFiles/DeviceConfig</code> GitHub リポジトリ</td><td>—</td><td>—</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-005</td><td>tvOS／visionOS の設定カタログ</td><td>—</td><td>Apple Configurator／Profile Manager で作成したファイルをインポート。<strong>変数は非対応</strong></td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-006</td><td>iOS/iPadOS 15 以降の User Enrollment</td><td>—</td><td>自動的に DDM を使用。DDM が動作しない場合は標準 MDM プロトコルへフォールバック</td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-007</td><td>1 ポリシーあたりの設定数上限</td><td>—</td><td><span class="tag dt">未確認</span>（「1 フィールドに複数値を入れると文字数制限に達しうる」との記載のみ）</td><td>個</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-008</td><td>テナントあたりの構成プロファイル数上限</td><td>—</td><td><span class="tag dt">未確認</span></td><td>個</td><td>テナント</td><td class="src">—</td></tr>
+<tr><td class="id">ICF-009</td><td>「未構成（マイナス記号）」の効果</td><td>—</td><td>Intune が設定を変更しない／ポリシーから削除される／次回チェックインでデバイス側のロックが解除される</td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-010</td><td>ユーザースコープの書き込み先</td><td>—</td><td><code>HKEY_CURRENT_USER</code></td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-011</td><td>デバイススコープの書き込み先</td><td>—</td><td><code>HKEY_LOCAL_MACHINE</code></td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-012</td><td>同一設定を両スコープで割り当てた場合</td><td>—</td><td><strong>ユーザースコープがデバイススコープに優先</strong></td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-013</td><td>ユーザースコープをデバイスに割り当てた場合</td><td>—</td><td>そのデバイスの全ユーザーに適用（GPO のループバック「マージ」に相当）</td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-014</td><td>初回チェックイン時のユーザースコープ設定</td><td>—</td><td>ユーザーハイブが存在しない段階では「適用されません」と表示されうる</td><td>—</td><td>デバイス</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-015</td><td>コンプライアンス vs 構成プロファイルの競合</td><td>—</td><td><strong>コンプライアンスポリシーが常に優先</strong></td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-016</td><td>構成ポリシー同士の競合</td><td>—</td><td><strong>自動解決されない</strong>。Intune に競合として表示され、管理者が手動で解決する</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-017</td><td>カスタム iOS/macOS プロファイル・OMA-URI の競合</td><td>—</td><td>Intune はペイロードを評価しない（配信手段のみ）。競合すると <strong>Apple はランダムに設定を適用する</strong></td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-018</td><td>プロファイル削除時の挙動（Wi-Fi・VPN・証明書・メール）</td><td>—</td><td>対応する登録済みデバイスすべてから削除される</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-019</td><td>プロファイル削除時の挙動（Android・その他種別）</td><td>—</td><td>設定はデバイスから削除されない</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-020</td><td>プロファイル削除時の挙動（iOS/iPadOS・その他種別）</td><td>—</td><td>音声ローミング許可／データローミング許可／ローミング中の自動同期許可を除きすべて削除</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-021</td><td>プロファイル削除時の挙動（Windows・その他種別）</td><td>—</td><td>CSP 依存。削除する CSP と残す CSP（タトゥーイング）がある。Entra ユーザーのサインインと同期が必要</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-022</td><td>グループからユーザーを外した場合の設定削除時間</td><td>—</td><td>7 時間以上かかることがある</td><td>時間</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-023</td><td>より緩いプロファイルへの変更</td><td>—</td><td>Android・iOS/iPadOS・Windows では廃棄（Retire）と再登録が必要になる場合がある</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-024</td><td>「Not Applicable」表示の理由</td><td>—</td><td>新しい Windows バージョンのみの設定、または特定エディション／SKU 限定の設定</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICF-025</td><td>設定カタログ ポリシーのエクスポート／インポート</td><td>—</td><td>JSON 形式でエクスポートし、インポートして新規ポリシーを作成できる</td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-026</td><td>ポリシーの複製（Duplicate）</td><td>—</td><td>設定構成とスコープタグを引き継ぐ。<strong>割り当ては引き継がない</strong></td><td>—</td><td>ポリシー</td><td class="src">S-26</td></tr>
+<tr><td class="id">ICF-027</td><td>割り当て失敗の確認場所</td><td>—</td><td>[Devices] &gt; [Monitor] &gt; [Assignment failures]。CSV へエクスポート可</td><td>—</td><td>管理者</td><td class="src">S-26</td></tr>
+
+<tr class="grp"><td colspan="7">ICP｜コンプライアンス・条件付きアクセス（34 件）</td></tr>
+<tr><td class="id">ICP-001</td><td>コンプライアンスポリシー未割り当てデバイスの扱い</td><td><strong>準拠（Compliant）</strong></td><td>準拠／非準拠。既定はセキュリティ機能がオフの状態。CA 併用時は「非準拠」へ変更する</td><td>—</td><td>テナント</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-002</td><td>コンプライアンス状態の有効期間</td><td><strong>30</strong></td><td>1〜120</td><td>日</td><td>テナント</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-003</td><td>有効期間設定のデバイス側の設定名</td><td>—</td><td>「Is active」（[Devices] &gt; [Monitor] &gt; [Setting compliance] で確認）</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-004</td><td>既定アクション「デバイスを非準拠としてマーク」</td><td><strong>0 日（即時）</strong></td><td>全ポリシーに組み込まれ削除不可。スケジュールは変更可能で、変更分が猶予期間になる</td><td>日</td><td>ポリシー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-005</td><td>非準拠アクションのスケジュール範囲</td><td>—</td><td>0〜365</td><td>日</td><td>ポリシー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-006</td><td>スケジュールに指定できる小数値</td><td>—</td><td>0.25 刻み（0.25＝6 時間、0.5＝12 時間）。<strong>0.33 等は Microsoft Graph からのみ設定可能</strong></td><td>日</td><td>ポリシー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-007</td><td>同一アクションの複数回追加</td><td>—</td><td>可能。それぞれ別スケジュールを持てる</td><td>—</td><td>ポリシー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-008</td><td>非準拠アクションの種類</td><td>—</td><td>非準拠としてマーク／メール送信／リモートロック／廃棄リストに追加／プッシュ通知</td><td>—</td><td>ポリシー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-009</td><td>リモートロックの対応プラットフォーム</td><td>—</td><td>Android DA／AOSP／Android Enterprise 全形態／iOS・iPadOS／macOS（<strong>Windows は非対応</strong>）</td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-010</td><td>廃棄リストに追加の対応プラットフォーム</td><td>—</td><td>Android DA／AOSP／Android Enterprise 全形態／iOS・iPadOS／macOS／Windows</td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-011</td><td>プッシュ通知の対応プラットフォーム</td><td>—</td><td>Android DA／Android Enterprise 全形態／iOS・iPadOS（<strong>macOS・Windows は非対応</strong>）</td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-012</td><td>通知メールの送信元</td><td>—</td><td><code>microsoft-noreply@microsoft.com</code>。ブロックするメールボックスポリシーがあると届かない</td><td>—</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-013</td><td>通知メールの送信タイミング</td><td>—</td><td>非準拠としてマークされてから 6 時間以内が見込み</td><td>時間</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-014</td><td>通知メールの宛先</td><td>—</td><td>ユーザープロファイルのメールアドレス（UPN ではない）。<strong>未登録なら送信されない</strong></td><td>—</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-015</td><td>通知メールの件名の長さ</td><td>—</td><td>78</td><td>文字</td><td>テンプレート</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-016</td><td>通知メール本文の長さ</td><td>—</td><td>2,000</td><td>文字</td><td>テンプレート</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-017</td><td>通知メールで使える変数</td><td>—</td><td><code>{{UserName}}</code>／<code>{{DeviceName}}</code>／<code>{{DeviceId}}</code>／<code>{{OSAndVersion}}</code></td><td>—</td><td>テンプレート</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-018</td><td>通知メールでサポートされる HTML タグ</td><td>—</td><td>a／strong／b／u／ol／ul／li／p／br／code／table／tbody／tr／td／thead／th のみ。<strong>CSS や一覧外のタグを含むとプレーンテキストで送信される</strong></td><td>—</td><td>テンプレート</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-019</td><td>通知メールの改行処理</td><td>—</td><td>Windows スタイルの改行のみ <code>&lt;br&gt;</code> に変換。macOS／Linux の改行は無視される</td><td>—</td><td>テンプレート</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-020</td><td>「廃棄リストに追加」の実行タイミング</td><td>—</td><td><strong>自動では廃棄されない</strong>。管理者が [Retire noncompliant devices] タブから明示的に実行し確認する必要がある</td><td>—</td><td>管理者</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-021</td><td>廃棄リストの操作</td><td>—</td><td>Retire selected devices／Retire all devices／Clear all devices retire state／Clear selected devices retire state</td><td>—</td><td>管理者</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-022</td><td>プッシュ通知の配信保証</td><td>—</td><td><strong>保証されない</strong>。数時間遅れることも届かないこともある。緊急連絡には使えない</td><td>—</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-023</td><td>プッシュ通知の重複制御</td><td>—</td><td>同一ポリシー内で同じ日に複数スケジュールしても 1 通のみ。条件とスケジュールが同じ複数ポリシーがあると複数通届く</td><td>—</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-024</td><td>プッシュ通知の内容</td><td>—</td><td>Intune が生成し<strong>カスタマイズできない</strong></td><td>—</td><td>ユーザー</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-025</td><td>サードパーティ コンプライアンス パートナー管理デバイスで非対応のアクション</td><td>—</td><td>メール送信／リモートロック／廃棄リストに追加／プッシュ通知の 4 つ</td><td>—</td><td>デバイス</td><td class="src">S-39</td></tr>
+<tr><td class="id">ICP-026</td><td>コンプライアンス評価の契機</td><td>—</td><td>デバイスのチェックインとポリシー更新サイクルに依存</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-027</td><td>クライアント駆動のコンプライアンス評価（Windows）</td><td>—</td><td>ファイアウォール／ウイルス対策／BitLocker／Defender 状態／OS ビルド／リアルタイム保護／セキュアブートの変化を検出し、デバイスが自ら再評価を要求</td><td>—</td><td>デバイス</td><td class="src">S-06, S-25</td></tr>
+<tr><td class="id">ICP-028</td><td>カスタム コンプライアンス設定の対応プラットフォーム</td><td>—</td><td>Linux（Ubuntu Desktop 24.04／26.04 LTS、RHEL 9／10）、macOS、Windows</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-029</td><td>コンプライアンスポリシー同士の競合</td><td>—</td><td>最も制限の強い設定が適用される</td><td>—</td><td>デバイス</td><td class="src">S-04</td></tr>
+<tr><td class="id">ICP-030</td><td>ポータルサイトの登録修復フローの発動条件</td><td>—</td><td>30 日以上チェックインしていない、または「Lost contact」で非準拠。再チェックインに失敗すると retire コマンドが発行される</td><td>日</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-031</td><td>Remediated（OS が強制）となる設定</td><td>—</td><td>PIN／パスワード構成：iOS 8.0 以降、macOS 10.11 以降、Windows。デバイス暗号化：iOS 8.0 以降（PIN 設定による）</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-032</td><td>Quarantined（OS が強制しない）となる設定</td><td>—</td><td>デバイス暗号化（Android・macOS・Linux・Windows）、ジェイルブレイク／root 化、最小／最大 OS バージョン、Windows 正常性構成証明ほか</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-033</td><td>メールプロファイルのコンプライアンス対応</td><td>—</td><td>iOS 8.0 以降と macOS 10.11 以降のみ（Quarantined）。Android・Linux・Windows は対象外</td><td>—</td><td>デバイス</td><td class="src">S-06</td></tr>
+<tr><td class="id">ICP-034</td><td>条件付きアクセスとの関係</td><td>—</td><td>コンプライアンス状態は Entra ID に報告される。CA の「準拠としてマークされている必要がある」で利用。<strong>非準拠アクションとは独立した仕組み</strong></td><td>—</td><td>テナント</td><td class="src">S-06</td></tr>
+
+<tr class="grp"><td colspan="7">IAP｜アプリ管理（Win32・EAM・ストア）（47 件）</td></tr>
+<tr><td class="id">IAP-001</td><td>Win32 アプリの最大サイズ</td><td>—</td><td>30</td><td>GB/アプリ</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-002</td><td>Win32 アプリのパッケージ形式</td><td>—</td><td><code>.intunewin</code>（Microsoft Win32 Content Prep Tool で変換）</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-003</td><td>Win32 アプリの対応アーキテクチャ</td><td>—</td><td>32 ビット／64 ビット／ARM64。S モードデバイスにも対応</td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-004</td><td>Win32 アプリのデバイス要件</td><td>—</td><td>Intune 登録済みかつ Entra 登録／参加／ハイブリッド参加。Enterprise・Pro・Education エディション</td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-005</td><td>対話型インストール</td><td>—</td><td><strong>サポートされない</strong>。<code>serviceui.exe</code> 等でユーザーセッションと対話させる手法もサポート対象外</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-006</td><td>PowerShell スクリプト インストーラーのサイズ</td><td>—</td><td>50</td><td>KB</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-007</td><td>スクリプト インストーラーの実行コンテキスト</td><td>—</td><td>アプリインストーラーと同じ（システムまたはユーザー）。戻り値でインストール成否を判定</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-008</td><td>MAA 有効時のスクリプト アップロード</td><td>—</td><td><strong>アプリ作成時にはアップロードできない</strong>。先にアプリを作成してから追加・変更する</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-009</td><td><code>enforceSignatureCheck</code>／<code>runAs32Bit</code> の MAA 扱い</td><td>—</td><td>現在は MAA 要求なしで編集可能。<strong>将来の更新で MAA 承認が必要になる</strong>と予告</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-010</td><td>割り当て種別</td><td>—</td><td>Required／Available for enrolled devices／Uninstall</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-011</td><td>割り当てモード</td><td>—</td><td>Include／Exclude</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-012</td><td>管理対象外になった後の Win32 アプリ</td><td>—</td><td><strong>自動的にアンインストールされない</strong></td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-013</td><td>Available 割り当てのアプリを削除した場合</td><td>—</td><td><strong>Intune は自動的に再インストールしない</strong></td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-014</td><td>エンドユーザー通知の選択肢</td><td>—</td><td>すべてのトースト通知を表示／コンピューター再起動のトースト通知のみ／すべて非表示</td><td>—</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-015</td><td>タイムゾーンの選択肢</td><td>—</td><td>UTC／デバイスのタイムゾーン</td><td>—</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-016</td><td>アプリの提供開始時刻（App availability）</td><td>—</td><td>できるだけ早く／特定の日時。この時刻にコンテンツがダウンロードされる</td><td>—</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-017</td><td>インストール期限の決定規則</td><td>—</td><td>具体的な期限が「できるだけ早く」に優先。より早い具体的期限がより遅い期限に優先</td><td>—</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-018</td><td>期限付き Win32 アプリの挙動</td><td>—</td><td>ダウンロードはされるが期限までインストールされない。ポータルサイトはダウンロード直後から「インストール中」と表示</td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-019</td><td>デバイス再起動の猶予期間</td><td><strong>1,440</strong>（24 時間）</td><td>最大 2 週間</td><td>分</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-020</td><td>再起動カウントダウン ダイアログの表示</td><td><strong>15</strong></td><td>—</td><td>分前</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-021</td><td>再起動通知のスヌーズ期間</td><td><strong>240</strong>（4 時間）</td><td>再起動猶予期間を超えられない</td><td>分</td><td>割り当て</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-022</td><td>再起動猶予期間が構成できる条件</td><td>—</td><td>[プログラム] の [デバイスの再起動動作] が「戻り値に基づいて動作を決定する」または「Intune による強制的なデバイス再起動」のとき</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-023</td><td>戻り値がソフト再起動にマップされた場合</td><td>—</td><td>再起動通知のみ表示され、猶予期間設定は適用されない</td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-024</td><td>猶予期間 UI の操作権限</td><td>—</td><td>管理者権限のない低権限ユーザーも操作可能</td><td>—</td><td>ユーザー</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-025</td><td>配信最適化の既定</td><td>有効</td><td>ピアツーピア機能。割り当て単位でバックグラウンド／フォアグラウンドを選択可</td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-026</td><td>配信最適化のプロキシ要件</td><td>—</td><td>バイト範囲要求（Byte Range requests）の許可が必要</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">IAP-027</td><td>配信最適化の P2P ポート</td><td>—</td><td>TCP 7680、NAT 越えの Teredo は UDP 3544</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">IAP-028</td><td>アプリ リレーションシップ ビューアーの対象</td><td>—</td><td>Windows app (Win32) と Windows catalog app (Win32)</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-029</td><td>スーパーセデンス／依存関係の作成に必要な権限</td><td>—</td><td>[Mobile apps] カテゴリの <strong>Relate</strong> 権限（2202 サービスリリース以降）。組み込みでは Application Manager と School administrator が保有</td><td>—</td><td>管理者</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-030</td><td>Autopilot 登録中の Win32／LOB 混在</td><td>—</td><td><strong>従来の Autopilot では失敗しうる</strong>（Trusted Installer の競合）。<strong>Autopilot device preparation では混在がサポートされる</strong></td><td>—</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">IAP-031</td><td>スーパーセデンス関係の最大ノード数（手順部分の記載）</td><td>—</td><td>10<span class="tag dt">記載不一致</span></td><td>個</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-032</td><td>スーパーセデンス グラフの最大ノード数（制限事項の記載）</td><td>—</td><td>11（置換アプリ・被置換アプリ・関連アプリの合計）<span class="tag dt">記載不一致</span></td><td>個</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-033</td><td>1 アプリが持てる上位置換アプリ数（自動更新）</td><td>—</td><td>10</td><td>個</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-034</td><td>Win32 アプリの依存関係の最大数・最大深度</td><td>—</td><td><span class="tag dt">未確認</span></td><td>個</td><td>アプリ</td><td class="src">—</td></tr>
+<tr><td class="id">IAP-035</td><td>置換アプリの割り当て要否</td><td>—</td><td><strong>明示的な割り当てが必要</strong>。未割り当ての置換アプリはエージェントに無視される（依存関係とは逆）</td><td>—</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-036</td><td>被置換アプリの割り当て要否</td><td>—</td><td>不要。置換アプリが割り当てられていれば被置換アプリが未割り当てでも実行される</td><td>—</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-037</td><td>依存関係とスーパーセデンスの優先</td><td>—</td><td>スーパーセデンスが優先。競合状態は Intune が報告する</td><td>—</td><td>アプリ</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-038</td><td>自動更新スーパーセデンスの割り当て要件</td><td>—</td><td>「Available for enrolled devices」のみ。Required で導入したユーザーは対象外</td><td>—</td><td>割り当て</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-039</td><td>自動更新に要する時間</td><td>—</td><td>1 回目の available チェックインが割り当て作成から通常 1〜8 時間、2 回目がその 8 時間後。合計 8〜16 時間</td><td>時間</td><td>デバイス</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-040</td><td>自動更新の失敗時再試行</td><td>—</td><td>ユーザーがポータルサイトからインストールを要求するまで<strong>無期限に再試行</strong></td><td>—</td><td>デバイス</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-041</td><td>AVD マルチセッションのスーパーセデンス</td><td>—</td><td>システムコンテキスト（デバイスベース）のアプリのみサポート</td><td>—</td><td>デバイス</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-042</td><td>割り当て変更による自動更新の無効化</td><td>—</td><td>グループからのユーザー除外／割り当ての削除／インテント変更で<strong>ユーザー同意が削除され、再度 Available にしても自動更新は動作しない</strong></td><td>—</td><td>割り当て</td><td class="src">S-07</td></tr>
+<tr><td class="id">IAP-043</td><td>EAM のカタログ キャッシュ</td><td>—</td><td>最大 1 時間。失効したバージョンが最大 1 時間は表示されうる</td><td>時間</td><td>テナント</td><td class="src">S-38</td></tr>
+<tr><td class="id">IAP-044</td><td>EAM のアプリ更新提供目標（SLO・保証ではない）</td><td>—</td><td>自動検証：取り込みから 24 時間以内に 80〜90%／手動検証：7 日以内／高利用・重要アプリの例外処理：48 時間目標</td><td>—</td><td>テナント</td><td class="src">S-38</td></tr>
+<tr><td class="id">IAP-045</td><td>EAM のインストール方式</td><td>—</td><td><strong>winget は使用しない</strong>。IME が直接インストールする</td><td>—</td><td>デバイス</td><td class="src">S-38</td></tr>
+<tr><td class="id">IAP-046</td><td>EAM 自動更新の対象インテント</td><td>—</td><td>Required のみ。Available は従来の更新ワークフロー</td><td>—</td><td>アプリ</td><td class="src">S-38</td></tr>
+<tr><td class="id">IAP-047</td><td>自動更新 EAM アプリの ESP／device preparation 利用</td><td>—</td><td><strong>ブロッキングアプリとして指定できない</strong></td><td>—</td><td>アプリ</td><td class="src">S-38</td></tr>
+
+<tr class="grp"><td colspan="7">IMA｜アプリ保護ポリシー（MAM）（48 件）</td></tr>
+<tr><td class="id">IMA-001</td><td>MAM 登録成功時のポリシー更新間隔</td><td>—</td><td>通常 30 分（Intune サービスが負荷に応じて決定）</td><td>分</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-002</td><td>再試行間隔：テナント未オンボード</td><td>—</td><td>24</td><td>時間</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-003</td><td>再試行間隔：ユーザー未ライセンス</td><td>—</td><td>12（Android で APP SDK 5.6.0 未満は 24）</td><td>時間</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-004</td><td>再試行間隔：ポリシー未割り当て／アプリ未定義</td><td>—</td><td>12</td><td>時間</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-005</td><td>再試行の前提</td><td>—</td><td>アプリが起動され使用されている必要がある（24 時間間隔で 48 時間後に起動すれば 48 時間後に再試行）</td><td>—</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-006</td><td>ネットワーク障害時の再試行</td><td>—</td><td>間隔を伸ばして 60 分に達したら以降 60 分間隔で成功まで再試行</td><td>分</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-007</td><td>未チェックインアプリの自動登録解除</td><td>—</td><td>90 日</td><td>日</td><td>アプリ</td><td class="src">S-12</td></tr>
+<tr><td class="id">IMA-008</td><td>アクセスのための PIN</td><td><strong>必須</strong></td><td>必須／不要</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-009</td><td>PIN の種類</td><td><strong>数値</strong></td><td>数値／パスコード（英字 1 文字以上「または」特殊文字 1 文字以上）</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-010</td><td>単純な PIN</td><td><strong>許可</strong></td><td>許可／ブロック。ブロック時は 3 文字スライディングウィンドウで判定（1235・1112 は不可、1122 は可）</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-011</td><td>最小 PIN 長</td><td><strong>4</strong></td><td>—</td><td>桁</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-012</td><td>タイムアウト後に生体認証を PIN で上書き</td><td><strong>必須</strong></td><td>必須／不要</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-013</td><td>生体認証上書きまでのタイムアウト</td><td><strong>30</strong></td><td>「アクセス要件の再確認」より大きい値にする</td><td>分</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-014</td><td>アクセス要件の再確認（非アクティブ分数）</td><td><strong>30</strong></td><td>正の整数</td><td>分</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-015</td><td>PIN の共有範囲（Android）</td><td>—</td><td>すべての Intune 管理アプリで共有。アプリがフォアグラウンドを離れるとタイマーがリセット</td><td>—</td><td>デバイス</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-016</td><td>PIN の共有範囲（iOS）</td><td>—</td><td><strong>同一発行元（publisher）のアプリ間</strong>で共有</td><td>—</td><td>デバイス</td><td class="src">S-28</td></tr>
+<tr><td class="id">IMA-017</td><td>一定日数後の PIN リセット</td><td><strong>いいえ</strong></td><td>はい／いいえ</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-018</td><td>PIN リセットまでの日数</td><td><strong>90</strong></td><td>—</td><td>日</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-019</td><td>保持する過去の PIN 数（Android）</td><td><strong>0</strong></td><td>新しい PIN は保持中の値と異なる必要がある</td><td>個</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-020</td><td>デバイス PIN 設定時のアプリ PIN</td><td><strong>必須</strong>（Android）／<strong>有効</strong>（iOS）</td><td>登録済みデバイスでポータルサイトが構成されている場合にアプリ PIN を無効化できる</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-021</td><td>アクセスに職場／学校アカウント資格情報</td><td><strong>不要</strong></td><td>必須にすると PIN／生体認証と併せて両方求められる</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-022</td><td>Class 3 biometrics（Android 9.0+）</td><td>—</td><td>必須にできる</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-023</td><td>生体認証更新後の PIN 上書き（Android）</td><td>—</td><td>必須にできる。生体認証でアプリにアクセスして初めて有効になる</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-024</td><td>PIN 試行の最大回数</td><td><strong>5</strong></td><td>正の整数。アクション：PIN のリセット／データのワイプ</td><td>回</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-025</td><td>オフライン猶予期間：アクセスをブロック</td><td><strong>1,440</strong>（24 時間）</td><td>正の整数。<strong>30 分未満は非推奨</strong></td><td>分</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-026</td><td>オフライン猶予期間：データのワイプ</td><td><strong>90</strong></td><td>正の整数</td><td>日</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-027</td><td>オフライン猶予タイマーの起点</td><td>—</td><td>アプリごとに最後の Intune サービスへのチェックインを基準に個別計算。アプリがアクティブでオフラインを検出した時点から動作</td><td>—</td><td>アプリ</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-028</td><td>Company Portal の最大バージョン経過日数（Android）</td><td>—</td><td>0〜365</td><td>日</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-029</td><td>組織データを他のアプリへ送信</td><td><strong>すべてのアプリ</strong></td><td>ポリシー管理アプリ／すべてのアプリ／なし（iOS は OS 共有・Open-In/Share フィルタリングの選択肢も）</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-030</td><td>他のアプリからデータを受信</td><td><strong>すべてのアプリ</strong></td><td>ポリシー管理アプリ／すべてのアプリ／なし（iOS は「組織データとして受信するすべてのアプリ」も）</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-031</td><td>組織データのコピーの保存</td><td><strong>許可</strong></td><td>「他のアプリへ送信」がポリシー管理アプリのときのみ構成可能</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-032</td><td>保存先として選択できるサービス</td><td><strong>0 selected</strong></td><td>OneDrive／SharePoint／Photo Library／Box／iManage／Egnyte／ローカルストレージ</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-033</td><td>切り取り・コピー・貼り付けの制限</td><td><strong>任意のアプリ</strong></td><td>ブロック／ポリシー管理アプリ／ポリシー管理＋貼り付け許可／任意のアプリ</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-034</td><td>任意アプリへの切り取り／コピー文字数上限</td><td><strong>0</strong></td><td>Android は Company Portal 5.0.4364.0 以降、iOS は Intune SDK 9.0.14 以降</td><td>文字</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-035</td><td>組織データの暗号化</td><td><strong>必須</strong></td><td>Android は wolfSSL 256 ビット AES＋Android Keystore。新規は 256 ビット鍵、既存 128 ビット鍵は移行を試みるが保証されない。FIPS 140-2 検証済み</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-036</td><td>登録済みデバイスでの組織データ暗号化（Android）</td><td><strong>必須</strong></td><td>必須／不要</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-037</td><td>iOS の暗号化方式</td><td>—</td><td>iOS のデバイスレベル暗号化を強制。アプリは Intune APP SDK（iOS の暗号化方式で 256 ビット AES）で追加暗号化しうる</td><td>—</td><td>デバイス</td><td class="src">S-28</td></tr>
+<tr><td class="id">IMA-038</td><td>組織データの印刷</td><td><strong>許可</strong></td><td>許可／ブロック</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-039</td><td>画面キャプチャ</td><td><strong>許可</strong></td><td>Android はブロックで Circle to Search・Google アシスタントも遮断。iOS はスクリーンショット・画面録画・画面共有・AirPlay・QuickTime 録画・Siri 画面認識を遮断（SDK v19.7.12／v20.4.0 以降）</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-040</td><td>Genmoji／Writing Tools（iOS）</td><td><strong>許可</strong></td><td>ブロック可。SDK v19.7.12（Xcode 15）／v20.4.0（Xcode 16）以降が必要</td><td>—</td><td>ポリシー</td><td class="src">S-28</td></tr>
+<tr><td class="id">IMA-041</td><td>サードパーティ キーボード（iOS）</td><td><strong>許可</strong></td><td>ブロック時は標準 iOS キーボードのみ。組織・個人の両アカウントに影響（非管理アプリには影響しない）。SDK 12.0.16 以降</td><td>—</td><td>ポリシー</td><td class="src">S-28</td></tr>
+<tr><td class="id">IMA-042</td><td>承認済みキーボード（Android）</td><td><strong>不要</strong></td><td>要求時は Intune SDK for Android 6.2.0 以降。<strong>複数ポリシーが当たるユーザーは全ポリシー共通のキーボードのみ使用可</strong>。最低 1 つは必要</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-043</td><td>組織データの通知</td><td><strong>許可</strong></td><td>ブロック／組織データをブロック／許可。ウェアラブル・スマートスピーカーなど接続デバイスにも影響</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-044</td><td>バックアップ（Android／iOS）</td><td><strong>許可</strong></td><td>Android Backup Service／iTunes・iCloud へのバックアップ</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-045</td><td>Web コンテンツの転送制限</td><td><strong>未構成</strong></td><td>任意のアプリ／Microsoft Edge／非管理ブラウザー</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+<tr><td class="id">IMA-046</td><td>Android のデバイスロック要求</td><td>—</td><td>Low／Medium／High。<strong>Android 11 以前はいずれを指定しても Low Complexity の挙動</strong></td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-047</td><td>Samsung Knox デバイス構成証明</td><td>—</td><td><strong>非 Samsung デバイスはユーザーが Knox 規約に同意できずブロックされる</strong>。マネージドアプリ用フィルターで Samsung に限定する</td><td>—</td><td>ポリシー</td><td class="src">S-27</td></tr>
+<tr><td class="id">IMA-048</td><td>最大許容デバイス脅威レベル</td><td>—</td><td>Secured／Low／Medium／High。Secured が最も厳しく、High は実質的に MTD 接続の維持を要求</td><td>—</td><td>ポリシー</td><td class="src">S-27, S-28</td></tr>
+
+<tr class="grp"><td colspan="7">IUP｜Windows Update 管理（22 件）</td></tr>
+<tr><td class="id">IUP-001</td><td>品質更新プログラムの延期期間</td><td>—</td><td>0〜30。サービスチャネル固有の延期に加算される</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-002</td><td>機能更新プログラムの延期期間</td><td>—</td><td>0〜365。サービスチャネル固有の延期に加算される</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-003</td><td>機能更新の延期期間の起点</td><td>—</td><td><strong>Microsoft が更新をリリースした時点</strong></td><td>—</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-004</td><td>期限（deadline）計算の起点</td><td>—</td><td><strong>クライアントの更新スキャンが最初にその更新を検出した時点</strong>（品質・機能の両方）</td><td>—</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-005</td><td>機能更新のアンインストール期間</td><td>—</td><td>2〜60。経過後は前バージョンのビットが削除されロールバック不可</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-006</td><td>機能更新の期限</td><td>—</td><td>2〜30</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-007</td><td>品質更新の期限</td><td>—</td><td>2〜30</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-008</td><td>期限後の猶予期間</td><td>—</td><td>0〜7</td><td>日</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-009</td><td>期限前の自動再起動</td><td>推奨値「はい」</td><td>はい／いいえ。いいえにすると期限と猶予期間の経過後にアクティブ時間中でも再起動しうる</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-010</td><td>Microsoft 製品の更新</td><td>—</td><td>許可／ブロック（<code>AllowMUUpdateService</code>）</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-011</td><td>Windows ドライバー</td><td>—</td><td>許可／ブロック（<code>ExcludeWUDriversInQualityUpdate</code>）</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-012</td><td>Windows 10 を最新の Windows 11 へアップグレード</td><td>—</td><td>はい／いいえ</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-013</td><td>プレリリース ビルド</td><td>—</td><td>Windows Insider - Release Preview／Beta Channel／Dev Channel（<code>BranchReadinessLevel</code>）</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-014</td><td>「メンテナンス時間に自動インストール」時の再起動促し</td><td>—</td><td>最大 7 日間ユーザーに促し、その後強制再起動</td><td>日</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-015</td><td>「スケジュールされた時刻に自動インストール」の既定</td><td>—</td><td>未指定時は毎日 3 AM にインストールし、15 分のカウントダウン後に再起動</td><td>—</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-016</td><td>アクティブ時間</td><td>—</td><td>開始／終了時刻を指定して更新起因の再起動を抑止（<code>ActiveHoursStart</code>／<code>ActiveHoursEnd</code>）</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-017</td><td>再起動チェックの「スキップ」時のバッテリー条件</td><td>—</td><td>バッテリー容量 70% 超で、サインイン中のユーザーがいても更新を開始</td><td>%</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-018</td><td>再起動チェック「許可」時のチェック項目</td><td>—</td><td>バッテリー残量 40%、ユーザーの在席、ディスプレイの必要性、プレゼンテーションモード、全画面モード、通話状態、ゲームモード等</td><td>—</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-019</td><td>「スキップ」時のスリープ復帰スケジュール</td><td>—</td><td>アクティブ時間終了の 1 時間後（60 分のランダム遅延付き）。保留更新があれば 1 時間ごとに 4 時間まで再試行</td><td>時間</td><td>デバイス</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-020</td><td>再起動チェック設定の提供状況</td><td>—</td><td>既存ポリシーは「許可」に変更するまで値が保持される。<strong>新規ポリシーでは選択できない</strong>（設定カタログで構成）</td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-021</td><td>更新通知レベル</td><td>—</td><td>未構成／既定の通知／再起動警告を除くすべてオフ／再起動警告を含むすべてオフ。<strong>ダウンロードとインストールのタイミングは制御しない</strong></td><td>—</td><td>更新リング</td><td class="src">S-13</td></tr>
+<tr><td class="id">IUP-022</td><td>Windows Autopatch を使う場合の共同管理要件</td><td>—</td><td>Windows Update／デバイス構成／Office Click-to-Run の各ワークロードを Intune へ移し、ConfigMgr のソフトウェア更新クライアント設定を「いいえ」にする</td><td>—</td><td>テナント</td><td class="src">S-36</td></tr>
+
+<tr class="grp"><td colspan="7">ISE｜エンドポイントセキュリティ・ベースライン（20 件）</td></tr>
+<tr><td class="id">ISE-001</td><td>ベースラインの実体</td><td>—</td><td>複数のデバイス構成プロファイルで構成されるテンプレート</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-002</td><td>ベースラインの適用対象</td><td>—</td><td>Windows 11、Windows 10 バージョン 1809 以降</td><td>—</td><td>デバイス</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-003</td><td>Security Baseline for Windows 10 and later のバージョン</td><td>—</td><td>25H2／24H2／23H2／2021年11月／2020年12月／2020年8月</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-004</td><td>Microsoft Defender for Endpoint baseline のバージョン</td><td>—</td><td>24H1／6／5／4／3</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-005</td><td>Microsoft 365 Apps for Enterprise ベースライン</td><td>—</td><td>2512（2026年6月）／2306（2023年11月）／2023年5月</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-006</td><td>Microsoft Edge ベースライン</td><td>—</td><td>139（2026年4月）／128（2025年1月）／117／112 以降／85 以降／80 以降／77 以降（プレビュー）</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-007</td><td>HoloLens 2 ベースライン</td><td>—</td><td>Advanced security／Standard security（いずれもバージョン 1、2025年1月）</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-008</td><td>Local AI Agent Baseline — OpenClaw</td><td>—</td><td>バージョン 1（2026年5月・プレビュー）</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-009</td><td>Windows 365 関連ベースライン</td><td>—</td><td>Windows 365 for Agents（24H1）／Windows 365 Security Baseline（24H1・2021年11月）</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-010</td><td>新バージョン登場後の旧プロファイル</td><td>—</td><td>設定が読み取り専用になる。名前・説明・割り当ては編集可。<strong>旧版を元にした新規プロファイルは作成できない</strong></td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-011</td><td>ベースライン バージョンの切り替え</td><td>—</td><td>新規プロファイルを作らずに既存プロファイルのバージョンを変更できる</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-012</td><td>ベースライン既定値の性質</td><td>—</td><td><strong>ほぼすべてのシナリオで最も制限が強い</strong>。他ポリシー・機能との競合確認が必要</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-013</td><td>ベースライン間で既定値が異なる例</td><td>—</td><td>Windows MDM ベースラインと Microsoft Defender ベースラインが同じ設定に異なる既定値を持つことがある</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-014</td><td>ファイアウォール設定の既定挙動</td><td>—</td><td>接続セキュリティ規則とローカルポリシー規則を MDM 規則とマージしない場合がある。配信最適化利用時は割り当て前に検証</td><td>—</td><td>デバイス</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-015</td><td>Defender for Endpoint ベースラインの VM／VDI 利用</td><td>—</td><td><strong>現時点で推奨されない</strong>（物理デバイス向けに最適化。仮想環境のリモート対話セッションに影響しうる）</td><td>—</td><td>デバイス</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-016</td><td>プレビュー版ベースラインの本番利用</td><td>—</td><td>推奨されない（プレビュー中に設定が変わりうる）</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-017</td><td>STIG Audit Baseline の性質</td><td>—</td><td><strong>監査専用</strong>。設定を構成・強制しない。GCC High テナント限定、Advanced Analytics ライセンスが必要</td><td>—</td><td>テナント</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-018</td><td>ベースラインの新形式（2023-05 以降）</td><td>—</td><td>設定名と構成オプションが対象 CSP から直接取得される。移行は一度限りのプロセス</td><td>—</td><td>ポリシー</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-019</td><td>CIS／NIST への準拠</td><td>—</td><td><strong>厳密には準拠していない</strong>。CIS などと協議して編成した推奨値であり、1 対 1 の対応関係はない</td><td>—</td><td>—</td><td class="src">S-16</td></tr>
+<tr><td class="id">ISE-020</td><td>GPO 版ベースラインとの差分</td><td>—</td><td>オンプレミス ドメインコントローラー固有の設定が Intune 版から除外されている点のみ。他は同一</td><td>—</td><td>—</td><td class="src">S-16</td></tr>
+
+<tr class="grp"><td colspan="7">ISC｜スクリプト・修復・IME（32 件）</td></tr>
+<tr><td class="id">ISC-001</td><td>IME の必須バージョン</td><td>—</td><td>1.58.103.0 以降。未満では Win32 アプリ・スクリプト・修復・プラットフォームスクリプトを受け取れない</td><td>—</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ISC-002</td><td>IME が自動導入される契機</td><td>—</td><td>PowerShell スクリプト／修復／カスタムコンプライアンス検出スクリプト／Win32 アプリ／Microsoft Store アプリ／エンドポイント分析／Remote Help／Managed Installers／BIOS 更新ポリシーの割り当て</td><td>—</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ISC-003</td><td>IME のインストール先</td><td>—</td><td><code>%ProgramFiles(x86)%\Microsoft Intune Management Extension</code>。ログは <code>C:\ProgramData\Microsoft\IntuneManagementExtension\Logs</code></td><td>—</td><td>デバイス</td><td class="src">S-14, S-17</td></tr>
+<tr><td class="id">ISC-004</td><td>IME の非対応環境</td><td>—</td><td>Windows Home、S モード、Surface Hub</td><td>—</td><td>デバイス</td><td class="src">S-14, S-17</td></tr>
+<tr><td class="id">ISC-005</td><td>IME のチェックイン間隔（Win32 アプリのページ）</td><td>—</td><td>1 時間ごと（またはサービス／デバイス再起動時）<span class="tag dt">記載不一致</span></td><td>時間</td><td>デバイス</td><td class="src">S-05</td></tr>
+<tr><td class="id">ISC-006</td><td>IME のチェックイン間隔（IME のページ）</td><td>—</td><td>8 時間ごと。MDM チェックインとは独立<span class="tag dt">記載不一致</span></td><td>時間</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ISC-007</td><td>IME の手動チェックイン方法</td><td>—</td><td>ポータルサイトの [設定] &gt; [同期]、または Task Manager で <code>IntuneManagementExtension</code> サービスを再起動</td><td>—</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ISC-008</td><td>IME が削除される条件</td><td>—</td><td>スクリプトの割り当て解除／デバイスが管理対象外／IME が 24 時間（稼働時間）以上復旧不能</td><td>時間</td><td>デバイス</td><td class="src">S-14</td></tr>
+<tr><td class="id">ISC-009</td><td>管理対象外になった後の挙動</td><td>—</td><td>次回チェックイン（通常 8 時間ごと）で検出しスクリプト実行を中止。その間ローカル保存されたスクリプトは実行されうる。最大 24 時間再試行後に自身を削除</td><td>時間</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-010</td><td>システム時計のずれによる影響</td><td>—</td><td>数か月〜数年ずれているとスクリプトが実行されない。時計を戻すと正常化</td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-011</td><td>PowerShell スクリプトのサイズ</td><td>—</td><td>200 KB 未満（ASCII）</td><td>KB</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-012</td><td>PowerShell スクリプトのタイムアウト</td><td>—</td><td>30</td><td>分</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-013</td><td>PowerShell スクリプトの実行タイミング</td><td>—</td><td>割り当て時と、スクリプトまたはポリシーが変更されたとき。<strong>サインインのたびには実行されない</strong></td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-014</td><td>失敗時の再試行回数</td><td>—</td><td>3（次の 3 回連続の IME チェックイン）。以後は変更がない限り再試行しない</td><td>回</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-015</td><td>スクリプトと Win32 アプリの実行順序</td><td>—</td><td><strong>PowerShell スクリプトが先、その後 Win32 アプリ</strong></td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-016</td><td>サインイン中の資格情報で実行</td><td><strong>はい</strong></td><td>はい／いいえ（いいえでシステムコンテキスト）</td><td>—</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-017</td><td>スクリプト署名チェックの強制</td><td><strong>はい</strong></td><td>はい／いいえ</td><td>—</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-018</td><td>64 ビット PowerShell ホストで実行</td><td><strong>いいえ</strong></td><td>はい／いいえ（既定は 32 ビットホスト）</td><td>—</td><td>スクリプト</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-019</td><td>デバイス割り当てスクリプトの実行対象</td><td>—</td><td>サインインする新規ユーザーごと（ユーザーチェックインが無効なマルチセッション SKU を除く）</td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-020</td><td>WPJ デバイスへのスクリプト割り当て</td><td>—</td><td>Entra デバイスセキュリティグループのみ有効。<strong>ユーザー対象は無視される</strong></td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-021</td><td>Entra 登録のみ（registered）のデバイス</td><td>—</td><td><strong>スクリプトを受け取らない</strong>（参加＝join が必要）</td><td>—</td><td>デバイス</td><td class="src">S-17</td></tr>
+<tr><td class="id">ISC-022</td><td>修復のスクリプトパッケージ数上限</td><td>—</td><td>200</td><td>個</td><td>テナント</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-023</td><td>修復の出力サイズ上限</td><td>—</td><td>2,048</td><td>文字</td><td>スクリプト</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-024</td><td>修復スクリプトのエンコード</td><td>—</td><td>UTF-8（署名チェック有効時は BOM なし UTF-8）</td><td>—</td><td>スクリプト</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-025</td><td>修復スクリプトの実行条件</td><td>—</td><td>検出スクリプトが <code>exit 1</code> を返したときのみ。空出力は「問題なし」扱い</td><td>—</td><td>スクリプト</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-026</td><td>修復のスケジュール</td><td>—</td><td>1 回のみ／時間単位（<strong>24 時間未満</strong>の任意間隔）／日単位</td><td>—</td><td>割り当て</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-027</td><td>カスタム修復スクリプトの再実行間隔</td><td><strong>24 時間ごと</strong></td><td>—</td><td>時間</td><td>デバイス</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-028</td><td>修復の実行時刻の基準</td><td>デバイスのローカル時刻</td><td><strong>Use UTC</strong> で UTC に切り替え可能。実行を逃した場合はオンライン復帰後できるだけ早く実行</td><td>—</td><td>割り当て</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-029</td><td>修復のポリシー取得タイミング</td><td>—</td><td>デバイス／IME サービス再起動後、ユーザーのサインイン後、8 時間に 1 回（IME サービス開始時点基準の固定スケジュール）</td><td>時間</td><td>デバイス</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-030</td><td>修復のレポート送信サイクル</td><td>—</td><td>1 回実行は実行後。定期実行は 7 日周期で、最初の 6 日間は変化時のみ、7 日ごとに無変化でも送信</td><td>日</td><td>デバイス</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-031</td><td>修復のオンデマンド実行（プレビュー）</td><td>—</td><td>1 デバイスにつき同時 1 件。短時間に複数実行すると上書きされうる。オフライン／WNS 未到達のデバイスは受け取らない</td><td>—</td><td>デバイス</td><td class="src">S-15</td></tr>
+<tr><td class="id">ISC-032</td><td>修復の割り当てにおける禁止事項</td><td>—</td><td>include／exclude でユーザーグループとデバイスグループを混在させない。検出・修復スクリプトに再起動コマンドを入れない</td><td>—</td><td>割り当て</td><td class="src">S-15</td></tr>
+
+<tr class="grp"><td colspan="7">ISU｜Intune Suite・高度な機能（52 件）</td></tr>
+<tr><td class="id">ISU-001</td><td>EPM のポリシー種別</td><td>—</td><td>昇格設定ポリシー／昇格規則ポリシー の 2 種類。いずれもユーザーまたはデバイスのグループに割り当て可</td><td>—</td><td>ポリシー</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-002</td><td>EPM クライアントの導入契機</td><td>—</td><td>昇格設定ポリシーの割り当て時に自動導入</td><td>—</td><td>デバイス</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-003</td><td>EPM クライアントのサービス名と配置先</td><td>—</td><td><code>Microsoft EPM Agent Service</code>／<code>C:\Program Files\Microsoft EPM Agent</code></td><td>—</td><td>デバイス</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-004</td><td>EPM の昇格方式</td><td>—</td><td>仮想アカウントを使用（Elevate as current user を除く）。<strong>いずれのアカウントもローカル Administrators グループには追加されない</strong></td><td>—</td><td>デバイス</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-005</td><td>EPM の昇格の種類</td><td>—</td><td>自動／ユーザー確認／現在のユーザーとして昇格／サポート承認／拒否</td><td>—</td><td>ポリシー</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-006</td><td>「現在のユーザーとして昇格」の注意</td><td>—</td><td>攻撃面が広がりユーザーデータからの分離が弱まる。<strong>仮想アカウントの昇格で失敗する場合のみ使用</strong>。Windows 認証で再認証が必要</td><td>—</td><td>ポリシー</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-007</td><td>EPM が昇格できるファイル種別</td><td>—</td><td><code>.exe</code>／<code>.msi</code>／<code>.ps1</code></td><td>—</td><td>デバイス</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-008</td><td>EPM 規則の照合属性</td><td>—</td><td>ファイル名、パス、子プロセス制御、引数、ファイルハッシュ、発行元証明書</td><td>—</td><td>ポリシー</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-009</td><td>EPM のレポート分類</td><td>—</td><td>非管理昇格（EPM を介さない昇格）／管理昇格（EPM が仲介した昇格）</td><td>—</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">ISU-010</td><td>EPM のデータ送信先</td><td>—</td><td><code>*.dm.microsoft.com</code>／<code>*.events.data.microsoft.com</code>（TCP 443）。<strong>SSL 検査は非対応</strong></td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">ISU-011</td><td>Cloud PKI の対応プラットフォーム</td><td>—</td><td>Android／iOS・iPadOS／macOS／Windows（Intune 登録済みかつ SCEP 証明書プロファイル対応）</td><td>—</td><td>デバイス</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-012</td><td>Cloud PKI の CA 数上限</td><td>—</td><td>1 テナントあたり 3（ライセンス版・試用版とも）</td><td>個</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-013</td><td>CA 上限に算入される種別</td><td>—</td><td>Cloud PKI ルート CA／Cloud PKI 発行 CA／BYOCA 発行 CA</td><td>—</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-014</td><td>Cloud PKI の鍵アルゴリズムと鍵長</td><td>—</td><td>RSA。2048／3072／4096</td><td>ビット</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-015</td><td>Cloud PKI のハッシュアルゴリズム</td><td>—</td><td>SHA-256／SHA-384／SHA-512</td><td>—</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-016</td><td>Cloud PKI の鍵保護</td><td>—</td><td>Azure Managed HSM（Azure サブスクリプション不要）。<strong>試用中に作成した CA はソフトウェア鍵のままで HSM 鍵へ変換できない</strong></td><td>—</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-017</td><td>Cloud PKI の CRL 有効期間</td><td>—</td><td>7</td><td>日</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-018</td><td>Cloud PKI の CRL 発行・更新間隔</td><td>—</td><td>3.5 日ごと。失効のたびに CRL が更新される</td><td>日</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-019</td><td>Cloud PKI のレポート更新間隔</td><td>—</td><td>24 時間ごと</td><td>時間</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-020</td><td>Cloud PKI の証明書発行プロトコル</td><td>—</td><td>SCEP（PKCS#7）。発行 CA ごとにクラウド登録局を提供</td><td>—</td><td>CA</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-021</td><td>Cloud PKI の秘密鍵</td><td>—</td><td>デバイス上で生成され<strong>デバイスから出ない</strong>。SCEP チャレンジは Intune SCEP RA 鍵で暗号化・署名</td><td>—</td><td>デバイス</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-022</td><td>Cloud PKI とデータ所在オプション</td><td>—</td><td><strong>現在提供されない</strong></td><td>—</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-023</td><td>Cloud PKI の RBAC 権限</td><td>—</td><td>CA の読み取り／証明機関の作成／発行済みリーフ証明書の失効（失効には読み取り権限も必要）</td><td>—</td><td>管理者</td><td class="src">S-19</td></tr>
+<tr><td class="id">ISU-024</td><td>Microsoft Tunnel のサイジング（1,000 デバイス）</td><td>—</td><td>CPU 4／メモリ 4 GB／サーバー 1／サイト 1／ディスク 30 GB</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-025</td><td>Microsoft Tunnel のサイジング（5,000 デバイス）</td><td>—</td><td>CPU 8／メモリ 8 GB／サーバー 2／サイト 1／ディスク 30 GB</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-026</td><td>Microsoft Tunnel のサイジング（10,000 デバイス）</td><td>—</td><td>CPU 8／メモリ 8 GB／サーバー 3／サイト 1／ディスク 30 GB</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-027</td><td>Microsoft Tunnel のサイジング（20,000 デバイス）</td><td>—</td><td>CPU 8／メモリ 8 GB／サーバー 4／サイト 1／ディスク 30 GB</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-028</td><td>Microsoft Tunnel のサイジング（40,000 デバイス）</td><td>—</td><td>CPU 8／メモリ 8 GB／サーバー 8／サイト 1／ディスク 30 GB</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-029</td><td>Tunnel 1 台あたりの同時接続上限</td><td>—</td><td>64,000（1 台のデバイスが複数接続を開きうる）</td><td>接続</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-030</td><td>Tunnel の対応 Linux（RHEL）</td><td>—</td><td>8.9／8.10／9.3／9.4／9.5／9.6／9.7／9.8／10.0／10.1／10.2（対応 Podman は各版で異なる）</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-031</td><td>Tunnel の対応 Linux（Ubuntu）</td><td>—</td><td>24.04／26.04（Docker CE）。Docker は 19.03 CE 以降</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-032</td><td>Tunnel の RHEL サポート終了</td><td>—</td><td>RHEL 8.9／9.3／9.4 は 2025-11 でサポート終了</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-033</td><td>RHEL での ip_tables</td><td>—</td><td>自動ロードされない。<strong>Tunnel 導入前に手動ロードが必要</strong>（<code>/sbin/modprobe ip_tables</code>）</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-034</td><td>Podman のバージョン互換</td><td>—</td><td>v3 以前で作成したコンテナは v4.2 以降で使用できない。移行時はコンテナ再作成と Tunnel の再インストールが必要</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-035</td><td>Tunnel の受信ポート</td><td>—</td><td>TCP 443（必須）、UDP 443（必須）、TCP 22（任意・SSH/SCP）</td><td>—</td><td>ネットワーク</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-036</td><td>Tunnel の送信ポート</td><td>—</td><td>TCP 443（Intune サービス、イメージ取得）</td><td>—</td><td>ネットワーク</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-037</td><td>Tunnel の TLS バージョン</td><td><strong>TLS 1.3</strong></td><td>利用できない場合 TLS 1.2 へフォールバック</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-038</td><td>Tunnel の TLS 証明書有効期限（iOS 向け）</td><td>—</td><td>ルート CA 発行の公的証明書は最大 398。ユーザー／管理者追加のルート CA なら最大 730</td><td>日</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-039</td><td>Tunnel のクライアント証明書鍵長</td><td>—</td><td>2048 ビット以上（より長い鍵を推奨）</td><td>ビット</td><td>クライアント</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-040</td><td>Tunnel のスプリットトンネル規則数</td><td>—</td><td>include と exclude の合計で 500</td><td>個</td><td>サーバー構成</td><td class="src">S-21</td></tr>
+<tr><td class="id">ISU-041</td><td>Tunnel の Break and Inspect</td><td>—</td><td><strong>非対応</strong>。クライアントセッションを終端・検査するファイアウォール／プロキシ／ロードバランサーは使用不可</td><td>—</td><td>ネットワーク</td><td class="src">S-21</td></tr>
+<tr><td class="id">ISU-042</td><td>Tunnel と認証プロキシ／Entra アプリケーション プロキシ</td><td>—</td><td>いずれも<strong>非対応</strong></td><td>—</td><td>ネットワーク</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-043</td><td>Tunnel の既定ブリッジネットワーク</td><td>—</td><td>Docker <code>172.17.0.0/16</code>／Podman <code>10.88.0.0/16</code>。社内網と衝突する場合は Tunnel 導入後に変更</td><td>—</td><td>サーバー</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-044</td><td>Tunnel の対応クライアント</td><td>—</td><td>iOS/iPadOS、Android Enterprise（フルマネージド／会社所有仕事用プロファイル／個人所有仕事用プロファイル）。<strong>Android Enterprise 専用は非対応</strong></td><td>—</td><td>デバイス</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-045</td><td>Tunnel の Android 10 サポート</td><td>—</td><td>2026-03-31 に終了。Android 11 以降へアップグレードが必要</td><td>—</td><td>デバイス</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-046</td><td>Tunnel と Global Secure Access</td><td>—</td><td><strong>同一デバイス上で同時使用できない</strong></td><td>—</td><td>デバイス</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-047</td><td>Tunnel の FIPS 準拠</td><td>—</td><td><strong>FIPS 準拠アルゴリズムを使用していない</strong></td><td>—</td><td>サーバー</td><td class="src">S-21</td></tr>
+<tr><td class="id">ISU-048</td><td>Tunnel の対応ソブリンクラウド</td><td>—</td><td>GCC High のみ。21Vianet 運営の Azure は非対応</td><td>—</td><td>テナント</td><td class="src">S-23</td></tr>
+<tr><td class="id">ISU-049</td><td>Remote Help の既定状態</td><td>無効</td><td>有効化するとテナント全体で使用可能になる</td><td>—</td><td>テナント</td><td class="src">S-24</td></tr>
+<tr><td class="id">ISU-050</td><td>Remote Help のテナント境界</td><td>—</td><td>ヘルパーとシェアラーの双方が組織の Entra アカウントでサインイン。<strong>テナントを越えた支援は不可</strong></td><td>—</td><td>テナント</td><td class="src">S-24</td></tr>
+<tr><td class="id">ISU-051</td><td>Remote Help 無人制御（Windows）の対象</td><td>—</td><td>企業所有・Intune 管理の<strong>物理</strong>Windows デバイスのみ。条件付きアクセスとチャットは無人アクセスに適用されない</td><td>—</td><td>デバイス</td><td class="src">S-24</td></tr>
+<tr><td class="id">ISU-052</td><td>Remote Help 無人制御（Android）の要件</td><td>—</td><td><strong>Android Enterprise 専用（dedicated）デバイスとして登録</strong>されていること</td><td>—</td><td>デバイス</td><td class="src">S-24</td></tr>
+
+<tr class="grp"><td colspan="7">IRA｜RBAC・スコープタグ・MAA（36 件）</td></tr>
+<tr><td class="id">IRA-001</td><td>Intune の組み込みロール数</td><td>—</td><td>9（Application Manager／Endpoint Privilege Manager／Endpoint Privilege Reader／Endpoint Security Manager／Help Desk Operator／Intune Role Administrator／Policy and Profile Manager／Read Only Operator／School Administrator）</td><td>個</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-002</td><td>Cloud PC ロール</td><td>—</td><td>Cloud PC Administrator／Cloud PC Reader。Windows 365 サブスクリプションがある場合のみ表示（既定では非表示）</td><td>個</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-003</td><td>組み込みロールの編集</td><td>—</td><td>説明・種別・権限の編集は<strong>できない</strong></td><td>—</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-004</td><td>権限を割り当てられる唯一の Intune ロール</td><td>—</td><td>Intune Role Administrator</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-005</td><td>Global Administrator の Intune 権限</td><td>—</td><td>すべての Intune データ・監査データとも読み取り／書き込み</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-006</td><td>Security Administrator の Intune 権限</td><td>—</td><td>読み取りのみ。ただし <strong>Endpoint Security ノードは完全な管理権限</strong></td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-007</td><td>Conditional Access Administrator の Intune 権限</td><td>—</td><td>なし（監査データもなし）</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-008</td><td>Compliance Administrator／Compliance Data Administrator</td><td>—</td><td>Intune データはなし、監査データは読み取りのみ</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-009</td><td>Reports Reader の Intune 権限</td><td>—</td><td>Intune データはなし、監査データは読み取りのみ（エンドポイント分析の閲覧は可）</td><td>—</td><td>管理者</td><td class="src">S-11, S-35</td></tr>
+<tr><td class="id">IRA-010</td><td>Helpdesk administrator（Entra）の位置づけ</td><td>—</td><td>Intune の Help Desk Operator ロールと等価</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-011</td><td>Graph API・PowerShell 上の Intune Administrator の名称</td><td>—</td><td>Intune Service Administrator</td><td>—</td><td>—</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-012</td><td>Entra の直接拡張となる Intune の領域</td><td>—</td><td>Users／Groups／Conditional Access の 3 つ</td><td>—</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-013</td><td>PIM（Intune Administrator ロール）の昇格所要時間</td><td>—</td><td>通常 10 秒以内</td><td>秒</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-014</td><td>PIM for Groups＋Intune RBAC ロールの昇格所要時間</td><td>—</td><td>通常 最大 15 分</td><td>分</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-015</td><td>ロール割り当ての構成要素</td><td>—</td><td>Members（管理者グループ）／Scope (Groups)／Scope Tags</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-016</td><td>ロールに付けたスコープタグの効果</td><td>—</td><td><strong>そのロール自体の可視性</strong>を制御</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-017</td><td>ロール割り当てに付けたスコープタグの効果</td><td>—</td><td><strong>Intune オブジェクト（ポリシー・アプリ・デバイス）の可視性</strong>を制御</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-018</td><td>複数ロール割り当て時の権限</td><td>—</td><td>同一オブジェクトへの権限は加算される（読み取り＋読み書き＝読み書き）</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-019</td><td>Assign 権限とスコープタグの適用範囲</td><td>—</td><td>そのロール割り当ての Scope (Groups) 内のオブジェクトのみ</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-020</td><td>複数スコープタグによるアクセス拡大</td><td>—</td><td>意図より広いアクセスになりうる。<strong>各割り当ての権限をスコープタグのコンテキストに封じ込めるオプトインのプレビュー設定</strong>がある</td><td>—</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-021</td><td>スコープタグの最大数</td><td>—</td><td><span class="tag dt">未確認</span></td><td>個</td><td>テナント</td><td class="src">—</td></tr>
+<tr><td class="id">IRA-022</td><td>カスタムロール数・ロール割り当て数の上限</td><td>—</td><td><span class="tag dt">未確認</span></td><td>個</td><td>テナント</td><td class="src">—</td></tr>
+<tr><td class="id">IRA-023</td><td>RBAC 監視ビュー</td><td>—</td><td>My permissions／Roles by permission／Admin permissions の 3 つ</td><td>—</td><td>管理者</td><td class="src">S-11</td></tr>
+<tr><td class="id">IRA-024</td><td>MAA で保護できるリソース種別</td><td>—</td><td>Apps／Compliance policies／Configuration policies（設定カタログ）／Device actions／RBAC／Scripts／Tenant Configuration の 7 種類</td><td>個</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-025</td><td>MAA の対象外</td><td>—</td><td>アプリ保護ポリシー（Apps の保護範囲はアプリ展開のみ）</td><td>—</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-026</td><td>MAA 要求の有効期限</td><td>—</td><td>3 日以内に処理されないと Expired になり再提出が必要</td><td>日</td><td>要求</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-027</td><td>MAA 要求の状態表示期間</td><td>—</td><td>状態変更後 最大 30 日</td><td>日</td><td>要求</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-028</td><td>MAA のアプリ除外数</td><td>—</td><td>1 アクセスポリシーあたり 50</td><td>個</td><td>ポリシー</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-029</td><td>MAA の除外が効く範囲</td><td>—</td><td><strong>app-auth の呼び出しのみ</strong>。委任認証の呼び出しは除外しても MAA の対象</td><td>—</td><td>ポリシー</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-030</td><td>MAA と Graph API（2026-06 適用）</td><td>—</td><td>サービスプリンシパル・自動化の呼び出しも対象。<strong>承認ヘッダーがない呼び出しは HTTP 403</strong></td><td>—</td><td>テナント</td><td class="src">S-25, S-34</td></tr>
+<tr><td class="id">IRA-031</td><td>MAA 承認者グループの要件</td><td>—</td><td><strong>セキュリティグループであること</strong>（配布リスト・M365 グループ・メール有効セキュリティグループは非対応でサイレントに失敗）</td><td>—</td><td>グループ</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-032</td><td>MAA 承認者グループの RBAC 要件</td><td>—</td><td>Intune ロール割り当てに<strong>メンバーグループとして直接割り当て</strong>られていること。そうでないとメンバーが定期的に除外される</td><td>—</td><td>グループ</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-033</td><td>MAA 承認者のメンバーシップ</td><td>—</td><td>ユーザーは<strong>直接メンバー</strong>であること（入れ子は動作が不安定）</td><td>—</td><td>グループ</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-034</td><td>MAA の自己承認</td><td>—</td><td><strong>不可</strong>。Global／Intune Administrator が提出した変更も別の管理者の承認が必要</td><td>—</td><td>管理者</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-035</td><td>MAA の Role ポリシー種別のデッドロック</td><td>—</td><td>Role 種別を有効にすると MAA 自身が必要とする RBAC 割り当てを構成できなくなりうる。回避は他ポリシーと RBAC を先に構成。解消はポリシー削除後 3〜5 分待機</td><td>分</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">IRA-036</td><td>MAA の通知</td><td>—</td><td><strong>Intune は要求作成・状態変更の通知を送らない</strong>。承認後は提出者が [Complete] を選ぶまで変更が適用されない</td><td>—</td><td>管理者</td><td class="src">S-34</td></tr>
+
+<tr class="grp"><td colspan="7">IRP｜レポート・監査・データ（24 件）</td></tr>
+<tr><td class="id">IRP-001</td><td>Intune の提供地域（Geo）</td><td>—</td><td>北米／欧州（EU データ境界内）／アジア太平洋（豪・香港 SAR・印・日・星・韓）。ローカル地域としてオーストラリア・インド・スイス</td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">IRP-002</td><td>テナントのデータ所在の決定</td><td>—</td><td>Entra ディレクトリの国／地域の値で決まり、<strong>後から変更できない</strong></td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">IRP-003</td><td>データ所在の確認場所</td><td>—</td><td>[Tenant administration] &gt; [Tenant status] &gt; [Tenant details] の Tenant location（例：North America 0501）</td><td>—</td><td>テナント</td><td class="src">S-10, S-09</td></tr>
+<tr><td class="id">IRP-004</td><td>データ所在の移行（Data residency option）</td><td>—</td><td>サポート依頼で申請。<strong>申請期間終了後、完了まで最大 24 か月</strong>。追加費用なし。移行中は一部機能が使えない</td><td>か月</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">IRP-005</td><td>個人データの削除までの期間</td><td>—</td><td>削除後、一般に 30 日以内</td><td>日</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">IRP-006</td><td>監査ログの保持期間</td><td>—</td><td>最長 2 年（セキュリティ目的）</td><td>年</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">IRP-007</td><td>監査ログの有効／無効</td><td>有効</td><td>全顧客で有効。<strong>無効化できない</strong></td><td>—</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-008</td><td>監査イベントを生成する操作</td><td>—</td><td>作成／更新（編集）／削除／割り当て／リモートアクション</td><td>—</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-009</td><td>監査ログ閲覧に必要な権限</td><td>—</td><td>Entra の Intune Administrator ロール、または Audit data の Read 権限を持つ Intune ロール</td><td>—</td><td>管理者</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-010</td><td>管理センターの監査ログ日付範囲</td><td>—</td><td>過去 1 年／1 か月／1 週／1 日</td><td>—</td><td>管理者</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-011</td><td>Graph API で取得できる監査イベント</td><td>—</td><td>2 年分（<code>List auditEvents</code>）</td><td>年</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-012</td><td>監査ログのルーティング先</td><td>—</td><td>Azure Monitor（ストレージ、イベントハブ、Log Analytics）。CSV エクスポートも可能</td><td>—</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-013</td><td>Azure ポータル経由の操作の記録</td><td>—</td><td>Application は常に「Microsoft Intune portal extension」、Application ID も固定 GUID になる</td><td>—</td><td>テナント</td><td class="src">S-33</td></tr>
+<tr><td class="id">IRP-014</td><td>デバイスアクション レポートの保持</td><td>—</td><td>過去 180 日分</td><td>日</td><td>テナント</td><td class="src">S-30</td></tr>
+<tr><td class="id">IRP-015</td><td>デバイス割り当て状態レポートの有効期間</td><td>—</td><td>生成後 3 日。以後は再生成が必要。既定では空で、生成するまでデータが出ない</td><td>日</td><td>レポート</td><td class="src">S-30</td></tr>
+<tr><td class="id">IRP-016</td><td>Autopilot 展開レポートの範囲</td><td>—</td><td>直近 30 日分</td><td>日</td><td>レポート</td><td class="src">S-30</td></tr>
+<tr><td class="id">IRP-017</td><td>非準拠設定レポートの行生成単位</td><td>—</td><td>デバイス × 非準拠設定ごとに 1 行（4 設定で非準拠なら 4 行）</td><td>行</td><td>レポート</td><td class="src">S-30</td></tr>
+<tr><td class="id">IRP-018</td><td>レポートからの一括操作の上限</td><td>—</td><td>100（Unhealthy endpoints／Active malware レポートで一度に選択できるデバイス数）</td><td>台</td><td>レポート</td><td class="src">S-30</td></tr>
+<tr><td class="id">IRP-019</td><td>エンドポイント分析の対応エディション</td><td>—</td><td>Windows Pro／Pro Education／Enterprise／Education</td><td>—</td><td>デバイス</td><td class="src">S-35</td></tr>
+<tr><td class="id">IRP-020</td><td>エンドポイント分析の必須サービス</td><td>—</td><td>Connected User Experiences and Telemetry（DiagTrack）が有効かつ実行中であること</td><td>—</td><td>デバイス</td><td class="src">S-35</td></tr>
+<tr><td class="id">IRP-021</td><td>エンドポイント分析のデータ送信先</td><td>—</td><td><code>https://*.events.data.microsoft.com</code>（Intune 管理デバイス）</td><td>—</td><td>ネットワーク</td><td class="src">S-35</td></tr>
+<tr><td class="id">IRP-022</td><td>ConfigMgr 管理デバイスのエンドポイント分析</td><td>—</td><td>コネクタ経由で送信するため直接のパブリッククラウド アクセスは不要（サーバーロールは <code>graph.windows.net</code> と <code>*.manage.microsoft.com</code> を使用）</td><td>—</td><td>ネットワーク</td><td class="src">S-35</td></tr>
+<tr><td class="id">IRP-023</td><td>複数 ConfigMgr 階層とエンドポイント分析</td><td>—</td><td>単一インスタンスに複数階層を接続する構成は<strong>サポートされない</strong></td><td>—</td><td>テナント</td><td class="src">S-35</td></tr>
+<tr><td class="id">IRP-024</td><td>通知メールの処理地域</td><td>—</td><td>ソブリンクラウドは当該国内、EMEA は EMEA 内、それ以外は北米で処理される</td><td>—</td><td>テナント</td><td class="src">S-10</td></tr>
+
+<tr class="grp"><td colspan="7">INW｜ネットワーク・エンドポイント（26 件）</td></tr>
+<tr><td class="id">INW-001</td><td>エンドポイント一覧の取得方法</td><td>—</td><td>旧来の PowerShell スクリプトは<strong>正確なデータを返さない</strong>。公式ドキュメントの統合リストを使用する</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-002</td><td>認証なしプロキシアクセスが必要なホスト</td><td>—</td><td><code>manage.microsoft.com</code>／<code>*.azureedge.net</code>／<code>graph.microsoft.com</code></td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-003</td><td>SSL 検査が非対応のホスト（Intune 中核）</td><td>—</td><td><code>*.manage.microsoft.com</code>／<code>*.dm.microsoft.com</code>／DHA エンドポイント</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-004</td><td>SSL 検査が非対応のホスト（その他）</td><td>—</td><td>Defender for Endpoint、Endpoint Privilege Management、Microsoft Store API（AppInstallManager）の各必須エンドポイント</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-005</td><td>Intune クライアント／ホストサービス（ID 163）</td><td>—</td><td><code>*.manage.microsoft.com</code>、<code>manage.microsoft.com</code>、<code>*.dm.microsoft.com</code>、<code>EnterpriseEnrollment.manage.microsoft.com</code>＋IP レンジ＋Azure Front Door</td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-006</td><td>Azure Front Door のサービスタグ</td><td>—</td><td><code>AzureFrontDoor.MicrosoftSecurity</code>。IP レンジは 13.107.219.0/24、13.107.227.0/24、13.107.228.0/23、150.171.97.0/24 ほか IPv6 レンジ</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-007</td><td>Win32 アプリ CDN（ID 170）</td><td>—</td><td><code>swda01/swda02/swdb01/swdb02/swdc01/swdc02/swdd01/swdd02/swdin01/swdin02-mscdn.manage.microsoft.com</code>、<code>aam-content-cdn.manage.microsoft.com</code>（EAM 専用）</td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-008</td><td>配信最適化（ID 172）</td><td>—</td><td><code>*.do.dsp.mp.microsoft.com</code>、<code>*.dl.delivery.mp.microsoft.com</code></td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-009</td><td>WNS 依存（ID 171）</td><td>—</td><td><code>*.notify.windows.com</code>、<code>*.wns.windows.com</code>、<code>sinwns1011421.wns.windows.com</code>、<code>sin.notify.windows.com</code></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-010</td><td>認証と ID（ID 56）</td><td>—</td><td><code>login.microsoftonline.com</code>、<code>graph.windows.net</code>。ExpressRoute 対応</td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-011</td><td>ID 補助サービス（ID 59）</td><td>—</td><td><code>enterpriseregistration.windows.net</code>、<code>certauth.enterpriseregistration.windows.net</code></td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-012</td><td>エンドポイント探索（ID 190）</td><td>—</td><td><code>go.microsoft.com</code></td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-013</td><td>機能展開の依存（ID 189）</td><td>—</td><td><code>config.edge.skype.com</code>、<code>ecs.office.com</code></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-014</td><td>組織メッセージ（ID 192）</td><td>—</td><td><code>fd.api.orgmsg.microsoft.com</code>、<code>ris.prod.api.personalization.ideas.microsoft.com</code></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-015</td><td>Microsoft アカウント依存（ID 97）</td><td>—</td><td><code>account.live.com</code>、<code>login.live.com</code></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-016</td><td>Autopilot：Windows Update（ID 164）</td><td>—</td><td><code>*.windowsupdate.com</code>、<code>*.dl.delivery.mp.microsoft.com</code>、<code>*.prod.do.dsp.mp.microsoft.com</code>、<code>*.update.microsoft.com</code>、<code>tsfe.trafficshaping.dsp.mp.microsoft.com</code>、<code>adl.windows.com</code></td><td>TCP 80,443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-017</td><td>Autopilot：NTP 同期（ID 165）</td><td>—</td><td><code>time.windows.com</code></td><td>UDP 123</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-018</td><td>Autopilot：サードパーティ TPM（ID 173）</td><td>—</td><td><code>ekop.intel.com</code>、<code>ekcert.spserv.microsoft.com</code>、<code>ftpm.amd.com</code></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-019</td><td>Autopilot：診断アップロード（ID 182）</td><td>—</td><td><code>amsua*/amsub*/amsuc*/amsud*/amsuin*lmsas.blob.core.windows.net</code>（計 33 ホスト）</td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-020</td><td>Remote Help（ID 181／187／188）</td><td>—</td><td><code>*.support.services.microsoft.com</code>、<code>remotehelp.microsoft.com</code>、<code>*.webpubsub.azure.com</code>、GCC 向け <code>gcc.remotehelp.microsoft.com</code> ほか。Azure Communication Services の要件も併せて構成</td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-021</td><td>Remote Help の新エンドポイント展開</td><td>—</td><td><code>*.trouter.communications.svc.cloud.microsoft</code> および <code>go-amer</code>／<code>go-apac</code>／<code>go-eu</code>（2026-03〜06 に順次展開）</td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-022</td><td>Remote Help 無人アクセス（リモートサインイン）の依存</td><td>—</td><td>Azure Virtual Desktop のセッションホスト エンドポイント（商用は Azure cloud、GCC は Azure for US Government）</td><td>—</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-023</td><td>macOS アプリ／スクリプト配信 CDN（地域別）</td><td>—</td><td>北米 <code>macsidecar</code>／欧州 <code>macsidecareu</code>／アジア太平洋 <code>macsidecarap</code>（いずれも <code>.manage.microsoft.com</code>）</td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-024</td><td>スクリプト／Win32 アプリ（IME）CDN（地域別）</td><td>—</td><td>北米 <code>imeswda-afd-*</code>／欧州 <code>imeswdb-afd-*</code>／アジア太平洋 <code>imeswdc-afd-*</code>（primary／secondary／hotfix）。<strong>HTTP 部分応答の許可が必須</strong></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-025</td><td>Windows 11 の Device Health Attestation（MAA）</td><td>—</td><td>北米 <code>intunemaape1〜6</code>／欧州 <code>intunemaape7〜12</code>／アジア太平洋 <code>intunemaape13/17/18/19</code>（<code>*.attest.azure.net</code>）。<strong>ブロックすると該当デバイスが非準拠になる</strong></td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+<tr><td class="id">INW-026</td><td>Windows 10・GCCH／DoD の DHA エンドポイント</td><td>—</td><td><code>has.spserv.microsoft.com</code>（MAA 移行の影響を受けない）</td><td>TCP 443</td><td>ネットワーク</td><td class="src">S-09</td></tr>
+
+<tr class="grp"><td colspan="7">IOP｜運用・デバイスアクション・共同管理（30 件）</td></tr>
+<tr><td class="id">IOP-001</td><td>Wipe の 1 日あたりテナント上限</td><td>—</td><td>500</td><td>件/日</td><td>テナント</td><td class="src">S-31, S-29</td></tr>
+<tr><td class="id">IOP-002</td><td>Retire の 1 日あたりテナント上限</td><td>—</td><td>1,000</td><td>件/日</td><td>テナント</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-003</td><td>Delete の 1 日あたりテナント上限</td><td>—</td><td>1,000</td><td>件/日</td><td>テナント</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-004</td><td>デバイスアクション上限の算入範囲</td><td>—</td><td>個別デバイス操作・一括操作・Microsoft Graph API 要求の累計。変更はサポート依頼</td><td>—</td><td>テナント</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-005</td><td>一括デバイスアクションの同時対象数</td><td>—</td><td>100</td><td>台</td><td>操作</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-006</td><td>デバイスアクションの優先順位</td><td>—</td><td><strong>Retire／Wipe／Delete が他のすべてに優先</strong>。保留中の他アクションは無視される</td><td>—</td><td>デバイス</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-007</td><td>Delete アクションの挙動（MDM デバイス）</td><td>—</td><td>管理センターから即座に非表示になり Retire が開始される。「Completed」はサーバー側の完了を意味し、クライアント側の完了は保証しない</td><td>—</td><td>デバイス</td><td class="src">S-31</td></tr>
+<tr><td class="id">IOP-008</td><td>Wipe の対応プラットフォーム</td><td>—</td><td>Android Enterprise COSU／COBO／COPE、AOSP、ChromeOS、iOS・iPadOS、macOS、tvOS 10.2+、visionOS 1.1+、Windows</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-009</td><td>Wipe に必要なロール</td><td>—</td><td>Help Desk Operator／School Administrator／Remote tasks の Wipe 権限を含むカスタムロール（＋Organization Read、Managed devices Read）</td><td>—</td><td>管理者</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-010</td><td>Windows の Wipe オプション</td><td>—</td><td>ユーザーデータ保持（<code>doWipePersistUserData</code>）／電源喪失後も継続（<code>doWipeProtected</code>）／オプションなし（<code>doWipe</code>）</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-011</td><td><code>doWipeProtected</code> の注意</td><td>—</td><td>一部のデバイスが起動不能になりうる。<strong>完全なデータ破壊が必要な会社所有デバイスに限定</strong></td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-012</td><td>macOS Wipe のリカバリ PIN</td><td>—</td><td>6 桁。T2 チップ非搭載（2018 年以前や macOS 10.14 以前）の再インストールに必要。<strong>Wipe 完了後は表示されない</strong></td><td>桁</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-013</td><td>macOS の Obliteration Behavior</td><td>—</td><td>Default／Do not obliterate／Obliterate with warning／Always obliterate</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-014</td><td>Android Enterprise の eSIM 既定挙動</td><td>保持</td><td>COBO／COSU／COPE で既定は保持。削除するには新しいデバイスビューでオプションを選択</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-015</td><td>iOS/iPadOS eSIM の既定挙動</td><td>保持</td><td>Wipe 時にセルラー データプランは既定で保持される</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-016</td><td>Zebra Android デバイスの Wipe</td><td>—</td><td><strong>企業データの削除のみで工場出荷時リセットは行わない</strong>。リセットには Zebra StageNow または OEMConfig を使う</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-017</td><td>Samsung フルマネージドの Wipe の前提</td><td>—</td><td>デバイス制限の [Factory Reset] を Block にしない。ブロックしていると Intune との接続が切れリセットが完了しない</td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-018</td><td>Android の Factory Reset Protection（FRP）</td><td>—</td><td>Intune の管理者 Wipe は<strong>既定で FRP データを保持しない</strong></td><td>—</td><td>デバイス</td><td class="src">S-29</td></tr>
+<tr><td class="id">IOP-019</td><td>共同管理のワークロード</td><td>—</td><td>コンプライアンスポリシー／Windows Update ポリシー／リソースアクセスポリシー／Endpoint Protection／デバイス構成／Office Click-to-Run アプリ／クライアントアプリ の 7 つ</td><td>個</td><td>テナント</td><td class="src">S-36</td></tr>
+<tr><td class="id">IOP-020</td><td>デバイス構成ワークロードの連動</td><td>—</td><td>切り替えると<strong>リソースアクセスと Endpoint Protection も一緒に移動する</strong>。設定カタログのポリシーは内容に関わらずこのスライダーで制御</td><td>—</td><td>テナント</td><td class="src">S-36</td></tr>
+<tr><td class="id">IOP-021</td><td>Endpoint Protection 切り替え後の挙動</td><td>—</td><td>Intune ポリシーが上書きするまで ConfigMgr ポリシーがデバイスに残る（保護の断絶を防ぐため）</td><td>—</td><td>デバイス</td><td class="src">S-36</td></tr>
+<tr><td class="id">IOP-022</td><td>リソースアクセス ワークロードの状態</td><td>—</td><td>ConfigMgr 2203 以降サポート終了。<strong>2403 でノード削除、スライダーは Intune に固定、旧ポリシーが残るとアップグレードがブロックされる</strong></td><td>—</td><td>テナント</td><td class="src">S-36</td></tr>
+<tr><td class="id">IOP-023</td><td>共同管理での PowerShell スクリプト</td><td>—</td><td>Windows 10 1903 以降では <strong>[Client Apps] ワークロードを切り替えていなくても実行される</strong></td><td>—</td><td>デバイス</td><td class="src">S-36, S-14</td></tr>
+<tr><td class="id">IOP-024</td><td>共同管理での Win32 アプリ導入</td><td>—</td><td>[Apps] ワークロードを「Pilot Intune」または「Intune」にする必要がある</td><td>—</td><td>テナント</td><td class="src">S-14</td></tr>
+<tr><td class="id">IOP-025</td><td>Office Click-to-Run 切り替え後の更新反映</td><td>—</td><td>再起動しない限り約 24 時間かかることがある</td><td>時間</td><td>デバイス</td><td class="src">S-36</td></tr>
+<tr><td class="id">IOP-026</td><td>割り当てフィルターのテナント上限</td><td>—</td><td>200</td><td>個</td><td>テナント</td><td class="src">S-08</td></tr>
+<tr><td class="id">IOP-027</td><td>割り当てフィルター 1 件の最大長</td><td>—</td><td>3,072</td><td>文字</td><td>フィルター</td><td class="src">S-08</td></tr>
+<tr><td class="id">IOP-028</td><td>マネージドアプリ フィルターの適用範囲</td><td>—</td><td>アプリ保護ポリシーとアプリ構成ポリシーのみ。<strong>コンプライアンスや構成プロファイルには適用されない</strong></td><td>—</td><td>フィルター</td><td class="src">S-08</td></tr>
+<tr><td class="id">IOP-029</td><td>フィルターの評価タイミング</td><td>—</td><td>デバイスの登録時、Intune サービスへのチェックイン時、ポリシー評価時。グループメンバーシップ処理に依存しない</td><td>—</td><td>デバイス</td><td class="src">S-08</td></tr>
+<tr><td class="id">IOP-030</td><td>フィルターの削除条件</td><td>—</td><td>すべてのポリシー割り当てからフィルターを外してからでないと削除できない</td><td>—</td><td>フィルター</td><td class="src">S-08</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<h2>この表の使い方</h2>
+<ol>
+  <li>設計値を決める際は、まず区分フィルターで対象領域を絞り、キーワード検索で該当行を特定する。</li>
+  <li>設計書には<strong>パラメータ ID を根拠として記載</strong>する（例：「コンプライアンスの猶予期間は ICP-005 の範囲内で 3 日」）。</li>
+  <li>出典 ID は別冊の出典一覧表に対応する。適用前に URL を開いて最新の記載を確認する。</li>
+  <li><span class="tag dt">未確認</span> が付いた行は、実環境での実測または公式ドキュメントでの再確認を行ってから採用する。</li>
+  <li><span class="tag dt">記載不一致</span> が付いた行は、公式ドキュメント内で値が食い違っている。安全側（長いほう・厳しいほう）を前提に設計する。</li>
+</ol>
+
+<footer>
+<p>Microsoft Intune パラメータシート（INT-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+すべての値は Microsoft 公式ドキュメント（参照日 2026-09-19）に基づく。数値は変更されうるため、別冊の URL で最新の記載を確認すること。</p>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q'),
+      grp = document.getElementById('grp'),
+      cnt = document.getElementById('count'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+
+  function apply(){
+    var t = q.value.trim().toLowerCase(),
+        g = grp.value,
+        shown = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        r.style.display = (t === '' && g === '') ? '' : 'none';
+        return;
+      }
+      var id = r.cells[0].textContent;
+      var okG = (g === '') || id.indexOf(g) === 0;
+      var okT = (t === '') || r.textContent.toLowerCase().indexOf(t) !== -1;
+      var ok = okG && okT;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    cnt.textContent = shown + ' 件表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>
