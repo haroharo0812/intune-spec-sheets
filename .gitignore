@@ -28,3 +28,5 @@ venv/
 Thumbs.db
 Desktop.ini
 ~$*
+# 書き戻し前のバックアップ (更新確認ツールが作る)
+*.bak_*
